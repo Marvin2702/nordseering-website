@@ -27,11 +27,21 @@ Die HTML-Dateien werden mit Node.js 24 ohne zusätzliche Pakete erzeugt. [Angebo
 ```sh
 node src/site.mjs
 node src/site.mjs --check
-node --test tests/repository.test.mjs tests/pages.test.mjs tests/fahrten.test.mjs
+node --test tests/*.test.mjs
 node tests/browser.mjs
 ```
 
 Der [Workflow](.github/workflows/checks.yml) prüft den erzeugten Stand, die Dateiauswahl, Paketregeln und den Preisfilter. Die Testseite bleibt auf `noindex`. RC-Timing öffnet erst auf Wunsch eine gesperrte Ansicht. Die externe Buchungsseite erhält beim Öffnen die Produktkennung. Verfügbarkeit und fällige Zahlungen sind dort zu prüfen. Niemals echte Anmeldungen, Anfragen oder Buchungen bei einem Test abschicken.
+
+## Standort und Suchmaschinen
+
+[Standort, Zeiten, Fotos und FAQ](src/standort.mjs) liefern die Inhalte für Gäste und [strukturierte Daten](src/seo.mjs). Gebt Änderungen an Saison, Telefon oder Preisen erst nach Abgleich mit dem Betrieb frei. Die Schrift [Archivo](https://fonts.google.com/specimen/Archivo) wird lokal als variable WOFF2-Datei mit [OFL-Lizenz](docs/media/LIZENZ-archivo.txt) geladen.
+
+Die Testseiten tragen `noindex,nofollow`. Ihre Social Cards verweisen auf GitHub Pages. Weder Canonicals der späteren Domain noch eine öffentliche Sitemap werden im Testzweig ausgeliefert.
+
+`node src/site.mjs --release` erzeugt einen [separaten lokalen Entwurf](src/release.mjs) in `dist/nordseering/`. Er enthält Canonicals, URL-Verzeichnisse, `robots.txt` und eine Sitemap mit 16 indexierbaren Seiten. Die drei Rechtsseiten bleiben außerhalb der Sitemap. Der Befehl lädt nichts hoch. Er dient der Prüfung der Zielpfade und Metadaten.
+
+Vor dem Livegang sind insbesondere der Buchungsabschluss, die endgültigen Rechtstexte, der Ersatz noch benötigter PHP-Verweise und die Weiterleitungen zu prüfen. Die Freigabe der Livesite erfolgt separat.
 
 ## Öffentliche Inhalte
 

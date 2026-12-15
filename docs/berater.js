@@ -21,7 +21,7 @@
         const p=byId($('kind').value)
         return recommend(p?p.info+'. '+p.hinweis:'Alter und Größe entscheiden, ob ein Kind selbst fahren kann. Im Twin-Kart fährt ein Erwachsener.', 'Kinderkarts ansehen','familie.html')
       }
-      if(mode==='solo')return recommend('Für eine einzelne Fahrt mit 9 PS plant etwa 15 Minuten ein. Mindestgröße 160 cm. Klärt bei Jugendlichen das Alter vorab.','Einzelfahrt ansehen','buchen.html?angebot=einzel')
+      if(mode==='solo')return recommend('Für eine einzelne Fahrt mit 9 PS plant etwa 15 Minuten ein. Voraussetzungen sind mindestens 16 Jahre und 160 cm Körpergröße.','Einzelfahrt ansehen','buchen.html?angebot=einzel')
       if(!n||g<0)return recommend('Prüft die Fahrer- und Gästezahl.','Alle Angebote','preise.html')
       const url='events.html?anzahl='+n+'&gaeste='+g+'#eventplaner'
       if(event||n>10)return recommend(n>10?'Fragt mehrere Läufe oder Fahrerwechsel an. Zuschauer können im Bistro mitfiebern.':'Plant Rennen und Bistro gemeinsam. Wir übernehmen eure Fahrer- und Gästezahl in den Anfragetext.','Event vorbereiten',url)
@@ -70,7 +70,7 @@
     $('bahninfo').textContent=p.id==='einzel'?'Bei Einzeltickets ist die Bahn nicht exklusiv. Prüft die freien Plätze für euren Lauf.':n===10?'Zehn Fahrer für die eigene Bahn. Klärt, was passiert, falls jemand ausfällt.':n>10?'Fragt für größere Gruppen mehrere Läufe oder Fahrerwechsel an.':'Unter zehn Fahrern können andere Gruppen dazukommen.'
     const ok=n>=p.min&&n<=p.max
     const valid=ok&&extra>=0
-    const online=valid&&p.regiondo&&p.preis!==null
+    const online=valid&&p.regiondo&&p.preis!==null&&target.dataset.katalog
     const mini=document.createElement('strong')
     mini.textContent=cost===null?'':euro(cost)+' ↓'
     $('kurz').hidden=cost===null
@@ -88,7 +88,7 @@
     }
     $('zahlung').textContent=online?'Onlinebuchung ab 01.04.2027. Prüft Anzahlung und Restbetrag vor dem Abschluss bei Regiondo. Nur das Paket wird übernommen.':'Verfügbarkeit, Ausrüstung und Zahlungsbedingungen bitte mit der Bahn klären.'
     target.textContent=online?'Zur Buchungsseite ↗':n>10?'Mehrere Läufe anfragen ↗':'Mit der Bahn klären ↗'
-    target.href=online?'https://www.nordseering.de/gruppen.php?re-product-id='+p.regiondo:n>10?'events.html?anzahl='+n+'#eventplaner':'kontakt.html'
+    target.href=online?target.dataset.katalog+p.regiondo:n>10?'events.html?anzahl='+n+'#eventplaner':'tel:+4948349628962'
     target.hidden=!n||extra<0
     const url=new URL(location.href)
     url.searchParams.delete('re-product-id')

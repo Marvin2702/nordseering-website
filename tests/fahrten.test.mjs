@@ -46,7 +46,9 @@ test('Passende Angebote stehen vor ausgegrauten. Runden sind keine Minuten.',()=
 test('Strukturierte Firmendaten decken sich mit dem sichtbaren Inhalt',()=>{
   const html=fs.readFileSync('docs/events.html','utf8')
   const json=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])
-  assert.equal(json['@type'],'Service')
-  for(const value of [json.provider.telephone,json.provider.address.streetAddress,json.provider.address.postalCode,'500 €'])assert.ok(html.includes(value))
+  const service=json['@graph'].find(node=>node['@type']==='Service')
+  const provider=json['@graph'].find(node=>node['@id']===service.provider['@id'])
+  assert.equal(provider['@type'],'SportsActivityLocation')
+  for(const value of [provider.telephone,provider.address.streetAddress,provider.address.postalCode,'500 €'])assert.ok(html.split('<body>')[1].includes(value))
   assert.ok(!html.includes('{tarif}'))
 })

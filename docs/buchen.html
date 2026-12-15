@@ -5,10 +5,28 @@
 <meta content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'" http-equiv="Content-Security-Policy">
 <meta content="width=device-width, initial-scale=1" name="viewport">
 <meta content="noindex,nofollow" name="robots">
+<meta property="og:site_name" content="Nordseering Büsum">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://marvin2702.github.io/nordseering-website/buchen.html">
+<meta property="og:title" content="Kartfahrt buchen | Nordseering Büsum">
+<meta property="og:description" content="Wählt ein Paket, die Anzahl der Fahrer und die Ausrüstung. Seht eure Kosten vor der Terminwahl.">
+<meta property="og:image" content="https://marvin2702.github.io/nordseering-website/media/28.webp">
+<meta property="og:image:alt" content="Fahrer mit rotem Helm im RiMO-Kart auf der Outdoor-Bahn am Nordseedeich in Büsum">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="723">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kartfahrt buchen | Nordseering Büsum">
+<meta name="twitter:description" content="Wählt ein Paket, die Anzahl der Fahrer und die Ausrüstung. Seht eure Kosten vor der Terminwahl.">
+<meta name="twitter:image" content="https://marvin2702.github.io/nordseering-website/media/28.webp">
+<meta name="twitter:image:alt" content="Fahrer mit rotem Helm im RiMO-Kart auf der Outdoor-Bahn am Nordseedeich in Büsum">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportsActivityLocation","@id":"https://www.nordseering.de/#kartbahn","name":"Nordseering Büsum","url":"https://www.nordseering.de/","image":"https://marvin2702.github.io/nordseering-website/media/11.webp","telephone":"+4948349628962","hasMap":"https://www.google.com/maps/search/?api=1&query=Nordseering%20B%C3%BCsum%2C%20Segelt%C3%B6rn%201&query_place_id=ChIJMydspN90tEcRAAG3_7D2YEM","address":{"@type":"PostalAddress","streetAddress":"Segeltörn 1","postalCode":"25761","addressLocality":"Büsum","addressRegion":"Schleswig-Holstein","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":54.1271133,"longitude":8.8714104},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Monday"],"opens":"00:00","closes":"00:00"},{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday"],"opens":"14:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"11:00","closes":"18:00"}]},{"@type":"WebPage","@id":"https://marvin2702.github.io/nordseering-website/buchen.html#seite","url":"https://marvin2702.github.io/nordseering-website/buchen.html","name":"Kartfahrt buchen | Nordseering Büsum","inLanguage":"de-DE","about":{"@id":"https://www.nordseering.de/#kartbahn"},"description":"Wählt ein Paket, die Anzahl der Fahrer und die Ausrüstung. Seht eure Kosten vor der Terminwahl."}]}</script>
 <meta name="referrer" content="no-referrer">
 <title>Kartfahrt buchen | Nordseering Büsum</title>
 <meta name="description" content="Wählt ein Paket, die Anzahl der Fahrer und die Ausrüstung. Seht eure Kosten vor der Terminwahl.">
 <link rel="icon" href="data:,">
+<link rel="preload" as="font" type="font/woff2" href="media/archivo.woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
 <script defer src="daten.js"></script>
 <script defer src="seite.js"></script>
@@ -23,45 +41,48 @@
   <button type="button" class="alt" id="menu" aria-controls="links" aria-expanded="false">Menü</button>
 </div></header>
 <main id="inhalt" class="wrap block"><h1>Fahrt zusammenstellen</h1>
-<noscript>Für die Preisberechnung bitte JavaScript einschalten. <a href="preise.html">Alle Angebote</a> oder <a href="tel:+4948349628962">04834 9628962</a>.</noscript>
-<a href="#bon" id="kurz" hidden></a>
+<noscript><section class="panel"><h2>Telefonisch buchen</h2>
+<p>Wählt eine Fahrt aus der Preisliste und nennt uns die Wunschzeit und die Fahrerzahl. Wir prüfen, wann ihr fahren könnt.</p>
+<div class="actions"><a class="btn" href="tel:+4948349628962">04834 9628962 anrufen</a><a class="btn alt" href="preise.html">Fahrten und Preisliste ↗</a></div></section></noscript>
+<p class="profil">Feste Startzeit · Check-in 20 Min. vorher, bei Gruppenrennen 30 Min. · <a href="registrierung.html">Vor der Anreise registrieren</a></p>
+<a href="#bon" id="kurz">Einzelfahrt · 9 PS · Richtpreis<strong>22 € ↓</strong></a>
 <div class="config">
   <form id="paketwahl">
     <fieldset><legend>1. Fahrt auswählen</legend>
       <label>Paket<select id="produkt"><option value="einzel">Einzelfahrt · 9 PS · 22 €</option><option value="junior">Junior-Kart · 22 €</option><option value="twin">Twin-Kart · 29 €</option><option value="top-25">Top Race 25 · 46 €</option><option value="top-35">Top Race 35 · 56 €</option><option value="top-45">Top Race 45 · 66 €</option><option value="top-55">Top Race 55 · 76 €</option><option value="bahn-30">Bahnmiete 30 · 46 €</option><option value="bahn-45">Bahnmiete 45 · 62 €</option><option value="bahn-60">Bahnmiete 60 · auf Anfrage</option><option value="karte-9">10er-Karte · 9 PS · 210 €</option><option value="karte-junior">10er-Karte · Junior · 210 €</option></select></label>
-      <div id="varianten" class="options"></div><p id="umfang"></p><p id="regel" class="note"></p>
+      <div id="varianten" class="options"></div><p id="umfang">ca. 15 Min. · Fahrzeit je Lauf. Feste Startzeit ab 16 Jahren und 160 cm. Ein Kart pro Fahrer.</p><p id="regel" class="note">20 Min. vorher einchecken. Gemeinsame Startzeit nach Verfügbarkeit.</p>
       <a href="preise.html">Alle Pakete vergleichen ↗</a>
     </fieldset>
     <fieldset id="gruppe"><legend>2. Wer fährt?</legend>
-      <label>Anzahl der Fahrer<input type="number" inputmode="numeric" id="zahl" min="1" max="999" value="10" placeholder="Alle" required></label>
-      <p class="note" id="bahninfo"></p>
+      <label>Anzahl der Fahrer<input type="number" inputmode="numeric" id="zahl" min="1" max="999" value="1" placeholder="Alle" required></label>
+      <p class="note" id="bahninfo">Bei Einzeltickets ist die Bahn nicht exklusiv. Prüft die freien Plätze für euren Lauf.</p>
     </fieldset>
     <fieldset id="extras"><legend id="ausstattung">3. Sturmhauben</legend>
       <p>Bei einem Leihhelm braucht ihr eine Sturmhaube. Ihr könnt eure eigene mitbringen oder für 4 € eine kaufen.</p>
       <div class="options">
         <label><input type="radio" name="extra" value="keine" checked><span><b>Schon vorhanden</b><small>Alle bringen eine mit</small></span><strong>0 €</strong></label>
         <label><input type="radio" name="extra" value="alle"><span><b>Für alle kaufen</b><small>4 € je Haube</small></span><strong id="allepreis"></strong></label>
-        <label id="teilwahl"><input type="radio" name="extra" value="teil"><span><b>Für einige kaufen</b><small>Anzahl selbst wählen</small></span></label>
+        <label id="teilwahl" hidden><input type="radio" name="extra" value="teil"><span><b>Für einige kaufen</b><small>Anzahl selbst wählen</small></span></label>
       </div>
       <div id="teilfeld" hidden><label>Neue Sturmhauben<input type="number" inputmode="numeric" id="neue" min="1" max="10" value="1" placeholder="Alle" required></label></div>
     </fieldset>
   </form>
   <div><aside class="panel bill" aria-labelledby="bon">
-    <span class="flagline">Eure Auswahl</span><h2 id="bon">Kosten im Überblick</h2>
-    <div role="status" id="rechnung"></div>
+    <span class="flagline">Eure Auswahl</span><h2 id="bon">Einzelfahrt · 9 PS</h2>
+    <div role="status" id="rechnung"><div>1 × 22 €<strong>22 €</strong></div><div>0 neue Hauben<strong>0 €</strong></div><div class="sum">Richtpreis<strong>22 €</strong></div></div>
     <p class="note">Unverbindliche Rechnung. Kein Buchungsabschluss und keine Zahlung auf dieser Seite.</p>
-    <p id="zahlung"></p><a id="weiter" class="btn" href="kontakt.html">Verfügbarkeit anfragen</a>
+    <p id="zahlung">Onlinebuchung ab 01.04.2027. Fragt uns bei Unklarheiten zum Gesamtpreis oder zur Verfügbarkeit.</p><a id="weiter" class="btn" href="tel:+4948349628962" data-katalog="https://www.nordseering.de/gruppen.php?re-product-id=">Verfügbarkeit anfragen</a>
     <p><a href="registrierung.html">Vor der Fahrt registrieren ↗</a></p>
   </aside></div>
 </div>
 <div id="anbieter"></div>
 <section class="block"><h2>Rund um eure Buchung</h2>
-<details><summary>Der Wunschtermin ist ausgebucht</summary><p>Prüft eine andere Startzeit oder ein anderes Paket. Bei großen Gruppen fragt uns nach mehreren Läufen. <a href="tel:+4948349628962">04834 9628962</a></p></details>
+<details><summary>Der Wunschtermin ist ausgebucht</summary><p>Nennt uns Datum, Fahrerzahl und Paket. Wir prüfen den nächsten freien Lauf oder mehrere Startzeiten für eure Gruppe.</p><a class="btn alt" href="tel:+4948349628962">Nächste freie Startzeit erfragen · 04834 9628962</a></details>
 <details><summary>Die Buchung wurde unterbrochen</summary><p>Prüft zuerst, ob eine Bestätigung eingegangen ist. Bei unklarem Zahlungsstatus klärt den Vorgang unter <a href="tel:+4948349628962">04834 9628962</a>, bevor ihr erneut bucht.</p></details>
 <details><summary>Wie geht es nach der Bestätigung weiter?</summary><p>Registriert euch vor der Anreise und bringt die Bestätigung mit. Für eine Einzelfahrt 20 Minuten, für Gruppenrennen 30 Minuten vor dem Start da sein.</p></details></section>
 </main>
 <footer><div class="wrap foot">
-<div><strong>Nordseering Büsum</strong><br>Segeltörn 1 · 25761 Büsum<br><a href="tel:+4948349628962">04834 9628962</a></div>
+<div><strong>Nordseering Büsum</strong><br>Segeltörn 1 · 25761 Büsum<br><a href="tel:+4948349628962">04834 9628962</a><br><a href="besuch.html">Öffnungszeiten ab 01.04.2027</a></div>
 <div><a href="beratung.html">Fahrt finden</a><a href="gutscheine.html">Gutscheine</a><a href="kindergeburtstag.html">Kindergeburtstag</a></div>
 <div><a href="kartbahn.html">Kartbahn</a><a href="bistro.html">Bistro</a><a href="eisbar.html">Eisbar</a></div>
 <div><a href="aktuelles.html">Aktuelles</a><a href="kontakt.html">Kontakt</a><a href="jobs.html">Jobs</a></div>

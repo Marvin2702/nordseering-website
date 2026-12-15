@@ -20,5 +20,5 @@ jobs:
         with:
           persist-credentials: false
       - run: node src/site.mjs --check
-      - run: node --test tests/repository.test.mjs tests/pages.test.mjs tests/fahrten.test.mjs
+      - run: node --test tests/*.test.mjs
       - run: node tests/browser.mjs
