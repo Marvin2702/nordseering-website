@@ -1,0 +1,37 @@
+# Lokale Arbeitsunterlagen, Datenexporte und Zugänge
+/Nordseering_Relaunch_Prompt.md
+/private/
+/exports/
+/raw-data/
+/backups/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.sql
+*.har
+*.log
+.auth/
+playwright/.auth/
+
+# Abhängigkeiten, Build und Testergebnisse
+node_modules/
+dist/
+build/
+.cache/
+.next/
+.vercel/
+.wrangler/
+coverage/
+playwright-report/
+test-results/
+
+# Lokale Einstellungen
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
