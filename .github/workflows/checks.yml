@@ -12,11 +12,13 @@ permissions:
 
 jobs:
   repository:
-    name: Dateiauswahl und Dokumentation
+    name: Seiten, Regeln und Browser
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: node --test tests/repository.test.mjs tests/pages.test.mjs
+      - run: node src/site.mjs --check
+      - run: node --test tests/repository.test.mjs tests/pages.test.mjs tests/fahrten.test.mjs
+      - run: node tests/browser.mjs

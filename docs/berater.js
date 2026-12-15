@@ -1,218 +1,136 @@
-(() => {
-  'use strict';
-  const root = document.getElementById('berater');
-  if (!root) return;
-  const byId = id => root.querySelector('#' + id);
-  const form = byId('beratung-form');
-  const mode = byId('anlass');
-  const guests = byId('personen');
-  const drivers = byId('fahrer');
-  const hoods = byId('hauben');
-  const check = byId('teilnahme');
-  const exclusive = byId('exklusiv');
-  const role = byId('rolle');
-  const results = byId('beratung-ergebnis');
-  const headline = byId('beratung-ergebnis-titel');
-  const text = byId('beratung-text');
-  const compare = byId('beratung-vergleich');
-  const links = byId('beratung-weiter');
-  const error = byId('beratung-fehler');
-  const fields = [guests, drivers, hoods];
-  const buttons = {
-    gruppe: 'Rennen vergleichen',
-    einzel: 'Einzelfahrt prüfen',
-    familie: 'Karttypen ansehen',
-    event: 'Event vorbereiten'
-  };
-
-  function node(parent, tag, content, cls) {
-    const element = document.createElement(tag);
-    if (content) element.textContent = content;
-    if (cls) element.className = cls;
-    parent.append(element);
-    return element;
-  }
-  const note = content => node(text, 'p', content, 'note');
-  const paragraph = content => node(text, 'p', content);
-  function link(label, href, main = false) {
-    const a = node(links, 'a', label, main ? 'btn' : 'btn alt');
-    a.href = href;
-    links.append(' ');
-  }
-  function call() {
-    link('Zum Kontakt', 'kontakt.html', true);
-  }
-  function clear() {
-    results.hidden = true;
-    compare.hidden = true;
-    for (const section of [text, compare, links, headline, error]) section.replaceChildren();
-    error.hidden = true;
-    for (const input of fields) {
-      input.removeAttribute('aria-invalid');
-      input.removeAttribute('aria-errormessage');
-    }
-  }
-  function setMode() {
-    const group = mode.value === 'gruppe';
-    const solo = mode.value === 'einzel';
-    byId('beratung-gruppe').hidden = !group;
-    byId('beratung-hauben').hidden = !group;
-    byId('beratung-teilnahme').hidden = !(group || solo);
-    byId('beratung-familie').hidden = mode.value !== 'familie';
-    byId('beratung-event').hidden = mode.value !== 'event';
-    byId('beratung-frage-text').textContent = solo
-      ? 'Bist du unter 16 Jahre alt, kleiner als 160 cm oder schwerer als 120 kg?'
-      : 'Fährt jemand unter 16 Jahren, unter 160 cm oder über 120 kg selbst?';
-    byId('beratung-start').textContent = buttons[mode.value];
-    check.value = 'offen';
-  }
-  function invalid(input, msg) {
-    error.hidden = false;
-    error.textContent = msg;
-    input.setAttribute('aria-invalid', 'true');
-    input.setAttribute('aria-errormessage', error.id);
-    input.focus();
-    return false;
-  }
-  function count(input) {
-    const raw = input.value.trim();
-    const value = Number(raw);
-    return /^\d+$/.test(raw) && Number.isSafeInteger(value) ? value : -1;
-  }
-  function raceComparison() {
-    const races = window.kart?.races;
-    const valid = Array.isArray(races) && races.length > 0 && races.every(r =>
-      Array.isArray(r?.teile) && r.teile.length === 3 &&
-      r.teile.every(n => Number.isSafeInteger(n) && n > 0) &&
-      r.teile.reduce((sum, n) => sum + n, 0) === r.runden);
-    if (!valid) {
-      note('Der Rundenvergleich ist gerade nicht verfügbar. Bitte prüft die Angaben auf der Preisseite.');
-      return;
-    }
-    compare.hidden = false;
-    node(compare, 'h3', 'Wie viel davon ist das eigentliche Rennen?');
-    node(compare, 'p', 'Die Zahl im Namen umfasst alle drei Teile. Die Runden sagen nicht, wie viele Minuten ihr fahrt.');
-    const cards = node(compare, 'div', '', 'fields');
-    for (const race of races) {
-      const row = node(cards, 'div');
-      const [training, qualifying, laps] = race.teile;
-      node(row, 'strong', 'Top Race ' + race.runden);
-      node(row, 'p', training + ' Runden Training, ' + qualifying + ' Runden Qualifikation, ' + laps + ' Runden Rennen.');
-    }
-    node(compare, 'p', 'Bei der Bahnmiete zählen Minuten. Die Zeitrennen über 30 und 45 Minuten sind eigene Formate. Die Top Races enthalten laut Beschreibung eine Siegerehrung mit Medaillen.');
-    node(compare, 'p', 'Dieser Vergleich zeigt den Ablauf. Ob ihr teilnehmen könnt und welche Termine frei sind, müsst ihr gesondert prüfen.', 'note');
-  }
-  function groupResult() {
-    const total = count(guests);
-    const n = count(drivers);
-    const amount = hoods.value.trim() ? count(hoods) : null;
-    if (total < 1) return invalid(guests, 'Tragt die Anzahl aller Gäste als ganze Zahl ab 1 ein.');
-    if (n < 1) return invalid(drivers, 'Tragt mindestens eine selbst fahrende Person als ganze Zahl ein.');
-    if (n > total) return invalid(drivers, 'Es können nicht mehr Personen fahren als Gäste kommen.');
-    if (amount !== null && (amount < 0 || amount > n)) {
-      return invalid(hoods, 'Tragt für die Fahrer eine ganze Zahl zwischen 0 und ' + n + ' ein oder lasst das Feld leer.');
-    }
-
-    headline.textContent = total + (total === 1 ? ' Gast' : ' Gäste') + ', ' +
-      (n === 1 ? 'eine Person fährt selbst' : n + ' fahren selbst');
-    if (check.value !== 'nein') {
-      paragraph(check.value === 'ja'
-        ? 'Bitte klärt vor der Buchung, wer welches Kart fahren darf. Für Kinder sind der Fahrersitz und der Beifahrersitz getrennt zu prüfen.'
-        : 'Klärt zuerst Alter, Größe und Gewicht der Fahrer. Die Voraussetzungen richten sich nach Kart und Angebot.');
-    } else {
-      note('Der Betrieb muss die Teilnahmebedingungen für das gewählte Rennen bestätigen.');
-    }
-    if (n > 10) {
-      paragraph('Der Betrieb nennt höchstens zehn Personen gleichzeitig auf der Strecke. Fragt nach mehreren Läufen oder Fahrerwechseln und der Fahrzeit pro Person.');
-    } else if (n < 7) {
-      paragraph('Die veröffentlichten Gruppentarife beginnen bei sieben Personen. Für weniger Fahrer könnt ihr die Einzelfahrten prüfen oder einen eigenen Termin anfragen.');
-    } else if (n < 10) {
-      paragraph(n === 7
-        ? 'Die Zeitrennen werden ab sieben Personen beschrieben. Das ist keine Zusage für ein Top Race.'
-        : 'Für Top Race 45 und 55 nennen die Produkttexte acht Fahrer als Untergrenze. Klärt die Mindestzahl für jedes Rennen vorab.');
-    }
-    if (exclusive.value === 'ja') {
-      if (n === 10) {
-        paragraph('Für zehn Fahrer beschreiben die vier Top Races und die Bahnmieten über 30 oder 45 Minuten eine eigene Bahn. Lasst euch die Alleinnutzung für euren Termin und bei einem möglichen Ausfall bestätigen.');
-      } else if (n < 10) {
-        paragraph('Zuschauer und Mitfahrer sichern keine Exklusivität. Unter zehn Fahrern können andere Gruppen dazukommen. Fragt ausdrücklich nach Alleinnutzung und Mindestpreis.');
-      } else {
-        paragraph('Klärt für jeden Lauf, ob andere Gäste mitfahren dürfen und wie lange die Bahn euch allein gehört.');
+'use strict'
+;(() => {
+  const $=id=>document.getElementById(id)
+  const {produkte,byId,number,gesamt,grundpreis,haube,zeit}=fahrten
+  const euro=n=>n.toLocaleString('de-DE')+' €'
+  if($('hilfe')){
+    function help(){
+      const mode=$('ziel').value, own=$('nurwir').checked
+      const group=mode==='gruppe', event=mode==='firma'
+      $('zahlen').hidden=!group&&!event
+      $('grenzen').hidden=!group
+      $('kinderwahl').hidden=mode!=='kind'
+      const n=number($('anzahl').value,1,999,0)
+      const g=number($('zuschauer').value,0,999,-1)
+      function recommend(message,label,url){
+        $('antwort').textContent=message
+        $('zielseite').textContent=label+' ↗'
+        $('zielseite').href=url
       }
-    } else if (exclusive.value === 'offen') {
-      paragraph('Wenn ihr unter euch bleiben möchtet, klärt die Alleinnutzung vor der Buchung. Ein Gruppentarif allein genügt dafür nicht.');
-    } else {
-      paragraph('Auch bei einem gemeinsamen Lauf mit anderen Gästen können eine Mindestzahl und ein Mindestpreis gelten.');
+      if(mode==='kind'){
+        const p=byId($('kind').value)
+        return recommend(p?p.info+'. '+p.hinweis:'Alter und Größe entscheiden, ob ein Kind selbst fahren kann. Im Twin-Kart fährt ein Erwachsener.', 'Kinderkarts ansehen','familie.html')
+      }
+      if(mode==='solo')return recommend('Für eine einzelne Fahrt mit 9 PS plant etwa 15 Minuten ein. Mindestgröße 160 cm. Klärt bei Jugendlichen das Alter vorab.','Einzelfahrt ansehen','buchen.html?angebot=einzel')
+      if(!n||g<0)return recommend('Prüft die Fahrer- und Gästezahl.','Alle Angebote','preise.html')
+      const url='events.html?anzahl='+n+'&gaeste='+g+'#eventplaner'
+      if(event||n>10)return recommend(n>10?'Fragt mehrere Läufe oder Fahrerwechsel an. Zuschauer können im Bistro mitfiebern.':'Plant Rennen und Bistro gemeinsam. Wir übernehmen eure Fahrer- und Gästezahl in den Anfragetext.','Event vorbereiten',url)
+      if($('eignung').value!=='ja')return recommend('Klärt die Teilnahme erst mit der Bahn. Für Kinder gibt es je nach Alter und Größe ein Junior- oder Twin-Kart.','Teilnahme klären','kontakt.html')
+      if(own&&n<10)return recommend('Mit weniger als zehn Fahrern ist eine eigene Bahn nicht gesichert. Fragt nach dem Mindestpreis für eure Gruppe.','Eigene Bahn anfragen',url)
+      if(n<7)return recommend('Gruppentarife beginnen bei sieben Fahrern. Prüft einzelne Startplätze und fragt nach einem gemeinsamen Lauf.','Einzelfahrten ansehen','preise.html?typ=einzel&anzahl='+n)
+      recommend(n===10?'Für zehn Fahrer kommen Top Race und Bahnmiete infrage. Vergleicht Rennrunden mit fester Bahnzeit. Lasst euch die Alleinnutzung bestätigen.':'Bahnmiete ist ab sieben Fahrern möglich. Ab acht kommen auch längere Top Races infrage. Andere Fahrer können dazukommen.', 'Passende Pakete','preise.html?anzahl='+n+(own?'&exklusiv=ja':''))
     }
-    if (amount === null) {
-      paragraph('Klärt, wer einen Leihhelm braucht und wie viele Hauben ihr zusätzlich kaufen müsst.');
-    } else if (amount === 0) {
-      paragraph('Ihr plant keinen Haubenkauf. Klärt bei Leihhelmen, ob mitgebrachte Hauben akzeptiert werden.');
-    } else {
-      paragraph('Fragt nach dem Gesamtpreis inklusive ' + (amount === 1 ? 'einer Sturmhaube' : amount + ' Sturmhauben') + ' und wann ihr diese bezahlt.');
+    $('hilfe').oninput=help
+    $('hilfe').onsubmit=e=>e.preventDefault()
+    help()
+    return
+  }
+  const query=new URLSearchParams(location.search)
+  const form=$('paketwahl'), menu=$('produkt'), count=$('zahl'), amount=$('neue')
+  const target=$('weiter'), total=$('rechnung')
+  const requested=byId(query.get('angebot'))||produkte.find(p=>p.regiondo&&p.regiondo===query.get('re-product-id'))
+  menu.value=requested&&requested.id!=='event'?requested.id:'einzel'
+  let raceCount=10, ticketCount=1
+  if(menu.value==='einzel')ticketCount=number(query.get('anzahl'),1,999,1)
+  else if(requested?.min>1)raceCount=number(query.get('anzahl'),1,999,10)
+  function line(label,price,large=false){
+    const row=document.createElement('div')
+    const cost=document.createElement('strong')
+    cost.textContent=price
+    if(large)row.className='sum'
+    row.append(label,cost)
+    total.append(row)
+  }
+  function calculate(){
+    const p=byId(menu.value), single=p.max===1
+    const n=single?1:number(count.value,1,999,0)
+    const extras=!(p.karte||p.id==='twin'||p.preis===null)
+    const mode=form.elements.extra.value
+    const extra=!extras||mode==='keine'?0:mode==='alle'?n:number(amount.value,1,n-1,-1)
+    const cost=gesamt(p,n,extra)
+    $('gruppe').hidden=single
+    $('extras').hidden=!extras
+    $('ausstattung').textContent=(single?'2':'3')+'. Sturmhauben'
+    $('allepreis').textContent='+'+euro(haube*n)
+    $('teilwahl').hidden=n<=1
+    $('teilfeld').hidden=mode!=='teil'||n<=1
+    amount.max=Math.max(1,n-1)
+    amount.disabled=$('teilfeld').hidden||!extras
+    count.disabled=single
+    $('bahninfo').textContent=p.id==='einzel'?'Bei Einzeltickets ist die Bahn nicht exklusiv. Prüft die freien Plätze für euren Lauf.':n===10?'Zehn Fahrer für die eigene Bahn. Klärt, was passiert, falls jemand ausfällt.':n>10?'Fragt für größere Gruppen mehrere Läufe oder Fahrerwechsel an.':'Unter zehn Fahrern können andere Gruppen dazukommen.'
+    const ok=n>=p.min&&n<=p.max
+    const valid=ok&&extra>=0
+    const online=valid&&p.regiondo&&p.preis!==null
+    const mini=document.createElement('strong')
+    mini.textContent=cost===null?'':euro(cost)+' ↓'
+    $('kurz').hidden=cost===null
+    $('kurz').replaceChildren(p.name+' · Richtpreis',mini)
+    total.replaceChildren()
+    $('bon').textContent=p.name
+    if(!ok||extra<0){
+      const error=!n?'Bitte eine Fahrerzahl eingeben.':!ok?n>10?'Bitte mehrere Läufe anfragen.':'Dieses Paket beginnt bei '+p.min+' Fahrern.':'Bitte die Anzahl der neuen Hauben prüfen.'
+      total.textContent=error
+    }else if(cost===null)total.textContent='Gesamtpreis auf Anfrage.'
+    else{
+      line(single?p.dauer:n+' × '+euro(p.preis),euro(grundpreis(p,n)))
+      if(extras)line(extra+' neue Hauben',euro(extra*haube))
+      line('Richtpreis',euro(cost),true)
     }
-    note('Der Preisvergleich zeigt ein Beispiel für zehn Fahrer. Den verbindlichen Gesamtpreis und die Zahlungstermine klärt ihr bei der regulären Buchung.');
-    if (n === 10) raceComparison();
-    if (n > 10) link('Event anfragen', 'events.html', true);
-    else if (n < 10 && exclusive.value === 'ja') call();
-    else link('Preise und Formate ansehen', n===10 ? ('preise.html'+(amount===null?'':'?hauben='+amount)+'#rennen') : 'preise.html', true);
-    if (n > 10 || (n < 10 && exclusive.value === 'ja')) link('Preise ansehen', 'preise.html');
-    if (check.value === 'ja' || total > n) link('Fahren mit Kindern', 'familie.html');
-    link('Registrierung klären', 'registrierung.html');
-    return true;
+    $('zahlung').textContent=online?'Onlinebuchung ab 01.04.2027. Prüft Anzahlung und Restbetrag vor dem Abschluss bei Regiondo. Nur das Paket wird übernommen.':'Verfügbarkeit, Ausrüstung und Zahlungsbedingungen bitte mit der Bahn klären.'
+    target.textContent=online?'Zur Buchungsseite ↗':n>10?'Mehrere Läufe anfragen ↗':'Mit der Bahn klären ↗'
+    target.href=online?'https://www.nordseering.de/gruppen.php?re-product-id='+p.regiondo:n>10?'events.html?anzahl='+n+'#eventplaner':'kontakt.html'
+    target.hidden=!n||extra<0
+    const url=new URL(location.href)
+    url.searchParams.delete('re-product-id')
+    url.searchParams.set('angebot',p.id)
+    if(n)url.searchParams.set('anzahl',n)
+    if(location.protocol!=='file:')history.replaceState(null,'',url)
+    document.dispatchEvent(new CustomEvent('paketwechsel',{detail:{id:p.id,valid}}))
   }
-  function soloResult() {
-    headline.textContent = 'Vor deiner Einzelfahrt';
-    paragraph(check.value === 'ja'
-      ? 'Bitte kläre deine Teilnahme vorab mit der Bahn. Für Junior- und Erwachsenenkarts gelten unterschiedliche Vorgaben.'
-      : 'Kläre vorab, ob du das gewünschte Kart fahren darfst.');
-    paragraph('Prüfe die Startzeit und die Fahrdauer. Ein Gruppenrennen kann die Strecke belegen. Die Fahrerregistrierung sichert dir keinen Startplatz.');
-    if (check.value !== 'nein') call();
-    else link('Zur Buchungsvorschau', 'buchen.html', true);
-    link('Einzelfahrten ansehen', 'preise.html');
-    link('Fahrerregistrierung', 'registrierung.html');
-  }
-  function familyResult() {
-    headline.textContent = 'Mit Kindern auf die Bahn';
-    if (role.value !== 'mitfahren') {
-      paragraph('Im Junior-Kart fährt das Kind selbst. Die Bahn nennt mindestens 10 Jahre und 150 cm. Beide Angaben und die Verfügbarkeit für euren Besuch vorab prüfen.');
+  function changePackage(rebuild=true){
+    const p=byId(menu.value)
+    $('umfang').textContent=p.dauer+' · '+zeit(p).replace(/\.$/,'')+'. '+p.info+'. '+p.inklusive+'.'
+    $('regel').textContent=p.hinweis
+    count.value=p.id==='einzel'?ticketCount:raceCount
+    if((p.max===1||+count.value<=1)&&form.elements.extra.value==='teil')form.elements.extra.value='keine'
+    const list=$('varianten')
+    if(rebuild){
+      list.replaceChildren()
+      if(!p.karte)for(const v of produkte.filter(v=>v.typ===p.typ&&!v.karte)){
+        if(v.typ==='einzel')continue
+        const l=document.createElement('label')
+        const input=document.createElement('input')
+        input.type='radio';input.name='paket';input.value=v.id;input.checked=v.id===p.id
+        const name=document.createElement('span')
+        name.textContent=v.typ==='kinder'?v.name:v.dauer
+        const price=document.createElement('strong')
+        price.textContent=v.preis===null?'Anfrage':euro(v.preis)
+        l.append(input,name,price)
+        list.append(l)
+      }
     }
-    if (role.value !== 'selbst') {
-      paragraph('Im Twin-Kart fährt ein Erwachsener mit einem Kind als Beifahrer. Die Preisliste nennt 3 bis 10 Jahre für das Kind. Bitte klärt die Größen- und Gewichtsvorgaben und ob der Preis für beide gilt.');
+    calculate()
+  }
+  form.onsubmit=e=>e.preventDefault()
+  form.oninput=e=>{
+    if(e.target===menu)return changePackage()
+    if(e.target.name==='paket'){menu.value=e.target.value;return changePackage(false)}
+    if(e.target===count){
+      if(menu.value==='einzel')ticketCount=count.value
+      else raceCount=count.value
+      if(+count.value<=1&&form.elements.extra.value==='teil')form.elements.extra.value='keine'
     }
-    note('Klärt auch, wer sich registrieren muss und welche Nachweise ihr für Minderjährige mitbringen sollt.');
-    link('Familieninformationen', 'familie.html', true);
-    link('Registrierung klären', 'registrierung.html');
+    calculate()
   }
-  function eventResult() {
-    headline.textContent = 'Euer individuelles Event';
-    paragraph('Nennt bei der Anfrage euren Wunschtag, die Zahl der Gäste und der Fahrer, die gewünschte Fahrzeit und ob ihr die Bahn für euch allein möchtet.');
-    paragraph('Fragt bei mehr als zehn Fahrern nach Wechseln oder mehreren Läufen. Klärt auch, ob ihr das Bistro nutzen könnt und welche Verpflegung angeboten wird.');
-    note('Eine Anfrage hält keinen Termin frei. Wartet auf ein Angebot und eine ausdrückliche Buchungsbestätigung.');
-    link('Zum Eventkontakt', 'events.html', true);
-  }
-
-  form.addEventListener('input', clear);
-  form.addEventListener('change', event => {
-    clear();
-    if (event.target === mode) setMode();
-  });
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    clear();
-    if (mode.value === 'gruppe' && !groupResult()) return;
-    if (mode.value === 'einzel') soloResult();
-    if (mode.value === 'familie') familyResult();
-    if (mode.value === 'event') eventResult();
-    results.hidden = false;
-    headline.focus();
-    headline.scrollIntoView({block:'center'});
-  });
-  byId('beratung-aendern').addEventListener('click', () => {
-    clear();
-    mode.focus();
-    mode.scrollIntoView({block:'center'});
-  });
-  setMode();
-  form.hidden = false;
-})();
+  changePackage()
+})()

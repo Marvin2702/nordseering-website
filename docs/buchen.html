@@ -1,48 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"/>
-<meta content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'" http-equiv="Content-Security-Policy"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="noindex,nofollow" name="robots"/>
-<meta content="no-referrer" name="referrer"/>
-<link href="data:," rel="icon"/>
-<title>Testseite · Buchung testen | Nordseering Büsum</title>
-<meta content="Wählt eine Fahrt aus und probiert den Ablauf aus. Es werden keine echten Termine oder Zahlungen verarbeitet." name="description"/>
-<link href="stil.css" rel="stylesheet"/>
-<script defer="" src="daten.js"></script>
-<script defer="" src="seite.js"></script></head>
-<body><a class="skip" href="#inhalt">Zum Inhalt</a>
-<div class="ribbon">
-<div class="wrap"><span><span class="dot"></span>Testseite · Keine Buchungen</span><a href="https://www.nordseering.de/" rel="noreferrer">Zur aktuellen Website ↗</a></div></div>
-<header>
-<div class="wrap"><a class="logo" href="index.html"><svg aria-hidden="true" class="flag" height="44" viewbox="0 0 52 42" width="50"><g transform="skewX(-15) translate(12,1)"><path d="M0 0h12v10H0zm24 0h12v10H24zM12 10h12v10H12zM0 20h12v10H0zm24 0h12v10H24z" fill="currentColor"></path><path d="M-1 35h37v5H-1z" fill="#fc552c"></path></g></svg><span>Nordseering <small>Büsum</small></span><span class="sr"> Startseite</span></a><button aria-controls="links" aria-expanded="false" id="menu">Menü</button>
-<nav aria-label="Hauptmenü" id="links"><a href="preise.html">Fahrten &amp; Preise</a><a href="familie.html">Kinder</a><a href="events.html">Events</a><a href="besuch.html">Euer Besuch</a><a href="registrierung.html">Registrierung</a></nav><a class="btn" href="buchen.html">Buchen <span aria-hidden="true">↗</span></a></div></header>
-<main id="inhalt">
-<section class="intro">
-<div class="wrap">
-<div class="eyebrow">Nordseering   /   Büsum</div>
-<h1>Buchung testen</h1>
-<p>Wählt eine Fahrt aus und probiert den Ablauf aus. Es werden keine echten Termine oder Zahlungen verarbeitet.</p></div></section>
-<section class="wrap block">
-<div class="panel" id="testbuchung">
-<h2>Fahrt auswählen</h2>
-<p>Vorschau des Ablaufs mit Regiondo. Die folgenden Beispiele laufen ohne Verbindung zum Buchungssystem.</p>
-
-<div class="fields">
-<label>Fahrt<select id="angebot"><option value="einzel">Einzelfahrt · 9 PS</option><option value="top-25">Top Race 25</option><option value="top-35">Top Race 35</option><option value="top-45">Top Race 45</option><option value="top-55">Top Race 55</option><option value="bahn-30">Bahnmiete · 30 Minuten</option><option value="bahn-45">Bahnmiete · 45 Minuten</option><option value="bahn-60">Bahnmiete · 60 Minuten</option></select></label>
-
-<label>Testsituation<select id="szenario"><option value="plan">Buchung vorbereiten</option><option value="full">Wunschtermin ausgebucht</option><option value="error">Technische Störung</option></select></label></div>
-
-<div aria-live="polite">
-<p id="auswahl"></p>
-<p class="note" id="hilfe"></p></div>
-
-<div class="actions"><a class="btn" href="preise.html#rennen">Rennen vergleichen</a><a class="btn alt" href="kontakt.html">Kontakt</a></div>
-<noscript>Für die interaktive Vorschau ist JavaScript erforderlich.</noscript></div></section></main>
-<footer>
-<div class="wrap">
-<div><a class="logo" href="index.html"><svg aria-hidden="true" class="flag" height="44" viewbox="0 0 52 42" width="50"><g transform="skewX(-15) translate(12,1)"><path d="M0 0h12v10H0zm24 0h12v10H24zM12 10h12v10H12zM0 20h12v10H0zm24 0h12v10H24z" fill="currentColor"></path><path d="M-1 35h37v5H-1z" fill="#fc552c"></path></g></svg><span>Nordseering <small>Büsum</small></span><span class="sr"> Startseite</span></a>
-<p>Segeltörn 1 · 25761 Büsum<br/><a href="kontakt.html">Kontakt zur Kartbahn</a></p></div>
-<nav aria-label="Weitere Seiten"><a href="kartbahn.html">Die Kartbahn</a><a href="beratung.html">Fahrt finden</a><a href="gutscheine.html">Gutscheine</a><a href="kindergeburtstag.html">Kindergeburtstag</a><a href="bistro.html">Bistro</a><a href="eisbar.html">Eisbar</a><a href="aktuelles.html">Aktuelles</a><a href="jobs.html">Jobs</a><a href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></nav></div>
-<div class="wrap legal">Öffentliche Testseite · Alle Berechnungen sind Beispiele · Keine Reservierung oder Zahlung möglich</div></footer></body></html>
+<meta charset="utf-8">
+<meta content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'" http-equiv="Content-Security-Policy">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta content="noindex,nofollow" name="robots">
+<meta name="referrer" content="no-referrer">
+<title>Kartfahrt buchen | Nordseering Büsum</title>
+<meta name="description" content="Wählt ein Paket, die Anzahl der Fahrer und die Ausrüstung. Seht eure Kosten vor der Terminwahl.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+<script defer src="daten.js"></script>
+<script defer src="seite.js"></script>
+<script defer src="berater.js"></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header><div class="wrap top">
+  <a class="logo" href="index.html"><svg width="30" height="32" viewBox="0 0 42 39" aria-hidden="true"><g transform="skewX(-15) translate(11 1)" fill="currentColor"><path d="M0 0h10v10H0zm20 0h10v10H20zM10 10h10v10H10zM0 20h10v10H0zm20 0h10v10H20z"/><path d="M0 34h30v4H0z" fill="#ff5933"/></g></svg><span>Nordseering Büsum<small>Saisonstart 01.04.2027</small></span></a>
+  <nav id="links" aria-label="Hauptmenü"><a href="preise.html">Fahrten &amp; Preise</a><a href="familie.html">Kinder</a><a href="events.html">Firmenevents</a><a href="besuch.html">Euer Besuch</a><a href="registrierung.html">Registrierung</a></nav>
+  <a class="btn book" href="buchen.html">Buchen <span aria-hidden="true">↗</span></a>
+  <button type="button" class="alt" id="menu" aria-controls="links" aria-expanded="false">Menü</button>
+</div></header>
+<main id="inhalt" class="wrap block"><h1>Fahrt zusammenstellen</h1>
+<noscript>Für die Preisberechnung bitte JavaScript einschalten. <a href="preise.html">Alle Angebote</a> oder <a href="tel:+4948349628962">04834 9628962</a>.</noscript>
+<a href="#bon" id="kurz" hidden></a>
+<div class="config">
+  <form id="paketwahl">
+    <fieldset><legend>1. Fahrt auswählen</legend>
+      <label>Paket<select id="produkt"><option value="einzel">Einzelfahrt · 9 PS · 22 €</option><option value="junior">Junior-Kart · 22 €</option><option value="twin">Twin-Kart · 29 €</option><option value="top-25">Top Race 25 · 46 €</option><option value="top-35">Top Race 35 · 56 €</option><option value="top-45">Top Race 45 · 66 €</option><option value="top-55">Top Race 55 · 76 €</option><option value="bahn-30">Bahnmiete 30 · 46 €</option><option value="bahn-45">Bahnmiete 45 · 62 €</option><option value="bahn-60">Bahnmiete 60 · auf Anfrage</option><option value="karte-9">10er-Karte · 9 PS · 210 €</option><option value="karte-junior">10er-Karte · Junior · 210 €</option></select></label>
+      <div id="varianten" class="options"></div><p id="umfang"></p><p id="regel" class="note"></p>
+      <a href="preise.html">Alle Pakete vergleichen ↗</a>
+    </fieldset>
+    <fieldset id="gruppe"><legend>2. Wer fährt?</legend>
+      <label>Anzahl der Fahrer<input type="number" inputmode="numeric" id="zahl" min="1" max="999" value="10" placeholder="Alle" required></label>
+      <p class="note" id="bahninfo"></p>
+    </fieldset>
+    <fieldset id="extras"><legend id="ausstattung">3. Sturmhauben</legend>
+      <p>Bei einem Leihhelm braucht ihr eine Sturmhaube. Ihr könnt eure eigene mitbringen oder für 4 € eine kaufen.</p>
+      <div class="options">
+        <label><input type="radio" name="extra" value="keine" checked><span><b>Schon vorhanden</b><small>Alle bringen eine mit</small></span><strong>0 €</strong></label>
+        <label><input type="radio" name="extra" value="alle"><span><b>Für alle kaufen</b><small>4 € je Haube</small></span><strong id="allepreis"></strong></label>
+        <label id="teilwahl"><input type="radio" name="extra" value="teil"><span><b>Für einige kaufen</b><small>Anzahl selbst wählen</small></span></label>
+      </div>
+      <div id="teilfeld" hidden><label>Neue Sturmhauben<input type="number" inputmode="numeric" id="neue" min="1" max="10" value="1" placeholder="Alle" required></label></div>
+    </fieldset>
+  </form>
+  <div><aside class="panel bill" aria-labelledby="bon">
+    <span class="flagline">Eure Auswahl</span><h2 id="bon">Kosten im Überblick</h2>
+    <div role="status" id="rechnung"></div>
+    <p class="note">Unverbindliche Rechnung. Kein Buchungsabschluss und keine Zahlung auf dieser Seite.</p>
+    <p id="zahlung"></p><a id="weiter" class="btn" href="kontakt.html">Verfügbarkeit anfragen</a>
+    <p><a href="registrierung.html">Vor der Fahrt registrieren ↗</a></p>
+  </aside></div>
+</div>
+<div id="anbieter"></div>
+<section class="block"><h2>Rund um eure Buchung</h2>
+<details><summary>Der Wunschtermin ist ausgebucht</summary><p>Prüft eine andere Startzeit oder ein anderes Paket. Bei großen Gruppen fragt uns nach mehreren Läufen. <a href="tel:+4948349628962">04834 9628962</a></p></details>
+<details><summary>Die Buchung wurde unterbrochen</summary><p>Prüft zuerst, ob eine Bestätigung eingegangen ist. Bei unklarem Zahlungsstatus klärt den Vorgang unter <a href="tel:+4948349628962">04834 9628962</a>, bevor ihr erneut bucht.</p></details>
+<details><summary>Wie geht es nach der Bestätigung weiter?</summary><p>Registriert euch vor der Anreise und bringt die Bestätigung mit. Für eine Einzelfahrt 20 Minuten, für Gruppenrennen 30 Minuten vor dem Start da sein.</p></details></section>
+</main>
+<footer><div class="wrap foot">
+<div><strong>Nordseering Büsum</strong><br>Segeltörn 1 · 25761 Büsum<br><a href="tel:+4948349628962">04834 9628962</a></div>
+<div><a href="beratung.html">Fahrt finden</a><a href="gutscheine.html">Gutscheine</a><a href="kindergeburtstag.html">Kindergeburtstag</a></div>
+<div><a href="kartbahn.html">Kartbahn</a><a href="bistro.html">Bistro</a><a href="eisbar.html">Eisbar</a></div>
+<div><a href="aktuelles.html">Aktuelles</a><a href="kontakt.html">Kontakt</a><a href="jobs.html">Jobs</a></div>
+<div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div>
+</div></footer>
+</body>
+</html>

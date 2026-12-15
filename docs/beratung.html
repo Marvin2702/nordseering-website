@@ -1,149 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"/>
-<meta content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'" http-equiv="Content-Security-Policy"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="noindex,nofollow" name="robots"/>
-<meta content="no-referrer" name="referrer"/>
-<link href="data:," rel="icon"/>
-<title>Testseite · Fahrt finden | Nordseering Büsum</title>
-<meta content="Wer fährt selbst und wer fährt mit? Prüft, welche Möglichkeiten ihr vor der Buchung klären solltet." name="description"/>
-<link href="stil.css" rel="stylesheet"/>
-<script defer="" src="daten.js"></script>
-<script defer="" src="seite.js"></script>
-<script defer="" src="berater.js"></script></head>
-<body><a class="skip" href="#inhalt">Zum Inhalt</a>
-<div class="ribbon">
-<div class="wrap"><span><span class="dot"></span>Testseite · Keine Buchungen</span><a href="https://www.nordseering.de/" rel="noreferrer">Zur aktuellen Website ↗</a></div></div>
-<header>
-<div class="wrap"><a class="logo" href="index.html"><svg aria-hidden="true" class="flag" height="44" viewbox="0 0 52 42" width="50"><g transform="skewX(-15) translate(12,1)"><path d="M0 0h12v10H0zm24 0h12v10H24zM12 10h12v10H12zM0 20h12v10H0zm24 0h12v10H24z" fill="currentColor"></path><path d="M-1 35h37v5H-1z" fill="#fc552c"></path></g></svg><span>Nordseering <small>Büsum</small></span><span class="sr"> Startseite</span></a><button aria-controls="links" aria-expanded="false" id="menu">Menü</button>
-<nav aria-label="Hauptmenü" id="links"><a href="preise.html">Fahrten &amp; Preise</a><a href="familie.html">Kinder</a><a href="events.html">Events</a><a href="besuch.html">Euer Besuch</a><a href="registrierung.html">Registrierung</a></nav><a class="btn" href="buchen.html">Buchen <span aria-hidden="true">↗</span></a></div></header>
-<main id="inhalt">
-<section class="intro">
-<div class="wrap">
-<div class="eyebrow">Nordseering   /   Büsum</div>
-<h1>Fahrt finden</h1>
-<p>Wer fährt selbst und wer fährt mit? Prüft, welche Möglichkeiten ihr vor der Buchung klären solltet.</p></div></section>
-<section class="wrap block">
-<section aria-labelledby="beratung-titel" id="berater">
-
-<h2 id="beratung-titel">Was habt ihr vor?</h2>
-
-<p>Vergleicht die Rennabläufe oder klärt, welche Fragen vor der Fahrt noch offen sind.</p>
-
-<form autocomplete="off" class="panel" hidden="" id="beratung-form" novalidate="">
-
-<div class="fields">
-
-<label for="anlass">Was plant ihr?
-        <select id="anlass">
-<option value="gruppe">Ein Rennen als Gruppe</option>
-<option value="einzel">Eine Fahrt für mich</option>
-<option value="familie">Einen Besuch mit Kindern</option>
-<option value="event">Ein Firmen- oder Teamevent</option>
-</select>
-</label>
-</div>
-
-<div id="beratung-gruppe">
-
-<p class="note">Als Beispiel sind zehn Gäste eingetragen, die alle selbst fahren. Passt die Zahlen für eure Gruppe an.</p>
-
-<div class="fields">
-
-<label for="personen">Gäste insgesamt
-          <input aria-describedby="beratung-zahl" id="personen" inputmode="numeric" type="text" value="10"/>
-</label>
-
-<label for="fahrer">Davon fahren selbst
-          <input aria-describedby="beratung-zahl" id="fahrer" inputmode="numeric" type="text" value="10"/>
-</label>
-
-<label for="exklusiv">Wollt ihr die Bahn für euch?
-          <select id="exklusiv">
-<option value="ja">Ja, nur unsere Gruppe</option>
-<option value="nein">Andere dürfen mitfahren</option>
-<option value="offen">Noch offen</option>
-</select>
-</label>
-</div>
-
-<p class="note" id="beratung-zahl">Zuschauer und Kinder auf dem Beifahrersitz zählen nur bei den Gästen mit.</p>
-</div>
-
-<div id="beratung-teilnahme">
-
-<div class="fields">
-
-<label for="teilnahme" id="beratung-frage"><span id="beratung-frage-text">Fährt jemand unter 16 Jahren, unter 160 cm oder über 120 kg selbst?</span>
-<select aria-describedby="beratung-grenzen" id="teilnahme">
-<option value="offen">Noch unklar</option>
-<option value="nein">Nein</option>
-<option value="ja">Ja</option>
-</select>
-</label>
-</div>
-
-<p class="note" id="beratung-grenzen">Diese Frage hilft bei der Vorbereitung. Die Testseite gibt keine Teilnahme frei.</p>
-</div>
-
-<div id="beratung-hauben">
-
-<div class="fields">
-
-<label for="hauben">Wie viele Sturmhauben wollt ihr kaufen?
-          <input aria-describedby="beratung-hauben-hinweis" id="hauben" inputmode="numeric" placeholder="Noch unklar" type="text"/>
-</label>
-</div>
-
-<p class="note" id="beratung-hauben-hinweis">Bei einem Leihhelm ist eine Haube Pflicht. Wenn ihr die Anzahl noch nicht kennt, lasst das Feld leer.</p>
-</div>
-
-<div hidden="" id="beratung-familie">
-
-<div class="fields">
-
-<label for="rolle">Was möchten die Kinder?
-          <select id="rolle">
-<option value="offen">Wir möchten beides vergleichen</option>
-<option value="selbst">Selbst fahren</option>
-<option value="mitfahren">Mit einem Erwachsenen mitfahren</option>
-</select>
-</label>
-</div>
-</div>
-
-<p hidden="" id="beratung-event">Für mehrere Teams, Fahrerwechsel oder eine Feier mit Bistro könnt ihr ein individuelles Angebot anfragen.</p>
-
-<p hidden="" id="beratung-fehler" role="alert"></p>
-<button class="btn" id="beratung-start" type="submit">Rennen vergleichen</button>
-
-<p class="note">Bitte nur Beispieldaten verwenden. Die Auswahlhilfe reserviert keinen Platz.</p>
+<meta charset="utf-8">
+<meta content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'" http-equiv="Content-Security-Policy">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta content="noindex,nofollow" name="robots">
+<meta name="referrer" content="no-referrer">
+<title>Fahrt finden | Nordseering Büsum</title>
+<meta name="description" content="Findet eine passende Kartfahrt für einzelne Fahrer, Familien oder eure Gruppe.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+<script defer src="daten.js"></script>
+<script defer src="seite.js"></script>
+<script defer src="berater.js"></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header><div class="wrap top">
+  <a class="logo" href="index.html"><svg width="30" height="32" viewBox="0 0 42 39" aria-hidden="true"><g transform="skewX(-15) translate(11 1)" fill="currentColor"><path d="M0 0h10v10H0zm20 0h10v10H20zM10 10h10v10H10zM0 20h10v10H0zm20 0h10v10H20z"/><path d="M0 34h30v4H0z" fill="#ff5933"/></g></svg><span>Nordseering Büsum<small>Saisonstart 01.04.2027</small></span></a>
+  <nav id="links" aria-label="Hauptmenü"><a href="preise.html">Fahrten &amp; Preise</a><a href="familie.html">Kinder</a><a href="events.html">Firmenevents</a><a href="besuch.html">Euer Besuch</a><a href="registrierung.html">Registrierung</a></nav>
+  <a class="btn book" href="buchen.html">Buchen <span aria-hidden="true">↗</span></a>
+  <button type="button" class="alt" id="menu" aria-controls="links" aria-expanded="false">Menü</button>
+</div></header>
+<main id="inhalt" class="wrap block"><h1>Fahrt finden</h1>
+<p class="lead">Zählt nur diejenigen, die selbst fahren. Mitfahrer und Zuschauer gebt ihr getrennt an.</p>
+<div class="two">
+<form id="hilfe" class="panel">
+<label>Was plant ihr?<select id="ziel"><option value="gruppe">Ein Rennen in der Gruppe</option><option value="solo">Eine Einzelfahrt</option><option value="kind">Fahren mit Kindern</option><option value="firma">Einen Betriebsausflug</option></select></label>
+<div id="zahlen" class="fields"><label>Fahrer<input type="number" inputmode="numeric" id="anzahl" min="1" max="999" value="10" placeholder="Alle" required></label> <label>Zuschauer<input type="number" inputmode="numeric" id="zuschauer" min="0" max="999" value="0" placeholder="Alle" required></label></div>
+<div id="grenzen"><label>Sind alle Fahrer mindestens 16 Jahre alt, 160 cm groß und höchstens 120 kg schwer?<select id="eignung"><option value="offen">Noch unklar</option><option value="ja">Ja</option><option value="nein">Nein</option></select></label>
+<label class="check"><input type="checkbox" id="nurwir" checked> Wir möchten die Bahn für uns</label></div>
+<div id="kinderwahl" hidden><label>Wer soll fahren?<select id="kind"><option value="beide">Beides vergleichen</option><option value="junior">Das Kind selbst</option><option value="twin">Ein Erwachsener mit Kind</option></select></label></div>
 </form>
-<noscript>
-
-<p>Für die Entscheidungshilfe brauchst du JavaScript. Alle Informationen findest du auch unter <a href="preise.html">Preise und Rennen</a>, <a href="familie.html">Fahren mit Kindern</a> und <a href="events.html">Events</a>.</p>
-</noscript>
-
-<div aria-labelledby="beratung-ergebnis-titel" class="panel" hidden="" id="beratung-ergebnis">
-
-<h2 id="beratung-ergebnis-titel" tabindex="-1"></h2>
-
-<div id="beratung-text"></div>
-
-<div hidden="" id="beratung-vergleich"></div>
-
-<div id="beratung-weiter"></div>
-<button class="btn alt" id="beratung-aendern" type="button">Angaben ändern</button>
-</div>
-
-<p>Schon entschieden? <a href="buchen.html">Zur Buchungsvorschau</a> oder <a href="kontakt.html">Kontakt</a>.</p>
-</section>
-</section></main>
-<footer>
-<div class="wrap">
-<div><a class="logo" href="index.html"><svg aria-hidden="true" class="flag" height="44" viewbox="0 0 52 42" width="50"><g transform="skewX(-15) translate(12,1)"><path d="M0 0h12v10H0zm24 0h12v10H24zM12 10h12v10H12zM0 20h12v10H0zm24 0h12v10H24z" fill="currentColor"></path><path d="M-1 35h37v5H-1z" fill="#fc552c"></path></g></svg><span>Nordseering <small>Büsum</small></span><span class="sr"> Startseite</span></a>
-<p>Segeltörn 1 · 25761 Büsum<br/><a href="kontakt.html">Kontakt zur Kartbahn</a></p></div>
-<nav aria-label="Weitere Seiten"><a href="kartbahn.html">Die Kartbahn</a><a aria-current="page" href="beratung.html">Fahrt finden</a><a href="gutscheine.html">Gutscheine</a><a href="kindergeburtstag.html">Kindergeburtstag</a><a href="bistro.html">Bistro</a><a href="eisbar.html">Eisbar</a><a href="aktuelles.html">Aktuelles</a><a href="jobs.html">Jobs</a><a href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></nav></div>
-<div class="wrap legal">Öffentliche Testseite · Alle Berechnungen sind Beispiele · Keine Reservierung oder Zahlung möglich</div></footer></body></html>
+<section class="panel bill"><h2>Eure Möglichkeiten</h2><p id="antwort" role="status"></p><a class="btn" id="zielseite" href="preise.html">Alle Angebote</a><p><a href="kontakt.html">Persönlich beraten lassen</a></p></section></div>
+</main>
+<footer><div class="wrap foot">
+<div><strong>Nordseering Büsum</strong><br>Segeltörn 1 · 25761 Büsum<br><a href="tel:+4948349628962">04834 9628962</a></div>
+<div><a href="beratung.html">Fahrt finden</a><a href="gutscheine.html">Gutscheine</a><a href="kindergeburtstag.html">Kindergeburtstag</a></div>
+<div><a href="kartbahn.html">Kartbahn</a><a href="bistro.html">Bistro</a><a href="eisbar.html">Eisbar</a></div>
+<div><a href="aktuelles.html">Aktuelles</a><a href="kontakt.html">Kontakt</a><a href="jobs.html">Jobs</a></div>
+<div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div>
+</div></footer>
+</body>
+</html>
