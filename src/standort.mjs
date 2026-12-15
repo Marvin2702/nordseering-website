@@ -16,7 +16,7 @@ export const tel=`<a href="tel:${ort.telefon}">${ort.anzeige}</a>`
 export const anrufen=`<a class="btn" href="tel:${ort.telefon}">${ort.anzeige} anrufen</a>`
 export const route=`<a href="${ort.karte.replaceAll('&','&amp;')}" rel="noreferrer">Nordseering in Google Maps öffnen ↗</a>`
 export const adresse=`${ort.haus} · ${ort.plz} ${ort.stadt}`
-export const profil='700 Meter Outdoor-Kartbahn direkt am Nordseedeich in Büsum.'
+export const profil='700 Meter Outdoor-Kartbahn direkt an der Nordsee in Büsum.'
 export const zeiten=`<table class="zeiten"><caption>Öffnungszeiten ab <time datetime="${ort.start}">${start}</time></caption>
 <tbody>${ort.woche.map(row=>`<tr><th scope="row">${row.label}</th><td>${row.von===row.bis?'Ruhetag':row.von+'–'+row.bis+' Uhr'}</td></tr>`).join('\n')}</tbody></table>`
 export const vorab=`<aside class="schritte" aria-label="Vor der Fahrt"><a href="buchen.html">Feste Startzeit wählen</a><a href="registrierung.html">Vor der Anreise registrieren</a><span><b>Check-in</b> 20 Min. vorher · Gruppenrennen 30 Min.</span></aside>`
@@ -24,8 +24,8 @@ export const bilder={
   3:[1280,766,'Vier Karts auf der Geraden vor den Panoramafenstern des Bistros in Büsum'],
   7:[1280,854,'Mehrere Karts in der Kurve vor der Einfahrt zur Boxengasse des Nordseerings'],
   11:[1280,505,'Blick über die Kurven der Outdoor-Kartbahn in Büsum zum Deich und zur Nordsee'],
-  28:[1280,723,'Fahrer mit rotem Helm im RiMO-Kart auf der Outdoor-Bahn am Nordseedeich in Büsum'],
-  36:[1280,536,'Karts in zwei Reihen auf der Startgeraden am Nordseedeich in Büsum'],
+  28:[1280,723,'Fahrer mit rotem Helm im RiMO-Kart auf der Outdoor-Bahn direkt an der Nordsee in Büsum'],
+  36:[1280,536,'Karts in zwei Reihen auf der Startgeraden direkt an der Nordsee in Büsum'],
   39:[1600,963,'Drei Fahrer in einer von Reifen gesäumten Kurve des Nordseerings in Büsum']
 }
 export function photo(id,typ='photo'){

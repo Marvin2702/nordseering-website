@@ -32,7 +32,7 @@ const home=`<main id="inhalt">
 <p>${profil}</p>
 <div class="actions"><a class="btn" href="preise.html">Fahrten &amp; Preise ↗</a><a href="beratung.html">Fahrt finden</a></div></div></div>${photo(39,'hero')}</div>
 <div class="wrap block">
-<div class="vertrauen"><a href="kartbahn.html">Seit 1998 am Deich</a><a href="kartbahn.html">RiMO Alpha 2 mit TÜV-GS-Zeichen</a><a href="bistro.html">Bistro mit Streckenblick</a></div>
+<div class="vertrauen"><a href="kartbahn.html">Seit 1998 an der Nordsee</a><a href="kartbahn.html">RiMO Alpha 2 mit TÜV-GS-Zeichen</a><a href="bistro.html">Bistro mit Streckenblick</a></div>
 <div class="cards homecards">${[
   [28,'Einzelfahrt','9 PS · ab 16 Jahren und 160 cm','Ab '+byId('einzel').preis+' €','buchen.html?angebot=einzel'],
   [7,'Mit Kindern','Junior-Kart ab 10 Jahren oder im Twin mitfahren','Ab '+byId('junior').preis+' €','familie.html'],
@@ -154,7 +154,7 @@ ${field('Was plant ihr?','ziel',[['gruppe','Ein Rennen in der Gruppe'],['solo','
 </form>
 <section class="panel bill"><h2>Eure Möglichkeiten</h2><p id="antwort" role="status"></p><a class="btn" id="zielseite" href="preise.html">Alle Angebote</a><p><a href="kontakt.html">Persönlich beraten lassen</a></p></section></div>`)
 const pages={
-  index:['Kartfahren in Büsum an der Nordsee','Outdoor-Kartbahn am Nordseedeich. Findet eure Einzelfahrt, Kinderkarts und Gruppenrennen mit Preisen und Anfahrt in Büsum.',home],
+  index:['Kartfahren in Büsum an der Nordsee','Outdoor-Kartbahn direkt an der Nordsee. Findet eure Einzelfahrt, Kinderkarts und Gruppenrennen mit Preisen und Anfahrt in Büsum.',home],
   preise:['Fahrten &amp; Preise','Vergleicht Preise, Fahrzeiten, Rennrunden und Leistungen der Kartbahn in Büsum. Filtert nach Fahrerzahl, Budget und eigener Bahn.',prices],
   familie:['Kartfahren mit Kindern in Büsum','Junior-Kart oder als Kind im Twin-Kart mitfahren? Vergleicht Preise, Mindestalter und Körpergröße für eure Fahrt in Büsum.',family],
   registrierung:['Fahrerregistrierung bei RC-Timing','Öffnet die RC-Timing-Registrierung für den Nordseering und plant euren Check-in in Büsum.',rc],

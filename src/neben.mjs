@@ -33,7 +33,7 @@ export const neben = {
       <p>Die Bahn kann für Gruppen reserviert sein. Fragt bei uns nach, bevor ihr spontan vorbeikommt.</p>
       <a href="tel:${ort.telefon}">Freie Fahrzeiten erfragen · ${ort.anzeige}</a></section>
       <section class="panel"><h2>So findet ihr uns</h2>
-      <p><strong>${adresse}</strong></p><p>Nehmt auf der A23 die Abfahrt Heide-West, folgt der B 203 nach Büsum und fahrt in Richtung Hafen. Am Nordseedeich liegt die Kartbahn. Ihr könnt direkt an der Strecke parken.</p>
+      <p><strong>${adresse}</strong></p><p>Nehmt auf der A23 die Abfahrt Heide-West, folgt der B 203 nach Büsum und fahrt in Richtung Hafen. Ihr könnt direkt an der Strecke parken.</p>
       <p>${route}</p>
       <a href="kartbahn.html">Die 700-Meter-Strecke ansehen ↗</a></section>
     </div>
@@ -91,10 +91,10 @@ export const neben = {
     ${actions(phone,'kontakt.html','Anschrift und Kontakt')}`
   ],
   kartbahn: [
-    'Die Kartbahn am Nordseedeich',
+    'Die Kartbahn direkt an der Nordsee',
     '700 Meter unter freiem Himmel am Büsumer Hafen. Wählt eine Einzelfahrt oder ein Gruppenrennen mit Zeitnahme.',
-    `<p class="lead">Eine Runde über den Nordseering führt euch 700 Meter durch das Büsumer Hafengebiet direkt am Deich.</p>
-    <p>Seit 1998 fahren wir hier am Deich. Unser 9-PS-Kart RiMO Alpha 2 trägt das GS-Zeichen des TÜV Rheinland. Ihr könnt es ab 16 Jahren und mindestens 160 cm Körpergröße fahren.</p>
+    `<p class="lead">Seit 1998 dreht ihr im Büsumer Hafengebiet eure Runden. Jede Runde ist 700 Meter lang.</p>
+    <p>Unser 9-PS-Kart RiMO Alpha 2 trägt das GS-Zeichen des TÜV Rheinland. Ihr könnt es ab 16 Jahren und mindestens 160 cm Körpergröße fahren.</p>
     <p>Fahrt zum Kennenlernen einen einzelnen Lauf oder messt euch im Gruppenrennen mit Zeitnahme. Beim Top Race zählen Training, Qualifikation und Rennen zur Rundenzahl.</p>
     ${actions('<a class="btn" href="preise.html">Fahrten und Preise</a>','events.html','Firmenevent planen')}
     ${photo(11)}`
