@@ -149,7 +149,7 @@
       const pack=t('Paket','Package','Pakke'), choice=t('Auswahl','Choose','Vælg')
       const enquire=t('Anfragen','Enquire','Spørg os')
       for(const [label,fn] of [
-        [pack,p=>p.name],[t('Fahrumfang','Time or laps','Tid eller omgange'),p=>p.dauer],
+        [pack,p=>p.name],[t('Fahrtzeit','Time or laps','Tid eller omgange'),p=>p.dauer],
         [t('Preis','Price','Pris'),p=>euro(p.preis)+(p.preis===null?'':p.karte?t(' je Karte',' per pass',' pr. kort'):
           p.id==='twin'?t(' je Fahrt',' per ride',' pr. tur'):t(' je Fahrer',' per driver',' pr. kører'))],
         [t('Grundpreis','Base price','Grundpris'),p=>{

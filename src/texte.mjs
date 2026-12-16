@@ -62,7 +62,7 @@ const inhalte={
   miete:["Bahnmiete","Track hire","Baneleje"],
   firma:["Firmenevent","Corporate event","Firmaarrangement"],
   fahrer:["Fahrer","Drivers","Kørere"],
-  umfang:["Fahrumfang","Duration","Varighed"],
+  umfang:["Fahrtzeit","Duration","Varighed"],
   viertel:["15 Minuten","15 minutes","15 minutter"],
   halb:["30 Minuten","30 minutes","30 minutter"],
   dreiviertel:["45 Minuten","45 minutes","45 minutter"],
