@@ -5,23 +5,14 @@
   const lang=document.documentElement.lang
   const t=(de,en,da)=>lang==='en'?en:lang==='da'?da:de
   const get=id=>document.getElementById(id)
-  const box=get('anbieter'),view=get('regiondo-view'),info=get('buchung-info')
-  const preview=info.textContent
-  const module=box.querySelector('.modul')
-  const call=get('anruf')
+  const box=get('anbieter'),view=get('regiondo-view')
   const mapped=id=>Object.hasOwn(ids,id)
   let loader
 
+  // Vor dem allgemeinen Listener kennt die Seite den Kalender des ausgewählten Pakets.
   document.addEventListener('paketwechsel',({detail})=>{
-    const calendar=mapped(detail.id)
-    if(call)call.hidden=calendar
-    module.style.gridColumn=calendar?'1 / -1':''
-    view.classList.toggle('testkalender',calendar)
-    info.textContent=calendar?t(
-      'Testkalender von Regiondo. Nur freigegebene Testdaten verwenden. Fahrerzahl und Preis im Modul prüfen.',
-      'Regiondo test calendar. Use authorised test data only. Check the driver count and price in the widget.',
-      'Regiondo-testkalender. Brug kun godkendte testdata. Tjek antal kørere og pris i modulet.'):preview
-  })
+    view.classList.toggle('testkalender',mapped(detail.id))
+  },{capture:true})
 
   function loadScript(){
     if(!loader)loader=new Promise((resolve,reject)=>{

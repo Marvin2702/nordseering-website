@@ -57,10 +57,14 @@
 <noscript><p class="panel">Compare <a href="preise.html">sessions and prices</a> or call <a href="tel:+4948349628962">+49 4834 9628962</a> for advice.</p></noscript>
 <form id="hilfe" class="panel">
 <label>What are you planning?<select id="ziel"><option value="gruppe">A group race</option><option value="solo">A single session</option><option value="kind">Karting with children</option><option value="firma">A company outing</option></select></label>
-<div id="zahlen" class="fields"><label>Drivers<input type="number" inputmode="numeric" id="anzahl" min="1" max="999" value="10" placeholder="All" required></label> <label>Spectators<input type="number" inputmode="numeric" id="zuschauer" min="0" max="999" value="0" placeholder="All" required></label></div>
 <div id="grenzen"><label>Is every driver at least 16 years old, at least 160 cm tall and no heavier than 120 kg?<select id="eignung"><option value="offen">Not sure yet</option><option value="ja">Yes</option><option value="nein">No</option></select></label>
 <label class="check"><input type="checkbox" id="nurwir" checked> We want the track to ourselves</label></div>
+<div id="zahlen" class="fields"><label>Drivers<input type="number" inputmode="numeric" id="anzahl" min="1" max="999" value="10" placeholder="All" required></label> <label>Spectators<input type="number" inputmode="numeric" id="zuschauer" min="0" max="999" value="0" placeholder="All" required></label></div>
 <div id="kinderwahl" hidden><label>Who will drive?<select id="kind"><option value="beide">Compare both options</option><option value="junior">The child</option><option value="twin">An adult with a child</option></select></label></div>
+<div id="personencheck" class="fields" hidden>
+<label>Age in years<input type="number" id="alter" inputmode="numeric" min="0" max="120" autocomplete="off"></label>
+<label id="groessenfeld">Height in cm<input type="number" id="groesse" inputmode="numeric" min="1" max="260" autocomplete="off"></label>
+</div>
 </form>
 <section class="panel bill"><h2>Your options</h2><p id="antwort" role="status"></p><a class="btn" id="zielseite" href="preise.html">All options</a><p><a href="kontakt.html">Ask our team</a></p></section></div>
 </main>

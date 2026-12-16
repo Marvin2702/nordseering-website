@@ -36,7 +36,29 @@
 
   const frameURL=new URL('regiondo/index.html',document.currentScript.src)
   let selection
-  day.min=[day.min,new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'})].sort().at(-1)
+  const season=day.min
+  const berlin=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'})
+  const today=()=>berlin.format(new Date())
+  const title=$('buchung-titel'),info=$('buchung-info'),call=$('termin-anrufen'),source=$('katalog-produkt')
+  const opening=title.textContent,announcement=info.textContent
+  const calendar=()=>view.classList.contains('testkalender')
+  const preseason=()=>today()<season&&!calendar()
+  function updateAction(){
+    const test=calendar()
+    const active=test&&today()>=season
+    day.min=[season,today()].sort().at(-1)
+    // Ein Datum allein schaltet auf der Testseite keinen Zahlungsweg frei.
+    $('termin-titel').textContent=test?t('Termin wählen','Choose a date','Vælg en dato'):t('Termin anfragen','Enquire about a date','Spørg om en tid')
+    title.textContent=test?t('Regiondo-Testkalender','Regiondo test calendar','Regiondo-testkalender'):
+      preseason()?opening:t('Termine per Telefon','Dates by phone','Tider via telefon')
+    info.textContent=test?t('Nur freigegebene Testdaten verwenden. Fahrerzahl und Preis im Modul prüfen.','Use authorised test data only. Check the driver count and price in the widget.','Brug kun godkendte testdata. Tjek antal kørere og pris i modulet.'):
+      preseason()?announcement:t('Ruft uns an, damit wir eine passende Startzeit für euch finden.','Call us to find a start time that works for you.','Ring til os, så vi kan finde en starttid, der passer jer.')
+    call.hidden=test&&load.hidden
+    $('anruf').hidden=test
+    button.textContent=(active?t('Online buchen','Book online','Book online'):test?t('Zum Testkalender','Test calendar','Testkalender'):t('Telefonisch reservieren','Reserve by phone','Reservér pr. telefon'))+' ↓'
+    $('mobil-weiter').textContent=(active?t('Online buchen','Book online','Book online'):test?t('Kalender','Calendar','Kalender'):t('Zum Anruf','Call us','Ring til os'))+' ↓'
+    $('zahlung').textContent=preseason()?t('Onlinebuchung öffnet am ','Online booking opens on ','Onlinebooking åbner den ')+$('zahlung').dataset.start:''
+  }
 
   function hours(){
     const hint=$('zeit-hinweis')
@@ -75,10 +97,7 @@
   // Ein Auftrag je Produkt. Auch eine Fehlermeldung bleibt bis zum gezielten Wiederholen stehen.
   const observed=typeof IntersectionObserver==='function'
   let inView=!observed,active=true,request,pending=false
-  button.removeAttribute('aria-expanded')
-  load.removeAttribute('aria-expanded')
-  load.textContent=t('Erneut versuchen','Try again','Prøv igen')
-  load.hidden=true
+
 
   function clear(){
     request?.abort()
@@ -87,7 +106,10 @@
     view.replaceChildren()
     view.hidden=true
     status.replaceChildren()
+    source.hidden=true
+    source.replaceChildren()
     load.hidden=true
+    load.textContent=''
   }
   function visible(){
     if(!active||!inView||!selection?.online||panel.hidden||window.top!==window||
@@ -102,13 +124,16 @@
     request=new AbortController()
     const {signal}=request
     pending=true
-    status.textContent=t('Angebot wird geladen …','Loading offer …','Indlæser tilbud …')
+    if(!preseason())status.textContent=t('Angebot wird geladen …','Loading offer …','Indlæser tilbud …')
     function fail(){
       if(signal.aborted||!pending)return
       pending=false
       request.abort()
       view.replaceChildren()
       view.hidden=true
+      if(preseason())return
+      call.hidden=false
+      load.textContent=t('Erneut versuchen','Try again','Prøv igen')
       status.textContent=t('Angebot nicht erreichbar. Ruft uns an oder versucht es erneut.','Offer unavailable. Call us or try again.','Tilbuddet kunne ikke indlæses. Ring til os, eller prøv igen.')
       load.hidden=false
     }
@@ -141,6 +166,11 @@
       if(!data?.ready||data.id!==id||typeof data.title!=='string'||!data.title.trim())return fail()
       ready()
       channel.port1.close()
+      if(lang==='de'){
+        source.textContent='Regiondo · '+data.title.slice(0,120)
+        source.hidden=false
+      }
+      if(preseason())return
       const note=data.closed===true?t(
         'Onlinebuchung für diesen Verkaufszeitraum beendet',
         'Online booking has closed for this sales period',
@@ -148,11 +178,7 @@
         'Freie Termine bitte telefonisch erfragen.',
         'Please call to check availability.',
         'Ring til os for at høre om ledige tider.')
-      const title=document.createElement('span')
-      title.lang='de'
-      title.className='sr'
-      title.textContent=data.title.slice(0,120)+'. '
-      status.replaceChildren(title,note)
+      status.textContent=note
     }
     frame.addEventListener('load',()=>{
       if(signal.aborted)return
@@ -174,18 +200,21 @@
   load.addEventListener('click',event=>{
     if(!event.isTrusted||load.hidden||!visible())return
     clear()
+    updateAction()
     start()
   })
   document.addEventListener('paketwechsel',({detail:next})=>{
+    const updateHours=next.id!==selection?.id||!selection?.online
     if(next.id!==selection?.id||(!next.online&&pending))clear()
     selection=next
     panel.hidden=!next.online
     if(panel.hidden)return
+    updateAction()
     $('termin-auswahl').textContent=[byId(next.id).name,
       next.n+' '+t('Fahrer',next.n===1?'driver':'drivers',next.n===1?'kører':'kørere'),
       next.extra+' '+t(next.extra===1?'neue Haube':'neue Hauben',next.extra===1?'new balaclava':'new balaclavas',next.extra===1?'ny elefanthue':'nye elefanthuer'),
-      t('Richtpreis ','Guide price ','Vejledende pris ')+euro(next.cost)].join(' · ')
-    hours()
+      t('Summe ','Total ','I alt ')+euro(next.cost)].join(' · ')
+    if(updateHours)hours()
     requestAnimationFrame(start)
   })
 
@@ -201,7 +230,10 @@
   }
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden&&pending)clear()
-    else start()
+    else{
+      if(selection?.online)updateAction()
+      start()
+    }
   })
   document.addEventListener('prerenderingchange',start)
   window.addEventListener('pagehide',()=>{
@@ -210,6 +242,7 @@
   })
   window.addEventListener('pageshow',()=>{
     active=true
+    if(selection?.online)updateAction()
     requestAnimationFrame(start)
   })
 
@@ -224,6 +257,7 @@
     const state={id,n,extra,day:day.value,time:time.value,until:Date.now()+(isLanguage?60000:3600000)}
     try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
   })
+  $('paketwahl').dataset.buchung='bereit'
   document.addEventListener('DOMContentLoaded',()=>{
     const saved=read()
     try{sessionStorage.removeItem(key)}catch{}

@@ -40,7 +40,8 @@ test('Kompakter Saisonstart, keine Indexierung oder Bestellfunktion', () => {
       assert.ok(html.includes(page.endsWith('buchen.html')?"frame-src 'self'":"frame-src 'none'"))
     }
   }
-  assert.ok(read('buchen.html').includes('Kein Buchungsabschluss und keine Zahlung'))
+  assert.ok(read('buchen.html').includes('Erst wenn die Bahn eure Startzeit bestätigt hat'))
+  assert.doesNotMatch(read('buchen.html'),/Weitere Pflichtkosten|unverbindliche Rechnung|Testseite|Prüfhinweis|Freigabestatus/i)
   assert.doesNotMatch(read('stil.css'),/#rc-view[^{]*\{[^}]*(pointer-events:none|transform:|overflow:hidden)/)
 })
 
@@ -49,7 +50,15 @@ test('Integrierte Terminauswahl, Produktansicht und Vor-Ort-Kauf sind vom Bezahl
     const book=read(lang+'buchen.html')
     assert.match(book,/<button id="weiter"[^>]+aria-controls="anbieter"/)
     assert.ok(book.includes('id="wunschtag" min="2027-04-01"'))
-    assert.match(book,/<button id="regiondo-laden"[^>]* hidden>/)
+    assert.match(book,/<button id="regiondo-laden"[^>]* hidden><\/button>/)
+    assert.match(book,/<section class="panel" id="ohne-rechner">[\s\S]+?href="tel:[^"]+"[\s\S]+?href="preise.html"/)
+    assert.match(book,/<div class="config" hidden>/)
+    assert.match(book,/<script defer blocking="render" src="(?:\.\.\/)?berater\.js"><\/script>/)
+    assert.match(book,/<select id="produkt"><\/select>/)
+    assert.match(book,/<span id="kategorie"><\/span>/)
+    assert.match(book,/<h2 id="bon" tabindex="-1"><\/h2>/)
+    assert.match(book,/<details id="anruf">[\s\S]*?id="termin-merkhilfe"/)
+    assert.doesNotMatch(book,/unklarem Zahlungsstatus|whether payment went through|tvivl om betalingen|Erneut versuchen|Try again|Prøv igen/)
     assert.doesNotMatch(book,/Angebot hier laden|Load offer here|Indlæs tilbud her/)
     assert.match(book,/<button id="mobil-weiter"[^>]+aria-controls="anbieter"/)
     assert.ok(book.includes('id="kurzpreis"'))

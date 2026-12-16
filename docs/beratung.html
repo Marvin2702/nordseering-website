@@ -57,10 +57,14 @@
 <noscript><p class="panel">Vergleicht die <a href="preise.html">Fahrten und Preise</a> oder klärt eure Auswahl unter <a href="tel:+4948349628962">04834 9628962</a>.</p></noscript>
 <form id="hilfe" class="panel">
 <label>Was plant ihr?<select id="ziel"><option value="gruppe">Ein Rennen in der Gruppe</option><option value="solo">Eine Einzelfahrt</option><option value="kind">Fahren mit Kindern</option><option value="firma">Einen Betriebsausflug</option></select></label>
-<div id="zahlen" class="fields"><label>Fahrer<input type="number" inputmode="numeric" id="anzahl" min="1" max="999" value="10" placeholder="Alle" required></label> <label>Zuschauer<input type="number" inputmode="numeric" id="zuschauer" min="0" max="999" value="0" placeholder="Alle" required></label></div>
 <div id="grenzen"><label>Sind alle Fahrer mindestens 16 Jahre alt, 160 cm groß und höchstens 120 kg schwer?<select id="eignung"><option value="offen">Noch unklar</option><option value="ja">Ja</option><option value="nein">Nein</option></select></label>
 <label class="check"><input type="checkbox" id="nurwir" checked> Wir möchten die Bahn für uns</label></div>
+<div id="zahlen" class="fields"><label>Fahrer<input type="number" inputmode="numeric" id="anzahl" min="1" max="999" value="10" placeholder="Alle" required></label> <label>Zuschauer<input type="number" inputmode="numeric" id="zuschauer" min="0" max="999" value="0" placeholder="Alle" required></label></div>
 <div id="kinderwahl" hidden><label>Wer soll fahren?<select id="kind"><option value="beide">Beides vergleichen</option><option value="junior">Das Kind selbst</option><option value="twin">Ein Erwachsener mit Kind</option></select></label></div>
+<div id="personencheck" class="fields" hidden>
+<label>Alter in Jahren<input type="number" id="alter" inputmode="numeric" min="0" max="120" autocomplete="off"></label>
+<label id="groessenfeld">Körpergröße in cm<input type="number" id="groesse" inputmode="numeric" min="1" max="260" autocomplete="off"></label>
+</div>
 </form>
 <section class="panel bill"><h2>Eure Möglichkeiten</h2><p id="antwort" role="status"></p><a class="btn" id="zielseite" href="preise.html">Alle Angebote</a><p><a href="kontakt.html">Persönlich beraten lassen</a></p></section></div>
 </main>

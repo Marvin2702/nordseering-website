@@ -6,7 +6,7 @@ function fahrtenFuer(lang){
   const regiondo = {einzel:'264831','top-25':'113202','top-35':'113207','top-45':'113212','top-55':'113222','bahn-30':'113227','bahn-45':'110862','bahn-60':'138542'}
   const race = (runden, preis, teile, maxMin) => ({
     id: 'top-' + runden, name: 'Top Race ' + runden, typ: 'rennen',
-    preis, teile, runden, maxMin, alter:16, groesse:160, min: runden < 45 ? 10 : 8, max: 10,
+    preis, teile, runden, maxMin, alter:16, groesse:160, maxKg:120, min: runden < 45 ? 10 : 8, max: 10,
     dauer: runden + ' Runden',
     info: teile[0] + ' Training · ' + teile[1] + ' Qualifying · ' + teile[2] + ' Rennrunden',
     inklusive: 'Ampelstart, Siegerehrung und Medaillen',
@@ -25,7 +25,7 @@ function fahrtenFuer(lang){
   const produkte = [
     {...single('einzel','Einzelfahrt · 9 PS',22,'Feste Startzeit ab 16 Jahren und 160 cm','Ein Kart pro Fahrer','20 Min. vorher einchecken. Gemeinsame Startzeit nach Verfügbarkeit.'),max:10,alter:16,groesse:160},
     {...single('junior','Junior-Kart',22,'Selbst fahren ab 10 Jahren und 150 cm','Ein Kind am Steuer','Beide Voraussetzungen müssen erfüllt sein. Bitte Begleitung und Verfügbarkeit erfragen.'),alter:10,groesse:150},
-    {...single('twin','Twin-Kart',29,'Ein Kind von 3 bis 10 Jahren fährt mit','Ein Erwachsener am Steuer','Für Kinder, die zu klein für das Junior-Kart sind. Preisbasis und Ausrüstung vorab klären.'),alter:3},
+    {...single('twin','Twin-Kart',29,'Ein Kind von 3 bis 10 Jahren fährt mit','Ein Erwachsener am Steuer','Für Kinder, die zu klein für das Junior-Kart sind. Preisbasis und Ausrüstung vorab klären.'),alter:3,bisAlter:10},
     race(25,46,[5,6,14],35),
     race(35,56,[6,7,22],45),
     race(45,66,[8,12,25],null),
@@ -95,11 +95,22 @@ function fahrtenFuer(lang){
   }
   function byId(id){return produkte.find(p=>p.id===id)}
   function number(s,min,max,fallback){
+    if(typeof s!=='number'&&typeof s!=='string')return fallback
     const n=Number(s)
     return /^\d+$/.test(String(s))&&Number.isSafeInteger(n)&&n>=min&&n<=max?n:fallback
   }
+  // Nur die messbaren Grenzen. Beim Twin müssen Begleitung und Eignung fürs Junior-Kart gesondert geklärt sein.
+  function eignung(id,alter,groesse){
+    if(!['einzel','junior','twin'].includes(id))return null
+    const p=byId(id)
+    const jahre=number(alter,0,130,null)
+    if(id==='twin')return jahre===null?null:jahre>=p.alter&&jahre<=p.bisAlter
+    const cm=number(groesse,1,300,null)
+    if((jahre!==null&&jahre<p.alter)||(cm!==null&&cm<p.groesse))return false
+    return jahre===null||cm===null?null:true
+  }
   function grundpreis(p,n){
-    if (!p || p.preis===null || !Number.isInteger(n) || n<p.min || n>p.max) return null
+    if (!p || !Number.isFinite(p.preis) || !Number.isSafeInteger(n) || n<p.min || n>p.max) return null
     return p.preis*n
   }
   function gesamt(p,n,extra){
@@ -145,7 +156,7 @@ function fahrtenFuer(lang){
       return {p,reason,rank}
     }).sort((a,b)=>Number(!!a.reason)-Number(!!b.reason)||a.rank-b.rank)
   }
-  return {produkte,haube,byId,number,grundpreis,gesamt,start,filter,zeit,euro}
+  return {produkte,haube,byId,number,eignung,grundpreis,gesamt,start,filter,zeit,euro}
 }
 const fahrten=fahrtenFuer(typeof document==='undefined'?'de':document.documentElement.lang.slice(0,2))
 if(typeof module!=='undefined')module.exports={...fahrten,forLanguage:fahrtenFuer}

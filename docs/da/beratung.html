@@ -57,10 +57,14 @@
 <noscript><p class="panel">Sammenlign <a href="preise.html">ture og priser</a>, eller ring på <a href="tel:+4948349628962">+49 4834 9628962</a> for at få hjælp til at vælge.</p></noscript>
 <form id="hilfe" class="panel">
 <label>Hvad planlægger I?<select id="ziel"><option value="gruppe">Et gruppeløb</option><option value="solo">En enkelttur</option><option value="kind">Gokart med børn</option><option value="firma">En firmaudflugt</option></select></label>
-<div id="zahlen" class="fields"><label>Kørere<input type="number" inputmode="numeric" id="anzahl" min="1" max="999" value="10" placeholder="Alle" required></label> <label>Tilskuere<input type="number" inputmode="numeric" id="zuschauer" min="0" max="999" value="0" placeholder="Alle" required></label></div>
 <div id="grenzen"><label>Er alle kørere mindst 16 år, mindst 160 cm høje og højst 120 kg?<select id="eignung"><option value="offen">Ved ikke endnu</option><option value="ja">Ja</option><option value="nein">Nej</option></select></label>
 <label class="check"><input type="checkbox" id="nurwir" checked> Vi vil have banen for os selv</label></div>
+<div id="zahlen" class="fields"><label>Kørere<input type="number" inputmode="numeric" id="anzahl" min="1" max="999" value="10" placeholder="Alle" required></label> <label>Tilskuere<input type="number" inputmode="numeric" id="zuschauer" min="0" max="999" value="0" placeholder="Alle" required></label></div>
 <div id="kinderwahl" hidden><label>Hvem skal køre?<select id="kind"><option value="beide">Sammenlign begge muligheder</option><option value="junior">Barnet selv</option><option value="twin">En voksen med et barn</option></select></label></div>
+<div id="personencheck" class="fields" hidden>
+<label>Alder i år<input type="number" id="alter" inputmode="numeric" min="0" max="120" autocomplete="off"></label>
+<label id="groessenfeld">Højde i cm<input type="number" id="groesse" inputmode="numeric" min="1" max="260" autocomplete="off"></label>
+</div>
 </form>
 <section class="panel bill"><h2>Jeres muligheder</h2><p id="antwort" role="status"></p><a class="btn" id="zielseite" href="preise.html">Alle muligheder</a><p><a href="kontakt.html">Få personlig rådgivning</a></p></section></div>
 </main>

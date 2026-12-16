@@ -33,11 +33,15 @@ console.log('Preisfilter in Chrome geprüft für '+(prefix.slice(0,2)||'de')+'.'
 
 if(process.argv[2])continue
 const booking=pathToFileURL(resolve('docs/'+prefix+'buchen.html'))
-booking.search='angebot=top-25&anzahl=10'
+booking.search='angebot=top-35&anzahl=10'
+booking.hash='bon'
 const selection=render(booking)
-assert.match(selection,/<h2 id="bon"[^>]*>Top Race 25<\/h2>/)
+assert.match(selection,/<h2 id="bon"[^>]*>Top Race 35<\/h2>/)
+assert.ok(selection.includes('<span id="kategorie">Top Race 35</span>'))
+assert.ok(selection.includes(prefix==='en/'?'10 drivers × €56':prefix==='da/'?'10 kørere × 56 €':'10 Fahrer × 56 €'))
+assert.match(selection,/<section class="panel" id="ohne-rechner" hidden/)
 assert.equal([...selection.matchAll(/name="paket"/g)].length,4)
-const sum=prefix==='en/'?'€460':'460 €'
+const sum=prefix==='en/'?'€560':'560 €'
 assert.ok(selection.match(/<div class="sum">.*?<\/div>/)?.[0].includes(sum))
 assert.ok(selection.match(/<a [^>]+id="kurzpreis">.*?<\/a>/)?.[0].includes(sum))
 assert.match(selection,/<section id="anbieter" aria-labelledby="termin-titel">/)

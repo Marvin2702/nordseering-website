@@ -68,6 +68,7 @@ const home=`<main id="inhalt">
 <section class="split"><div><h2>${copy.tag}</h2><p>${copy.planung}</p><a class="btn alt" href="events.html">${copy.firmenevent} ↗</a></div>${photo(11,'halb')}</section>
 ${vorab}${fragen(haube)}</div></main>`
 const family=intro(copy.kinderfahrt,`<p class="lead">${copy.wer}</p>
+<p><a href="beratung.html?ziel=kind">${t('Alter und Größe prüfen','Check age and height','Tjek alder og højde')} ↗</a></p>
 <div class="cards family">${[
  ['junior',copy.selbst,copy.juniorGrenze,copy.juniorFrage,'kontakt.html'],
  ['twin',copy.mitfahren,copy.twinGrenze,copy.twinFrage,'kontakt.html'],
@@ -108,18 +109,18 @@ const prices=intro(copy.preise,`<p class="profil">${profil}</p>
 </form>
 <div class="status"><strong id="treffer" role="status">${produkte.length} ${copy.treffer}</strong><span id="hinweis"></span><a id="ausweg" href="events.html#eventplaner" hidden>${copy.anfrage}</a><a href="beratung.html">${copy.hilfe} ↗</a></div>
 <p class="note">¹ ${t(
-  `Richtpreise je Fahrer, Twin je Fahrt, 10er-Karte je Karte. ${gear}`,
-  'Guide prices per driver, per session for Twin karts and per pass for ten sessions. '+gear,
-  'Vejledende priser pr. kører, pr. tur i Twin-kart og pr. 10-turskort. '+gear
+  `Preise je Fahrer, Twin je Fahrt, 10er-Karte je Karte. ${gear}`,
+  'Prices per driver, per session for Twin karts and per pass for ten sessions. '+gear,
+  'Priser pr. kører, pr. tur i Twin-kart og pr. 10-turskort. '+gear
 )}</p>
 <noscript><p>${t(`Alle Fahrten im Überblick. Für einen Termin ruft uns unter ${tel} an.`,`All sessions are listed below. Call ${tel} to book.`,`Se alle ture nedenfor. Ring på ${tel} for at booke.`)}</p></noscript>
 <section class="cards" id="pakete" aria-label="${copy.liste}">${produkte.map(product).join('\n')}</section>
 <div class="compare"><button id="vergleichen" hidden type="button">${copy.vergleich}</button><button type="button" id="auswahl" hidden class="alt">${copy.leeren}</button></div>
 <dialog id="vergleich" aria-labelledby="vgl"><div class="pair"><h2 id="vgl">${copy.paketvergleich}</h2><button id="schliessen" class="alt" type="button">${copy.zu}</button></div>
 <p>${t(
-  `Training und Qualifikation zählen zu den Runden. Richtpreise ohne Extras. ${gear}`,
-  'Lap counts include practice and qualifying. Guide prices exclude extras. '+gear,
-  'Træning og kvalifikation er med i det samlede antal omgange. Priserne er vejledende og uden tilvalg. '+gear
+  `Training und Qualifikation zählen zu den Runden. ${gear}`,
+  'Lap counts include practice and qualifying. '+gear,
+  'Træning og kvalifikation er med i det samlede antal omgange. '+gear
 )}</p>
 <div class="scroll" tabindex="0" role="region" aria-label="${copy.tabelle}"><table id="matrix"></table></div></dialog>${vorab}`)
 const rc=intro(copy.anmelden,registrierung(t,copy,tel))
@@ -134,21 +135,22 @@ ${field(copy.format,'format',[copy.topRace,copy.wechsel,copy.mieten,copy.vorschl
 const race=byId('top-25')
 const event=source(lang==='de'?'event.html':'event-'+lang+'.html').replace('{eventfoto}',photo(36,'hero')).replace('<div id="eventplaner"></div>',planner)
   .replaceAll('{tarif}',race.preis).replaceAll('{grund}',10*race.preis).replaceAll('{haube}',haube).replaceAll('{extra}',10*haube).replaceAll('{summe}',10*(race.preis+haube))
-const ticket=byId('einzel')
-const book=intro(copy.konfigurator,`<noscript><section class="panel"><h2>${copy.telefon}</h2>
+const saisonDatum=new Date(ort.start+'T12:00:00Z').toLocaleDateString({de:'de-DE',en:'en-GB',da:'da-DK'}[lang],{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Berlin'})
+const book=intro(copy.konfigurator,`<section class="panel" id="ohne-rechner"><h2>${copy.telefon}</h2>
 <p>${copy.telefonInfo}</p>
-<div class="actions">${anrufen}<a class="btn alt" href="preise.html">${copy.preisliste} ↗</a></div></section></noscript>
-<div class="config">
-  <div id="kurz">
+<div class="actions">${anrufen}<a class="btn alt" href="preise.html">${copy.preisliste} ↗</a></div></section>
+<div id="kurz" hidden>
     <a href="#bon" id="kurzpreis"></a>
-    <button id="mobil-weiter" type="button" aria-controls="anbieter" hidden>${t('Zum Termin','Choose date','Vælg dato')} ↓</button>
+    <a href="#paketwahl" id="mobil-aendern">${t('Ändern','Edit','Ret')} ↑</a>
+    <button id="mobil-weiter" type="button" aria-controls="anbieter" hidden>${t('Zum Anruf','Call us','Ring til os')} ↓</button>
     <a class="btn" id="mobil-anfrage" href="tel:${ort.telefon}" hidden>${t('Anfragen','Enquire','Spørg os')} ↗</a>
-  </div>
+</div>
+<div class="config" hidden>
   <form class="panel" id="paketwahl">
     <fieldset>
-      <legend><span class="nr">1</span><span id="kategorie">${ticket.name}</span></legend>
+      <legend><span class="nr">1</span><span id="kategorie"></span></legend>
       <label class="wechsel">${t('Fahrt ändern','Change session','Skift tur')} <span aria-hidden="true">⌄</span>
-        <select id="produkt">${produkte.filter(p=>p.id!=='event').map(p=>`<option value="${p.id}">${p.name} · ${euro(p.preis)}</option>`).join('')}</select>
+        <select id="produkt"></select>
       </label>
       <div id="varianten" class="options"></div>
       <p id="umfang"></p><p id="regel" class="note"></p>
@@ -158,7 +160,7 @@ const book=intro(copy.konfigurator,`<noscript><section class="panel"><h2>${copy.
       <legend><span class="nr">2</span><label for="zahl">${t('Fahrerzahl','Drivers','Antal kørere')}</label></legend>
       <div class="zaehler">
         <button id="weniger" type="button" aria-label="${t('Ein Fahrer weniger','Remove one driver','Fjern én kører')}">−</button>
-        <input id="zahl" type="number" inputmode="numeric" min="1" max="999" value="1" required aria-describedby="bahninfo">
+        <input id="zahl" type="number" inputmode="numeric" min="1" max="999" required aria-describedby="bahninfo">
         <button id="mehr-fahrer" type="button" aria-label="${t('Ein Fahrer mehr','Add one driver','Tilføj én kører')}">+</button>
       </div>
       <p class="note" id="bahninfo" role="status"></p>
@@ -178,23 +180,17 @@ const book=intro(copy.konfigurator,`<noscript><section class="panel"><h2>${copy.
   <aside class="panel bill" aria-labelledby="bon">
     <div id="motiv"></div>
     ${[28,36,7,11].map(id=>`<template id="bild-${id}">${photo(id,'karte')}</template>`).join('')}
-    <span class="flagline">${copy.bon}</span><h2 id="bon" tabindex="-1">${ticket.name}</h2>
+    <span class="flagline">${copy.bon}</span><h2 id="bon" tabindex="-1"></h2>
     <div role="status" aria-atomic="true" id="rechnung"></div>
-    <button id="weiter" class="btn" type="button" aria-controls="anbieter" hidden>${t('Zum Wunschtermin','Choose your preferred date','Vælg ønsket dato')} ↓</button>
-    <a id="ersatz" class="btn" href="tel:${ort.telefon}">${copy.verfuegbar}</a>
-    <p id="zahlung">${copy.online} ${start}.</p>
-    <p class="note">${copy.hinweis}</p>
+    <button id="weiter" class="btn" type="button" aria-controls="anbieter" hidden>${t('Telefonisch reservieren','Reserve by phone','Reservér pr. telefon')} ↓</button>
+    <a id="ersatz" hidden class="btn" href="tel:${ort.telefon}">${copy.verfuegbar}</a>
+    <p id="zahlung" data-start="${start}"></p>
     <p id="vor-anreise" hidden><a href="registrierung.html">${copy.vorAnreise} ↗</a></p>
   </aside>
 </div>
-${termin(t,ort,tel,copy)}
+${termin(t,ort,copy,saisonDatum)}
 <section class="block"><h2>${copy.buchung}</h2>
-<details><summary>${copy.ausgebucht}</summary><p>${copy.alternativen}</p><a class="btn alt" href="tel:${ort.telefon}">${copy.naechste} · ${ort.anzeige}</a></details>
-<details><summary>${copy.abbruch}</summary><p>${t(
-  `Prüft zuerst, ob eine Bestätigung eingegangen ist. Bei unklarem Zahlungsstatus klärt den Vorgang unter ${tel}, bevor ihr erneut bucht.`,
-  `Check whether you received a confirmation. If you’re unsure whether payment went through, call ${tel} before booking again.`,
-  `Se først, om du har fået en bekræftelse. Hvis du er i tvivl om betalingen, så ring på ${tel}, før du booker igen.`
-)}</p></details>
+<details><summary>${copy.ausgebucht}</summary><p>${copy.alternativen}</p></details>
 <details><summary>${copy.bestaetigt}</summary><p>${copy.bestaetigung}</p></details></section>`)
 const advice=intro(copy.beratung,`<p class="lead">${copy.beratungInfo}</p>
 <div class="two">
@@ -205,10 +201,14 @@ const advice=intro(copy.beratung,`<p class="lead">${copy.beratungInfo}</p>
 )}</p></noscript>
 <form id="hilfe" class="panel">
 ${field(copy.ziel,'ziel',[['gruppe',copy.rennen],['solo',copy.solo],['kind',copy.mitKind],['firma',copy.ausflug]])}
-<div id="zahlen" class="fields">${quantity(copy.fahrer,'anzahl',1,10)} ${quantity(copy.zuschauer,'zuschauer',0,0)}</div>
 <div id="grenzen">${field(copy.eignung,'eignung',[['offen',copy.unklar],['ja',copy.ja],['nein',copy.nein]])}
 <label class="check"><input type="checkbox" id="nurwir" checked> ${copy.exklusiv}</label></div>
+<div id="zahlen" class="fields">${quantity(copy.fahrer,'anzahl',1,10)} ${quantity(copy.zuschauer,'zuschauer',0,0)}</div>
 <div id="kinderwahl" hidden>${field(copy.kind,'kind',[['beide',copy.beide],['junior',copy.selber],['twin',copy.erwachsener]])}</div>
+<div id="personencheck" class="fields" hidden>
+<label>${t('Alter in Jahren','Age in years','Alder i år')}<input type="number" id="alter" inputmode="numeric" min="0" max="120" autocomplete="off"></label>
+<label id="groessenfeld">${t('Körpergröße in cm','Height in cm','Højde i cm')}<input type="number" id="groesse" inputmode="numeric" min="1" max="260" autocomplete="off"></label>
+</div>
 </form>
 <section class="panel bill"><h2>${copy.ergebnis}</h2><p id="antwort" role="status"></p><a class="btn" id="zielseite" href="preise.html">${copy.angebote}</a><p><a href="kontakt.html">${copy.persoenlich}</a></p></section></div>`)
 const pages={
@@ -237,7 +237,7 @@ ${metadata(id,title+' | '+ort.name,description,main,domain,lang)}
 <link rel="preload" as="font" type="font/woff2" href="media/archivo.woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
 ${id==='events'?'<link rel="stylesheet" href="event.css">\n':''}<script defer src="daten.js"></script>
-<script defer src="seite.js"></script>${['buchen','registrierung'].includes(id)?'\n<script defer src="buchung.js"></script>':''}${['buchen','beratung'].includes(id)?'\n<script defer src="berater.js"></script>':''}
+<script defer src="seite.js"></script>${['buchen','registrierung'].includes(id)?'\n<script defer src="buchung.js"></script>':''}${id==='buchen'?'\n<script defer blocking="render" src="berater.js"></script>':id==='beratung'?'\n<script defer src="berater.js"></script>':''}
 <script defer src="sprache.js"></script>
 </head>
 <body>

@@ -14,7 +14,7 @@
   menu.addEventListener('click',()=>showMenu(!nav.classList.contains('open')))
   document.addEventListener('click',e=>{if(e.target!==menu&&!nav.contains(e.target))showMenu(false)})
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){showMenu(false);menu.focus()}})
-  const {produkte,byId,number,filter,grundpreis,zeit,euro}=fahrten
+  const {produkte,byId,number,filter,grundpreis,gesamt,haube,zeit,euro}=fahrten
   const link=(p,n)=>p.id==='event'?'events.html?anzahl='+n+'#eventplaner':
       'buchen.html?angebot='+p.id+'&anzahl='+n
   function select(id,key){
@@ -31,6 +31,9 @@
     const boxes=new Map([...list.children].map(c=>[c.dataset.id,c]))
     const dialog=$('vergleich')
     let count
+    const participants=p=>fahrten.start(p,count||(($('allein').checked||p.min>1||p.id==='event')?10:1))
+    const actionLabel=p=>p.id==='event'?t('Event planen','Plan an event','Planlæg arrangement'):
+      p.karte||['junior','twin','bahn-60'].includes(p.id)?t('Anfragen','Enquire','Spørg os'):t('Auswählen','Select','Vælg')
     select('art','typ')
     select('dauer','dauer')
     select('budget','budget')
@@ -74,7 +77,7 @@
       for(const row of sorted){
         const {p,reason}=row, card=boxes.get(p.id)
         const mismatch=invalid?t('Anzahl prüfen','Check driver numbers','Tjek antal kørere'):reason
-        const n=fahrten.start(p,count||((alone||p.min>1||p.id==='event')?10:1))
+        const n=participants(p)
         const action=card.querySelector('.choose')
         card.classList.toggle('outside',!!mismatch)
         const flag=card.querySelector('.flagline')
@@ -95,8 +98,7 @@
           action.textContent=t('Außerhalb der Auswahl','Outside your filters','Uden for dit valg')
         }
         else{action.href=link(p,n);action.removeAttribute('aria-disabled')
-          action.textContent=(p.id==='event'?t('Event planen','Plan an event','Planlæg arrangement'):
-            p.karte||['junior','twin','bahn-60'].includes(p.id)?t('Anfragen','Enquire','Spørg os'):t('Zur Buchung','Book now','Book nu'))+' ↗'}
+          action.textContent=actionLabel(p)+' ↗'}
         list.append(card)
       }
       if(change&&!invalid&&location.protocol!=='file:'){
@@ -147,25 +149,46 @@
       const table=$('matrix')
       table.replaceChildren()
       const pack=t('Paket','Package','Pakke'), choice=t('Auswahl','Choose','Vælg')
-      const enquire=t('Anfragen','Enquire','Spørg os')
+      const ask=euro(null)
+      const conditions=p=>{
+        if(p.id==='twin')return p.alter+'–'+p.bisAlter+t(' Jahre, zu klein fürs Junior-Kart. Ein Erwachsener fährt.',
+          ' years, too small for a Junior kart. An adult drives.',' år og for lille til en Junior-kart. En voksen kører.')
+        if(!p.alter||!p.groesse)return t('Alter und Größe erfragen','Ask about age and height','Spørg om alder og højde')
+        return p.alter+t('+ Jahre · ab ','+ years · at least ','+ år · mindst ')+p.groesse+' cm'+
+          (p.maxKg?t(' · bis ',' · up to ',' · maks. ')+p.maxKg+' kg':'')
+      }
+      const duration=p=>{
+        if(p.runden)return zeit(p)+t(' · 30 Min. früher da sein',' · arrive 30 min early',' · mød op 30 min. før start')
+        if(p.typ==='zeit')return p.dauer+t(' Bahnzeit · 30 Min. vorher da sein',' on track · arrive 30 min early',' på banen · mød op 30 min. før start')
+        if(p.id==='einzel')return p.dauer+t(' Fahrt · 20 Min. vorher einchecken',' on track · check in 20 min early',' på banen · tjek ind 20 min. før start')
+        return ask
+      }
       for(const [label,fn] of [
-        [pack,p=>p.name],[t('Fahrtzeit','Time or laps','Tid eller omgange'),p=>p.dauer],
+        [pack,p=>p.name],
+        [t('Fahrtzeit','Time or laps','Tid eller omgange'),p=>p.dauer],
+        [t('Voraussetzungen','Requirements','Krav'),conditions],
         [t('Preis','Price','Pris'),p=>euro(p.preis)+(p.preis===null?'':p.karte?t(' je Karte',' per pass',' pr. kort'):
           p.id==='twin'?t(' je Fahrt',' per ride',' pr. tur'):t(' je Fahrer',' per driver',' pr. kører'))],
         [t('Grundpreis','Base price','Grundpris'),p=>{
-          const n=fahrten.start(p,count||(p.min>1?10:1))
-          return p.preis===null?enquire:euro(grundpreis(p,n))+(n>1?t(' für ',' for ',' for ')+n:'')
+          const n=participants(p)
+          return p.preis===null?ask:euro(grundpreis(p,n))+(n>1?t(' für ',' for ',' for ')+n:'')
         }],
-        [t('Zeitrahmen','Duration','Varighed'),p=>zeit(p)],
+        [t('Gesamtpreis mit neuen Hauben','Total with new balaclavas','I alt med nye elefanthuer'),p=>{
+          const n=participants(p)
+          const total=gesamt(p,n,n)
+          return total===null?ask:euro(total)+t(' inkl. ',' incl. ',' inkl. ')+n+' × '+euro(haube)
+        }],
+        [t('Gesamtdauer','Total time','Samlet tid'),duration],
         [t('Ablauf','Format','Forløb'),p=>p.info],
         [t('Leistungen','Included','Inkluderet'),p=>p.inklusive],
         [t('Fahrer','Drivers','Kørere'),p=>p.id==='event'?t('Nach Absprache','By arrangement','Efter aftale'):
-          p.max===1?p.karte?t('10 Fahrten','10 sessions','10 ture'):t('Einzelfahrt','Single session','Enkelttur'):
+          p.id==='twin'?t('1 Erwachsener + 1 Kind','1 adult + 1 child','1 voksen + 1 barn'):
+          p.max===1?p.karte?t('1 Karte für 10 Fahrten','1 pass for 10 sessions','1 kort til 10 ture'):t('1 Fahrer','1 driver','1 kører'):
           p.min===p.max?t('10 Fahrer','10 drivers','10 kørere'):
           p.min+t(' bis ',' to ',' til ')+p.max+t(' Fahrer',' drivers',' kørere')],
-        [t('Eigene Bahn','Exclusive use','Banen for jer selv'),p=>p.id==='event'?t('Auf Anfrage','On request','På forespørgsel'):
+        [t('Eigene Bahn','Exclusive use','Banen for jer selv'),p=>p.id==='event'?ask:
           p.min>1?t('Ab 10 Fahrern','10+ drivers','Fra 10 kørere'):t('Nein','No','Nej')],
-        [t('Beachten','Good to know','Godt at vide'),p=>p.hinweis],[choice,p=>p.id]
+        [t('Beachten','Good to know','Godt at vide'),p=>p.hinweis],[choice,actionLabel]
       ]){
         const tr=table.insertRow()
         const h=el('th',label);h.scope='row';tr.append(h)
@@ -173,14 +196,15 @@
           const c=el(label===pack?'th':'td',fn(p))
           if(label===pack)c.scope='col'
           if(label===choice){
-            const a=el('a',p.id==='event'?enquire:t('Auswählen','Select','Vælg'))
-            a.href=link(p,fahrten.start(p,count||(p.min>1||p.id==='event'?10:1)))
+            const a=el('a',fn(p))
+            a.href=link(p,participants(p))
             a.setAttribute('aria-label',a.textContent+' · '+p.name)
             c.replaceChildren(a)
           }
           tr.append(c)
         }
       }
+      table.parentElement.scrollTop=0
       dialog.showModal()
       changed()
     }

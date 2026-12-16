@@ -2,12 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {createRequire} from 'node:module'
-const {produkte,byId,number,gesamt,filter}=createRequire(import.meta.url)('../docs/daten.js')
+const {produkte,byId,number,gesamt,filter,forLanguage}=createRequire(import.meta.url)('../docs/daten.js')
 const matches=criteria=>filter(criteria).filter(r=>!r.reason).map(r=>r.p.id)
 
 test('Preise, Filter, Voraussetzungen und Übergabe an den Anbieter bleiben in allen Sprachen gleich',()=>{
-  const {forLanguage}=createRequire(import.meta.url)('../docs/daten.js')
-  const ids=p=>[p.id,p.typ,p.preis,p.regiondo,p.alter,p.groesse,p.min,p.max,p.minuten,p.teile,p.maxMin]
+  const ids=p=>[p.id,p.typ,p.preis,p.regiondo,p.alter,p.bisAlter,p.groesse,p.maxKg,p.min,p.max,p.minuten,p.teile,p.maxMin]
   for(const lang of ['en','da']){
     const data=forLanguage(lang)
     assert.deepEqual(data.produkte.map(ids),produkte.map(ids))
@@ -18,6 +17,57 @@ test('Preise, Filter, Voraussetzungen und Übergabe an den Anbieter bleiben in a
     }
     assert.equal(data.euro(data.gesamt(data.byId('top-25'),10,4)),lang==='en'?'€476':'476 €')
     assert.equal(data.euro(null),lang==='en'?'On request':'På forespørgsel')
+  }
+})
+
+test('Alter und Größe sind beim Selbstfahren gemeinsam erforderlich. Twin prüft nur das Mitfahreralter.',()=>{
+  for(const lang of ['de','en','da']){
+    const {eignung}=forLanguage(lang)
+    for(const [id,alter,cm] of [['einzel',16,160],['junior',10,150]]){
+      for(const a of [alter-1,alter,alter+1]){
+        for(const g of [cm-1,cm,cm+1]){
+          assert.equal(eignung(id,a,g),a>=alter&&g>=cm)
+          assert.equal(eignung(id,String(a),String(g)),a>=alter&&g>=cm)
+        }
+      }
+      assert.equal(eignung(id,alter-1),false)
+      assert.equal(eignung(id,null,cm-1),false)
+      for(const invalid of [undefined,null,'',' ',false,'+20','18a','1e2',-1,16.2,Infinity,NaN,999,[170],{},Symbol()]){
+        assert.equal(eignung(id,invalid,cm),null)
+        assert.equal(eignung(id,alter,invalid),null)
+        assert.equal(eignung('twin',invalid,cm),null)
+      }
+    }
+    for(const a of [0,2,3,4,9,10,11]){
+      assert.equal(eignung('twin',a),a>=3&&a<=10)
+      assert.equal(eignung('twin',String(a),160),a>=3&&a<=10)
+    }
+    for(const id of ['bahn-30','bahn-45','bahn-60','event','unbekannt',null])assert.equal(eignung(id,21,175),null)
+  }
+})
+
+test('Preisvergleich ohne Neukauf und mit je einer neuen Sturmhaube für alle Fahrer',()=>{
+  const faelle=[
+    ['einzel',1,22,26],['junior',1,22,26],['twin',1,29,null],
+    ['top-25',10,460,500],['top-35',10,560,600],['top-45',8,528,560],['top-55',10,760,800],
+    ['bahn-30',7,322,350],['bahn-45',10,620,660],['bahn-60',10,null,null],
+    ['karte-junior',1,210,null],['karte-9',1,210,null],['event',15,null,null]
+  ]
+  for(const lang of ['de','en','da']){
+    const data=forLanguage(lang)
+    for(const [id,n,basis,mitHauben] of faelle){
+      const p=data.byId(id)
+      assert.equal(data.grundpreis(p,n),basis)
+      assert.equal(data.gesamt(p,n,0),basis)
+      assert.equal(data.gesamt(p,n,n),mitHauben)
+    }
+    for(const [id,min] of [['top-25',10],['top-35',10],['top-45',8],['top-55',8],['bahn-30',7],['bahn-45',7],['bahn-60',10]]){
+      for(const n of [min-1,min,min+1,9,10,11]){
+        const row=data.filter({anzahl:n}).find(r=>r.p.id===id)
+        assert.equal(!row.reason,n>=min&&n<=10)
+        if(row.reason)assert.equal(data.gesamt(row.p,n,0),null)
+      }
+    }
   }
 })
 

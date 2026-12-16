@@ -306,14 +306,32 @@ details.sprache{border:0;position:relative;flex-shrink:0;margin:0}
 #anbieter{margin-top:32px;scroll-margin-top:12px}
 #anbieter .panel{min-width:0}
 #anbieter .modul{border-top:4px solid var(--red)}
-#anbieter .fields{margin-top:18px}
+#anbieter .fields{margin-top:16px;max-width:640px}
+.termin-aktion{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;margin-bottom:16px}
+.termin-aktion .btn{flex:none}
+.termin-aktion h3{margin:0 0 6px}
+#anruf{border-block:1px solid var(--line)}
+#anruf summary,#regiondo-daten summary{color:var(--sea)}
+#termin-merkhilfe{max-width:70ch;padding:12px 14px;border-radius:8px;background:var(--pale)}
+#zeit-hinweis{margin-bottom:16px}
+#regiondo-daten{border:0}
+#regiondo-daten summary{padding-bottom:0}
+#regiondo-daten[open] summary{padding-bottom:12px}
+#anbieter .schritte span{flex:1 1 400px}
+#anbieter .schritte a{display:inline-flex;align-items:center;min-height:44px}
+#personencheck{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#bon{scroll-margin-top:calc(clamp(112px,18vh,182px) + 60px)}
+#bon:focus,#termin-titel:focus{outline:none}
+#termin-titel:focus-visible,#bon:focus-visible{color:var(--sea)}
+#rechnung:not(:has(.sum)){padding-block:14px}
+#regiondo-status:empty{display:none}
 #anbieter .fields label{min-width:0}
 #anbieter .fields input{max-width:100%;min-width:0}
 #termin-auswahl{font-weight:700;color:var(--sea)}
-#zeit-hinweis,#regiondo-daten{margin-top:14px}
+#zeit-hinweis{margin-top:14px}
 #regiondo-view{border-radius:10px;overflow:hidden;background:var(--pale)}
 #regiondo-view iframe{display:block;width:100%;border:0}
-#paketwahl{scroll-margin-top:80px}
+#paketwahl{scroll-margin-top:80px;align-self:start}
 @media(max-width:920px){
   .anmeldung{grid-template-columns:minmax(0,1fr)}
   #anbieter .fields{grid-template-columns:minmax(0,1fr)}
@@ -325,6 +343,10 @@ details.sprache{border:0;position:relative;flex-shrink:0;margin:0}
 }
 
 /* Fahrtauswahl */
+/* Während das Script die Auswahl einsetzt, bleiben FAQ und Fußzeile unter dem ersten Bildschirm. */
+@media(scripting:enabled){
+  #ohne-rechner{min-height:calc(100svh - 110px)}
+}
 main:has(.config){padding-top:clamp(16px,1.8vw,26px)}
 main:has(.config)>h1{font-size:clamp(30px,3vw,44px);margin-bottom:16px}
 #kurz{display:none}
@@ -388,12 +410,23 @@ main:has(.config)>h1{font-size:clamp(30px,3vw,44px);margin-bottom:16px}
   #varianten strong{flex-basis:100%;text-align:left;padding-left:25px}
   #varianten strong small{display:inline;margin-left:4px}
 }
-@media(max-width:740px) and (scripting:enabled){
-  #kurz{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;padding:8px 10px 8px 14px;gap:8px;border-radius:12px;background:var(--ink);color:white;font-size:14px}
+@media(max-width:740px){
+  .termin-aktion{flex-direction:column;align-items:stretch}
+  #anbieter{scroll-margin-top:92px}
+  main:has(#kurz) :is(input,summary,button,a,select,#bon,#paketwahl){scroll-margin-top:98px}
+  #kurz{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;padding:8px 10px 8px 14px;gap:8px;border-radius:12px;background:var(--ink);color:white;font-size:14px;margin-bottom:12px}
   #kurzpreis{display:flex;flex-direction:column;justify-content:center;min-height:44px;line-height:1.25;color:white;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
   #kurz strong{font-size:21px;font-weight:750}
+  #kurz small{font-size:12px;font-weight:500;line-height:1.15;color:#d9e8ed}
+  #kurzpreis strong{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+  #kurzpreis:focus-visible{outline-color:white}
+  #mobil-aendern{display:none}
+  #kurz.am-bon #mobil-aendern{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;color:white;white-space:nowrap}
+  #kurz.am-bon :is(#mobil-weiter,#mobil-anfrage){display:none}
+  #kurzpreis{min-width:0}
+  #kurz:has(#mobil-weiter[hidden]):has(#mobil-anfrage[hidden]) #kurzpreis{width:100%}
   #mobil-weiter,#mobil-anfrage{flex-shrink:0;max-width:56%;font-size:15px;padding-inline:14px}
-  .config :is(input,select,button,a,#bon){scroll-margin-top:96px}
+
   #paketwahl fieldset+fieldset{padding-top:12px;margin-top:12px}
   #paketwahl legend{gap:7px}
   #paketwahl p{font-size:15px}
@@ -407,6 +440,7 @@ main:has(.config)>h1{font-size:clamp(30px,3vw,44px);margin-bottom:16px}
   #zahl{width:42px}
   #motiv img{height:126px}
   #anbieter{margin-top:22px}
+  #personencheck{grid-template-columns:1fr}
 }
 @media(max-width:405px){
   .config{--gutter:13px}
@@ -422,5 +456,7 @@ main:has(.config)>h1{font-size:clamp(30px,3vw,44px);margin-bottom:16px}
   #paketwahl #varianten label{font-size:14px}
   #varianten strong small{display:block;margin-left:0}
   #kurz strong{font-size:18px}
+  #kurz small{font-size:11px}
+  #kurz{padding:7px 8px;gap:6px}
   #mobil-weiter,#mobil-anfrage{padding-inline:9px}
 }

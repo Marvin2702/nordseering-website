@@ -35,5 +35,5 @@ export function testPage(html,widgets){
     "connect-src 'self' https://partner-widgets-editor-backend.prod.regiondo.net https://shopping-experience-api.prod.regiondo.net https://*.regiondo.de/widgets/booking/"
   ].join('; ')
   return html.replace("connect-src 'self'",policy)
-    .replace('<script defer src="berater.js">','<script defer src="testkalender.js" data-widgets="'+mapping+'"></script>\n<script defer src="berater.js">')
+    .replace(/<script defer (?:blocking="render" )?src="berater\.js">/,'<script defer src="testkalender.js" data-widgets="'+mapping+'"></script>\n$&')
 }
