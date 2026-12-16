@@ -9,6 +9,7 @@ Website-Relaunch der Outdoor-Kartbahn in Büsum. Gäste sollen am Handy ein pass
 | Bereich | Einstieg |
 | --- | --- |
 | Anforderungen und Prüffälle | [Briefing zum Relaunch](docs/relaunch.md) |
+| Bestand und Freigabe | [Prüfung der Gruppenangebote](docs/pruefung.md) |
 | Aufgaben und offene Fragen | [GitHub Issues](https://github.com/Marvin2702/nordseering-website/issues) |
 | Änderungen zur Prüfung | [Pull Requests](https://github.com/Marvin2702/nordseering-website/pulls) |
 | Automatische Prüfungen | [GitHub Actions](https://github.com/Marvin2702/nordseering-website/actions) |
