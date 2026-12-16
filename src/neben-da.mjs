@@ -69,7 +69,8 @@ export const neben = {
     <p>Når du åbner registreringssiden, indlæses den eksterne formular fra RC-Timing automatisk. Allerede ved indlæsningen modtager RC-Timing din IP-adresse og oplysninger om din browser og kan gemme cookies.</p>
     <p>Du indtaster dine personlige oplysninger direkte i formularen hos RC-Timing, som behandler dem. Vores hjemmeside hverken læser eller gemmer de identitetsoplysninger, du indtaster i formularen.</p>
     <h2>Visning af tilbud hos Regiondo</h2>
-    <p>Først når du klikker for at se tilbuddet hos Regiondo, modtager Regiondo oplysninger om dit valgte tilbud, din IP-adresse og din browser. Regiondo kan gemme cookies.</p>
+    <p>Tilbuddet fra Regiondo indlæses automatisk, så snart afsnittet med dato og tid på bookingsiden bliver synligt i din browser. Regiondo modtager din IP-adresse og oplysninger om din browser og kan gemme cookies.</p>
+    <p>Af dine valg sender vi kun produktets id til Regiondo. Vi sender ikke din ønskede dato, dit ønskede tidspunkt, dine tilvalg eller antallet af kørere og gokarts, når tilbuddet indlæses.</p>
     <h2>Valg af tur og ønsket tidspunkt</h2>
     <p>Din browser håndterer filtre, sammenligninger og prisberegninger. Dit valg og gruppens størrelse kan indgå i sidens webadresse og blive sendt til hostingudbyderen, når du åbner siden.</p>
     <p>Den ønskede dato og tid, du vælger som forberedelse til dit opkald, bliver i din browser. Siden sender dem ikke automatisk til banen, RC-Timing eller Regiondo. Når du planlægger et arrangement, laver siden et udkast til en besked, som du kan kopiere. Du vælger selv, om og hvordan du vil dele den.</p>

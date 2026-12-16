@@ -20,38 +20,37 @@ export function registrierung(t,copy,tel){
 
 export function termin(t,ort,tel,copy){
   return `<section id="anbieter" hidden aria-labelledby="termin-titel">
+  <h2 id="termin-titel" tabindex="-1">${t('Euer Wunschtermin','Your preferred date','Jeres ønskede dato')}</h2>
+  <div class="termin-kopf"><p id="termin-auswahl"></p><a href="#paketwahl">${t('Auswahl ändern','Change selection','Ret valget')} ↑</a></div>
   <div class="two">
-    <section class="panel">
-      <span class="flagline">${t('Eure Auswahl','Your selection','Jeres valg')}</span>
-      <h2 id="termin-titel" tabindex="-1">${t('Termin &amp; Buchung','Date &amp; booking','Dato og booking')}</h2>
-      <p id="termin-auswahl"></p>
+    <section class="panel modul" aria-labelledby="buchung-titel">
+      <h3 id="buchung-titel">${t('Onlinebuchung','Online booking','Onlinebooking')}</h3>
+      <p id="regiondo-status" role="status"></p>
+      <div id="regiondo-view" hidden></div>
+      <button id="regiondo-laden" type="button" class="alt" aria-controls="regiondo-view" aria-describedby="regiondo-daten" hidden>${t('Erneut versuchen','Try again','Prøv igen')}</button>
+      <p id="buchung-info">${t(
+        'Die neue Saison startet am 1. April 2027. Auf dieser Seite könnt ihr das Angebot ansehen. Reservierung und Zahlung sind noch nicht möglich.',
+        'The new season starts on 1 April 2027. You can view the offer here. Reservations and payments are not yet available.',
+        'Den nye sæson starter 1. april 2027. Her kan I se tilbuddet. Reservation og betaling er endnu ikke mulig.'
+      )}</p>
+      <a class="btn" href="tel:${ort.telefon}">${t('Termin erfragen','Ask about a time','Spørg om en tid')} · ${ort.anzeige}</a>
+      <p class="note" id="regiondo-daten">${t(
+        'Sobald dieser Bereich sichtbar ist, lädt das Angebot automatisch. Regiondo erhält die Produktkennung, eure IP-Adresse und Browserdaten und kann Cookies setzen.',
+        'The offer loads automatically when this section comes into view. Regiondo receives the product ID, your IP address and browser details and may set cookies.',
+        'Tilbuddet indlæses automatisk, når dette afsnit er synligt. Regiondo modtager produktnummer, IP-adresse og browseroplysninger og kan gemme cookies.'
+      )} <a href="datenschutz.html">${copy.datenschutz}</a></p>
+    </section>
+    <section class="panel" id="anruf">
+      <h3>${t('Für euren Anruf','For your call','Til jeres opkald')}</h3>
+      <p id="termin-merkhilfe">${t('Merkt euch hier euren Wunschtermin für den Anruf. Die Angaben bleiben in eurem Browser und reservieren keinen Platz.','Keep your preferred time handy for your call. These details stay in your browser and do not reserve a place.','Notér jeres ønskede tidspunkt til opkaldet. Oplysningerne bliver i browseren og reserverer ingen pladser.')}</p>
       <div class="fields">
-        <label>${t('Wunschtag','Preferred date','Ønsket dato')}<input type="date" id="wunschtag" min="${ort.start}" aria-describedby="zeit-hinweis"></label>
-        <label>${t('Wunschuhrzeit','Preferred time','Ønsket tid')}<input type="time" id="wunschzeit" aria-describedby="zeit-hinweis"></label>
+        <label>${t('Wunschtag','Preferred date','Ønsket dato')}<input type="date" id="wunschtag" min="${ort.start}" aria-describedby="termin-merkhilfe zeit-hinweis"></label>
+        <label>${t('Wunschuhrzeit','Preferred time','Ønsket tid')}<input type="time" id="wunschzeit" aria-describedby="termin-merkhilfe zeit-hinweis"></label>
       </div>
       <p id="zeit-hinweis" role="status"></p>
-      <p class="note">${t('Datum und Uhrzeit sind eine Merkhilfe für euren Anruf. Sie werden weder übermittelt noch reserviert.','Keep your preferred date and time handy for your call. These details are not sent and no slot is reserved.','Brug dato og tid som huskeliste til opkaldet. Oplysningerne sendes ikke, og der reserveres ingen tid.')}</p>
-      <div class="actions"><a class="btn alt" href="tel:${ort.telefon}">${t('Termin erfragen','Ask about a time','Spørg om en tid')} · ${ort.anzeige}</a><a href="#paketwahl">${t('Auswahl ändern','Change selection','Ret valget')}</a></div>
-    </section>
-    <section class="panel modul" aria-labelledby="buchung-titel">
-      <span class="flagline">Regiondo</span>
-      <h2 id="buchung-titel">${t('Onlinebuchung','Online booking','Onlinebooking')}</h2>
-      <p id="buchung-info">${t(
-        'Die Testseite zeigt das ausgewählte Angebot von Regiondo. Hier könnt ihr keine Plätze reservieren oder bezahlen.',
-        'This preview shows your selected offer from Regiondo in German. Reservations and payments are disabled here.',
-        'Her vises det valgte tilbud fra Regiondo på tysk. Du kan ikke reservere eller betale i denne visning.'
-      )}</p>
-      <div id="regiondo-view" hidden></div>
-      <p id="regiondo-status" role="status"></p>
-      <button id="regiondo-laden" type="button" aria-controls="regiondo-view" aria-expanded="false" aria-describedby="regiondo-daten">${t('Angebot hier laden','Load offer here','Indlæs tilbud her')}</button>
-      <p class="note" id="regiondo-daten">${t(
-        'Beim Laden erhält Regiondo die Produktkennung, eure IP-Adresse und Browserdaten. Der Anbieter kann Cookies setzen.',
-        'When you load the offer, Regiondo receives the product ID, your IP address and browser details. It may set cookies.',
-        'Når du indlæser tilbuddet, modtager Regiondo produktnummer, IP-adresse og browseroplysninger. Tjenesten kan gemme cookies.'
-      )} <a href="datenschutz.html">${copy.datenschutz}</a></p>
-      <p>${t('Anzahlung und Restbetrag sind noch offen. Bei Fragen oder fehlenden Terminen ruft uns an','For deposits, outstanding balances or other dates, call us on','Ring til os om depositum, restbeløb eller andre tider')} · ${tel}</p>
+      <p class="note">${t('Fragen zu Anzahlung, Restbetrag oder weiteren Zeiten?','Questions about deposits, balances or other times?','Spørgsmål om depositum, restbeløb eller andre tider?')} ${tel}</p>
     </section>
   </div>
-  <p class="schritte"><a href="registrierung.html">${copy.vorAnreise} ↗</a> <span>${t('Check-in 20 Minuten vorher · Gruppenrennen 30 Minuten','Check in 20 minutes early · 30 minutes for group races','Tjek ind 20 minutter før start · 30 minutter ved gruppeløb')}</span></p>
+<p class="schritte"><a href="registrierung.html">${copy.vorAnreise} ↗</a> <span>${t('Check-in 20 Minuten vorher · Gruppenrennen 30 Minuten','Check in 20 minutes early · 30 minutes for group races','Tjek ind 20 minutter før start · 30 minutter ved gruppeløb')}</span></p>
 </section>`
 }

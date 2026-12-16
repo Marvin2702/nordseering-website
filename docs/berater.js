@@ -77,9 +77,20 @@
   const target=$('weiter'), fallback=$('ersatz'), total=$('rechnung')
   const requested=byId(query.get('angebot'))||produkte.find(p=>p.regiondo&&p.regiondo===query.get('re-product-id'))
   menu.value=requested&&requested.id!=='event'?requested.id:'einzel'
-  let raceCount=10, ticketCount=1
-  if(menu.value==='einzel')ticketCount=number(query.get('anzahl'),1,999,1)
-  else if(requested?.min>1)raceCount=number(query.get('anzahl'),1,999,10)
+  let drivers=number(query.get('anzahl'),1,999,0)
+  const alternative=$('alternative'),mobile=$('mobil-weiter')
+  mobile.onclick=()=>target.click()
+  for(const [id,delta] of [['weniger',-1],['mehr-fahrer',1]]){
+    $(id).onclick=()=>{
+      count.value=Math.max(1,Math.min(999,(Number(count.value)||0)+delta))
+      count.dispatchEvent(new Event('input',{bubbles:true}))
+    }
+  }
+  alternative.onclick=()=>{
+    menu.value=alternative.value
+    changePackage()
+    count.focus()
+  }
   function line(label,price,large=false){
     const row=document.createElement('div')
     const cost=document.createElement('strong')
@@ -97,34 +108,45 @@
     const cost=gesamt(p,n,extra)
     $('gruppe').hidden=single
     $('extras').hidden=!extras
-    $('ausstattung').textContent=(single?'2':'3')+'. '+t('Sturmhauben','Balaclavas','Elefanthuer')
-    $('allepreis').textContent='+'+euro(haube*n)
+    $('extra-nr').textContent=single?'2':'3'
+    $('allepreis').textContent=n?'+'+euro(haube*n):''
+    $('vor-ort').textContent=n===1?t('Vor Ort kaufen','Buy at the track','Køb på banen'):
+      t('Vor Ort für alle','Buy for everyone at the track','Køb til alle på banen')
     $('teilwahl').hidden=n<=1
     $('teilfeld').hidden=mode!=='teil'||n<=1
     amount.max=Math.max(1,n-1)
     amount.disabled=$('teilfeld').hidden||!extras
+    amount.setAttribute('aria-describedby','teilhilfe')
+    amount.setAttribute('aria-invalid',String(extra<0))
+    $('teilhilfe').textContent=t('Anzahl von 1 bis ','Choose between 1 and ','Vælg mellem 1 og ')+amount.max
+    $('teilpreis').textContent=extra>0&&mode==='teil'?'+'+euro(haube*extra):t('Anzahl wählen','Set quantity','Vælg antal')
     count.disabled=single
-    $('bahninfo').textContent=p.id==='einzel'?t(
-      'Bei Einzeltickets ist die Bahn nicht exklusiv. Prüft die freien Plätze für euren Lauf.',
-      'Individual tickets don’t include exclusive use of the track. Check how many places are available for your session.',
-      'Med enkeltbilletter har I ikke banen for jer selv. Tjek, hvor mange ledige pladser der er i jeres heat.'):
-      n===10?t('Zehn Fahrer für die eigene Bahn. Klärt, was passiert, falls jemand ausfällt.',
-        'Ten drivers can have the track to themselves. Ask what happens if someone drops out.',
-        'Ti kørere kan få banen for sig selv. Spørg, hvad der sker, hvis en af jer melder afbud.'):
-      n>10?t('Fragt für größere Gruppen mehrere Läufe oder Fahrerwechsel an.',
-        'For larger groups, ask about multiple heats or driver changes.',
-        'Er I en større gruppe, så spørg om flere heat eller kørerskift.'):
-      t('Unter zehn Fahrern können andere Gruppen dazukommen.',
-        'With fewer than ten drivers, you may share the track with other groups.',
-        'Er I færre end ti kørere, kan andre grupper også køre med.')
+    $('weniger').disabled=n===1
+    $('mehr-fahrer').disabled=n===999
     const ok=n>=p.min&&n<=p.max
     const valid=ok&&extra>=0
     const online=!!(valid&&p.regiondo&&p.preis!==null)
-    const mini=document.createElement('strong')
-    mini.textContent=cost===null?'':euro(cost)+' ↓'
-    $('kurz').hidden=cost===null
+    count.setAttribute('aria-invalid',String(!ok))
+    const lower=n>0&&n<p.min
+    const other=lower?produkte.find(x=>x.min>1&&x.min<=n&&x.max>=n&&x.preis!==null)||byId('einzel'):null
+    alternative.hidden=!other
+    if(other){
+      alternative.value=other.id
+      alternative.textContent=t('Wechseln zu ','Switch to ','Skift til ')+other.name+' · '+euro(other.preis)+t(' p. P.',' each',' pr. person')
+    }
+    $('bahninfo').textContent=!n?t('Bitte Fahrerzahl eingeben.','Enter the number of drivers.','Angiv antallet af kørere.'):
+      n>10?t('Über zehn Fahrer? Fragt mehrere Läufe oder Fahrerwechsel an.','For more than ten drivers, ask about multiple heats or driver changes.','Er I over ti kørere, så spørg om flere heat eller kørerskift.'):
+      lower?t('Für dieses Paket braucht ihr mindestens '+p.min+' Fahrer.','This package requires at least '+p.min+' drivers.','Pakken kræver mindst '+p.min+' kørere.'):
+      p.id==='einzel'?t('Bei Einzelfahrten können weitere Gäste im selben Lauf fahren.','Other guests may join your session.','Andre gæster kan køre med i samme heat.'):
+      n===10?t('Mit zehn Fahrern habt ihr die Bahn für euch.','Ten drivers have the track to themselves.','Ti kørere har banen for sig selv.'):
+      t('Unter zehn Fahrern können andere Gruppen dazukommen.','With fewer than ten drivers, other groups may join you.','Er I færre end ti kørere, kan andre grupper også køre med.')
+    $('pakete-link').href='preise.html'+(n>1?'?anzahl='+n:'')
     const estimate=t('Richtpreis','Estimated price','Vejledende pris')
-    $('kurz').replaceChildren(p.name+' · '+estimate,mini)
+    const mini=document.createElement('strong')
+    mini.textContent=cost===null?(valid?euro(null):t('Auswahl prüfen','Check selection','Tjek valget')):euro(cost)
+    $('kurzpreis').replaceChildren(p.name,mini)
+    $('kurzpreis').href=valid||n>10?'#bon':!ok?'#zahl':'#neue'
+    mobile.hidden=!online
     total.replaceChildren()
     $('bon').textContent=p.name
     if(!ok||extra<0){
@@ -140,18 +162,16 @@
         t('neue Hauben','new balaclavas','nye elefanthuer')),euro(extra*haube))
       line(estimate,euro(cost),true)
     }
-    $('zahlung').textContent=online?t(
-      'Onlinebuchung ab 01.04.2027. Wählt euren Wunschtermin hier auf der Seite.',
-      'Online booking opens on 1 April 2027. Choose your preferred date here.',
-      'Onlinebooking åbner 1. april 2027. Vælg jeres ønskede dato her.'):t(
-      'Verfügbarkeit, Ausrüstung und Zahlungsbedingungen bitte mit der Bahn klären.',
-      'Contact the track about availability, equipment and payment terms.',
-      'Kontakt banen om ledige tider, udstyr og betalingsbetingelser.')
+    $('zahlung').textContent=online?t('Onlinebuchung ab 01.04.2027','Online booking opens on 1 April 2027','Onlinebooking åbner 1. april 2027'):
+      valid?t('Verfügbarkeit und Konditionen bitte telefonisch klären.','Please call to check availability and terms.','Ring til os om ledige tider og vilkår.'):''
     target.hidden=!online
     fallback.hidden=online||!n||extra<0
     fallback.textContent=n>10?t('Mehrere Läufe anfragen','Enquire about multiple heats','Spørg om flere heat'):
       t('Mit der Bahn klären','Call the track','Ring til banen')
     fallback.href=n>10?'events.html?anzahl='+n+'#eventplaner':'tel:+4948349628962'
+    $('mobil-anfrage').hidden=fallback.hidden||lower
+    $('mobil-anfrage').href=fallback.href
+    $('vor-anreise').hidden=online||!valid
     const url=new URL(location.href)
     url.searchParams.delete('re-product-id')
     url.searchParams.set('angebot',p.id)
@@ -162,9 +182,19 @@
   }
   function changePackage(rebuild=true){
     const p=byId(menu.value)
-    $('umfang').textContent=p.dauer+' · '+zeit(p).replace(/\.$/,'')+'. '+p.info+'. '+p.inklusive+'.'
+    const race=p.typ==='rennen',hire=p.typ==='zeit',kids=p.typ==='kinder'
+    $('kategorie').textContent=race?'Top Race':hire?t('Bahnmiete','Track hire','Baneleje'):
+      kids&&!p.karte?t('Mit Kindern','With children','Med børn'):p.name
+    const photoId=kids?7:race?36:hire?11:28
+    const photo=$('motiv')
+    if(photo.dataset.id!==String(photoId)){
+      photo.dataset.id=photoId
+      photo.replaceChildren($('bild-'+photoId).content.cloneNode(true))
+    }
+    const duration=race?zeit(p):hire?'':p.dauer
+    $('umfang').textContent=(duration?duration+' · ':'')+p.info+'. '+p.inklusive+'.'
     $('regel').textContent=p.hinweis
-    count.value=p.id==='einzel'?ticketCount:raceCount
+    count.value=p.max===1?1:drivers||(p.min>1?10:1)
     if((p.max===1||+count.value<=1)&&form.elements.extra.value==='teil')form.elements.extra.value='keine'
     const list=$('varianten')
     if(rebuild){
@@ -175,9 +205,19 @@
         const input=document.createElement('input')
         input.type='radio';input.name='paket';input.value=v.id;input.checked=v.id===p.id
         const name=document.createElement('span')
-        name.textContent=v.typ==='kinder'?v.name:v.dauer
+        name.textContent=kids?v.name:v.dauer
+        if(!kids){
+          const sub=document.createElement('small')
+          sub.textContent=(v.min===v.max?v.min:v.min+'–'+v.max)+t(' Fahrer',' drivers',' kørere')
+          name.append(sub)
+        }
         const price=document.createElement('strong')
         price.textContent=v.preis===null?t('Anfrage','Enquire','Spørg os'):euro(v.preis)
+        if(!kids&&v.preis!==null){
+          const unit=document.createElement('small')
+          unit.textContent=t('pro Fahrer','per driver','pr. kører')
+          price.append(unit)
+        }
         l.append(input,name,price)
         list.append(l)
       }
@@ -189,8 +229,7 @@
     if(e.target===menu)return changePackage()
     if(e.target.name==='paket'){menu.value=e.target.value;return changePackage(false)}
     if(e.target===count){
-      if(menu.value==='einzel')ticketCount=count.value
-      else raceCount=count.value
+      drivers=number(count.value,1,999,0)
       if(+count.value<=1&&form.elements.extra.value==='teil')form.elements.extra.value='keine'
     }
     calculate()

@@ -68,7 +68,8 @@ export const neben = {
     <p>Beim Öffnen der Registrierungsseite lädt das externe Formular von RC-Timing automatisch. Schon beim Laden erhält RC-Timing eure IP-Adresse und Browserdaten und kann Cookies setzen.</p>
     <p>Ihr gebt eure persönlichen Angaben direkt in das Formular von RC-Timing ein. RC-Timing verarbeitet sie dort. Unsere Website liest die Identitätsdaten aus dem Formular nicht aus und speichert sie auch nicht.</p>
     <h2>Angebotsansicht bei Regiondo</h2>
-    <p>Erst wenn ihr die Regiondo-Ansicht anklickt, erhält der Anbieter das ausgewählte Angebot, eure IP-Adresse und Browserdaten. Regiondo kann Cookies setzen.</p>
+    <p>Sobald der Terminbereich der Buchungsseite in eurem Browser sichtbar wird, lädt die Angebotsansicht von Regiondo automatisch. Dabei erhält Regiondo eure IP-Adresse und Browserdaten und kann Cookies setzen.</p>
+    <p>Aus eurer Auswahl übertragen wir nur die Produktkennung. Wunschdatum, Uhrzeit, Extras sowie die Anzahl der Fahrer und Karts übermitteln wir dabei nicht an Regiondo.</p>
     <h2>Fahrtauswahl und Wunschtermin</h2>
     <p>Filter, Vergleich und Preisberechnung laufen im Browser. Eure Auswahl und die Gruppengröße können in der Seitenadresse stehen und beim Aufruf an den Hostinganbieter übermittelt werden.</p>
     <p>Wunschdatum und Uhrzeit für euren Anruf bleiben im Browser. Die Seite übermittelt sie nicht automatisch an die Bahn, RC-Timing oder Regiondo. Der Eventplaner erstellt einen Text zum Kopieren. Ihr entscheidet selbst, ob und wie ihr ihn weitergebt.</p>

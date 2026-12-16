@@ -237,8 +237,7 @@ details.sprache{border:0;position:relative;flex-shrink:0;margin:0}
   #matrix th[scope=row]{min-width:0;grid-column:1/-1;position:static;padding:4px 6px}
   #matrix tr:first-child th[scope=row]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   dialog>p{font-size:14px}
-  #kurz{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;padding:12px 14px;gap:8px;border-radius:8px;background:var(--ink);color:white;margin-bottom:12px;font-size:15px;text-decoration:none}
-  #kurz strong{font-size:18px;white-space:nowrap}
+
   #bon{scroll-margin:88px}
   .config .bill{position:static}
 }
@@ -302,13 +301,11 @@ details.sprache{border:0;position:relative;flex-shrink:0;margin:0}
 }
 
 .anmeldung{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:22px}
-.config .bill p:last-child a{display:inline-flex;align-items:center;min-height:44px;scroll-margin-top:84px}
-main:has(#weiter[aria-expanded="true"]) #kurz{position:static}
 #rc-view{background:white;border:1px solid var(--line);border-radius:12px}
 #rc-view iframe{width:100%;height:clamp(565px,68vh,720px);display:block;border:0;border-radius:12px}
-#anbieter{margin-top:24px;scroll-margin-top:78px}
-#anbieter .panel{border-top:4px solid var(--sea);min-width:0}
-#anbieter .modul{border-color:var(--red)}
+#anbieter{margin-top:32px;scroll-margin-top:12px}
+#anbieter .panel{min-width:0}
+#anbieter .modul{border-top:4px solid var(--red)}
 #anbieter .fields{margin-top:18px}
 #anbieter .fields label{min-width:0}
 #anbieter .fields input{max-width:100%;min-width:0}
@@ -325,4 +322,105 @@ main:has(#weiter[aria-expanded="true"]) #kurz{position:static}
   #rc-view{margin-inline:calc(-1 * var(--pad) + 6px)}
   #rc-view iframe{height:570px}
   #anbieter .btn{width:100%}
+}
+
+/* Fahrtauswahl */
+main:has(.config){padding-top:clamp(16px,1.8vw,26px)}
+main:has(.config)>h1{font-size:clamp(30px,3vw,44px);margin-bottom:16px}
+#kurz{display:none}
+.config{--gutter:clamp(16px,2vw,28px);font-variant-numeric:tabular-nums}
+.config>.panel{padding:var(--gutter)}
+#paketwahl fieldset{margin:0;border:0;padding:0}
+#paketwahl fieldset+fieldset{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);border-radius:0}
+#paketwahl legend{float:left;display:flex;align-items:center;gap:10px;width:auto;max-width:100%;margin:0;padding:0;min-height:44px;font:750 clamp(19px,1.65vw,24px)/1.15 Archivo,system-ui,sans-serif;text-transform:none;letter-spacing:-.02em;word-spacing:normal}
+#paketwahl legend label{font:inherit;letter-spacing:inherit}
+.nr{display:inline-grid;flex:none;place-items:center;width:27px;height:27px;background:var(--ink);color:white;border-radius:50%;font-size:15px}
+#paketwahl p{line-height:1.4;margin:8px 0}
+#paketwahl .wechsel,#gruppe .zaehler{float:right;clear:none}
+.wechsel{display:flex;align-items:center;gap:8px;position:relative;cursor:pointer;color:var(--sea);min-height:44px}
+.wechsel span{font-size:21px;line-height:1;transform:translateY(-3px)}
+.wechsel:focus-within{outline:3px solid #0064cd;outline-offset:3px}
+#produkt{position:absolute;inset:0;opacity:0;margin:0;height:100%;cursor:pointer}
+#varianten,#umfang,#bahninfo{clear:both}
+#varianten{margin:0 0 14px;padding-top:10px}
+#varianten label{font-size:18px}
+#varianten strong{text-align:right}
+#varianten small{font-size:14px;color:var(--dim);line-height:1.4}
+#paketwahl .options label{padding:12px 14px}
+#paketwahl .options label:hover{border-color:var(--sea)}
+#pakete-link{font-size:15px;display:inline-flex;align-items:center;min-height:32px}
+.zaehler{display:flex;align-items:center;border:1px solid #86979e;border-radius:10px}
+.zaehler button{width:44px;background:transparent;padding:0;font-size:23px}
+.zaehler button:disabled{color:#697a81}
+.zaehler button:enabled:hover{background:var(--pale)}
+#zahl{width:56px;font-size:18px;font-weight:700;text-align:center;padding:0;border:0;border-radius:0;margin:0;appearance:textfield}
+#zahl::-webkit-inner-spin-button,#zahl::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#gruppe #bahninfo{padding-top:10px;margin-bottom:0}
+#gruppe:has([aria-invalid=true]) #bahninfo,#teilfeld:has([aria-invalid=true]) .note{color:#9e331a;font-weight:700}
+#alternative{margin-top:10px}
+#extras .options{grid-template-columns:1fr;gap:8px}
+#extras .options label{font-size:16px}
+#teilpreis{font-size:14px;color:var(--sea);white-space:normal;text-align:right}
+#teilfeld{display:flex;align-items:end;gap:16px;margin-bottom:0}
+#teilfeld label{max-width:190px}
+#teilhilfe{padding-bottom:10px}
+.config .bill{border-top:1px solid #dfe5e1}
+#motiv{margin:calc(-1 * var(--gutter)) calc(-1 * var(--gutter)) 20px}
+#motiv img{height:clamp(112px,18vh,182px);border-radius:14px 14px 0 0;object-position:50% 52%}
+#bon{margin:6px 0 8px}
+#rechnung .sum{border:0;line-height:1.2;padding-block:16px}
+#rechnung .sum strong{font-size:clamp(24px,2.2vw,34px);white-space:nowrap;letter-spacing:-.02em}
+#weiter,#ersatz{width:100%;min-height:50px;font-size:18px}
+.config .bill p{margin:10px 0 0;font-size:14px;line-height:1.4;text-align:center}
+#zahlung{font-weight:700}
+#zahlung:empty{display:none}
+.termin-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin-bottom:16px}
+#termin-auswahl{margin:0}
+#termin-titel{margin-bottom:8px}
+#regiondo-status:not(:empty){font-weight:700;padding:12px 16px;background:var(--pale);border-radius:10px}
+#regiondo-view:not(.testkalender){height:1px;width:1px;position:absolute;overflow:hidden}
+#regiondo-laden{margin-bottom:14px}
+@media(min-width:741px) and (max-width:1130px){
+  #paketwahl legend{font-size:18px;gap:6px}
+  #paketwahl #varianten label{padding:10px;gap:6px;font-size:16px}
+  #varianten{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #varianten label{flex-wrap:wrap}
+  #varianten strong{flex-basis:100%;text-align:left;padding-left:25px}
+  #varianten strong small{display:inline;margin-left:4px}
+}
+@media(max-width:740px) and (scripting:enabled){
+  #kurz{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;padding:8px 10px 8px 14px;gap:8px;border-radius:12px;background:var(--ink);color:white;font-size:14px}
+  #kurzpreis{display:flex;flex-direction:column;justify-content:center;min-height:44px;line-height:1.25;color:white;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
+  #kurz strong{font-size:21px;font-weight:750}
+  #mobil-weiter,#mobil-anfrage{flex-shrink:0;max-width:56%;font-size:15px;padding-inline:14px}
+  .config :is(input,select,button,a,#bon){scroll-margin-top:96px}
+  #paketwahl fieldset+fieldset{padding-top:12px;margin-top:12px}
+  #paketwahl legend{gap:7px}
+  #paketwahl p{font-size:15px}
+  #paketwahl .note{font-size:14px}
+  #varianten{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+  #paketwahl #varianten label{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;font-size:16px;align-items:start;padding:10px}
+  #varianten input{margin-top:1px}
+  #varianten strong{grid-column:2;text-align:left;margin:0;white-space:normal}
+  #varianten strong small{display:inline;margin-left:4px;font-size:12px}
+  #varianten small{font-size:13px;font-weight:500}
+  #zahl{width:42px}
+  #motiv img{height:126px}
+  #anbieter{margin-top:22px}
+}
+@media(max-width:405px){
+  .config{--gutter:13px}
+  #paketwahl legend{font-size:17px}
+  #gruppe legend{max-width:calc(100% - 130px)}
+  .zaehler button{width:40px}
+  #paketwahl #varianten label{padding:9px 7px;column-gap:5px}
+  #varianten strong{grid-column:1/-1}
+  #varianten strong small{font-size:13px}
+  #extras .options label{font-size:15px;gap:7px;padding:12px 10px}
+}
+@media(max-width:355px){
+  #paketwahl #varianten label{font-size:14px}
+  #varianten strong small{display:block;margin-left:0}
+  #kurz strong{font-size:18px}
+  #mobil-weiter,#mobil-anfrage{padding-inline:9px}
 }

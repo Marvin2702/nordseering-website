@@ -33,9 +33,9 @@
   if(!panel)return
   const button=$('weiter'),day=$('wunschtag'),time=$('wunschzeit')
   const status=$('regiondo-status'),view=$('regiondo-view'),load=$('regiondo-laden')
-  const initial=load.textContent
+
   const frameURL=new URL('regiondo/index.html',document.currentScript.src)
-  let selection,port,timer
+  let selection
   day.min=[day.min,new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'})].sort().at(-1)
 
   function hours(){
@@ -72,53 +72,59 @@
       minutes+' Min. vor dem bestätigten Start da sein.', 'Arrive '+minutes+' minutes before your confirmed start.', 'Mød op '+minutes+' min. før den bekræftede start.')
   }
   for(const field of [day,time])field.addEventListener('input',hours)
+  // Ein Auftrag je Produkt. Auch eine Fehlermeldung bleibt bis zum gezielten Wiederholen stehen.
+  const observed=typeof IntersectionObserver==='function'
+  let inView=!observed,active=true,request,pending=false
+  button.removeAttribute('aria-expanded')
+  load.removeAttribute('aria-expanded')
+  load.textContent=t('Erneut versuchen','Try again','Prøv igen')
+  load.hidden=true
+
   function clear(){
-    clearTimeout(timer)
-    port?.close()
-    port=null
+    request?.abort()
+    request=null
+    pending=false
     view.replaceChildren()
     view.hidden=true
-    status.textContent=''
-    load.disabled=false
-    load.setAttribute('aria-expanded','false')
-    load.textContent=initial
+    status.replaceChildren()
+    load.hidden=true
   }
-  function show(){
-    if(!selection?.online)return
-    panel.hidden=false
-    button.setAttribute('aria-expanded','true')
-    hours()
+  function visible(){
+    if(!active||!inView||!selection?.online||panel.hidden||window.top!==window||
+      document.visibilityState!=='visible'||document.prerendering)return false
+    const rect=panel.getBoundingClientRect()
+    return rect.width>0&&rect.height>0&&rect.bottom>0&&rect.top<innerHeight&&rect.right>0&&rect.left<innerWidth
   }
-  button.addEventListener('click',()=>{
-    show()
-    $('termin-titel').focus({preventScroll:true})
-    panel.scrollIntoView({block:'start'})
-  })
-  document.addEventListener('paketwechsel',e=>{
-    const next=e.detail
-    if(!next.online||next.id!==selection?.id){
-      clear()
-      panel.hidden=true
-      button.setAttribute('aria-expanded','false')
+  function start(){
+    if(request||!visible())return
+    const id=byId(selection.id)?.regiondo
+    if(!id)return
+    request=new AbortController()
+    const {signal}=request
+    pending=true
+    status.textContent=t('Angebot wird geladen …','Loading offer …','Indlæser tilbud …')
+    function fail(){
+      if(signal.aborted||!pending)return
+      pending=false
+      request.abort()
+      view.replaceChildren()
+      view.hidden=true
+      status.textContent=t('Angebot nicht erreichbar. Ruft uns an oder versucht es erneut.','Offer unavailable. Call us or try again.','Tilbuddet kunne ikke indlæses. Ring til os, eller prøv igen.')
+      load.hidden=false
     }
-    selection=next
-    if(!selection.online)return
-    $('termin-auswahl').textContent=[byId(next.id).name,
-      next.n+' '+t('Fahrer',next.n===1?'driver':'drivers',next.n===1?'kører':'kørere'),
-      next.extra+' '+t(next.extra===1?'neue Haube':'neue Hauben',next.extra===1?'new balaclava':'new balaclavas',next.extra===1?'ny elefanthue':'nye elefanthuer'),
-      t('Richtpreis ','Guide price ','Vejledende pris ')+euro(next.cost)].join(' · ')
-    hours()
-  })
-  load.addEventListener('click',e=>{
-    if(!e.isTrusted||panel.hidden||!selection?.online)return
-    if(port){clear();return}
-    const id=byId(selection.id).regiondo
-    const fail=()=>{
-      clear()
-      status.textContent=t('Das Angebot lässt sich gerade nicht laden. Versucht es erneut oder ruft uns an.','We could not load this offer. Try again or call us.','Tilbuddet kunne ikke indlæses. Prøv igen, eller ring til os.')
-      load.textContent=t('Erneut versuchen','Try again','Prøv igen')
+    const timer=setTimeout(fail,15000)
+    signal.addEventListener('abort',()=>clearTimeout(timer),{once:true})
+    function ready(){
+      if(signal.aborted||!pending)return
+      clearTimeout(timer)
+      pending=false
+      status.replaceChildren()
     }
-    if(!id||!/^https?:$/.test(location.protocol))return fail()
+    if(!/^https?:$/.test(location.protocol))return fail()
+    // Nur ein separat konfigurierter Testkalender kann die Kataloganzeige ersetzen.
+    const event=new CustomEvent('terminmodul',{cancelable:true,detail:{id:selection.id,signal,ready,fail}})
+    if(!panel.dispatchEvent(event))return
+
     const frame=document.createElement('iframe')
     frame.title=t('Angebot bei Regiondo','Regiondo offer in German','Regiondo-tilbud på tysk')
     frame.setAttribute('sandbox','allow-scripts')
@@ -129,24 +135,19 @@
     const url=new URL(frameURL)
     url.searchParams.set('re-product-id',id)
     const channel=new MessageChannel()
-    port=channel.port1
-    const active=()=>port===channel.port1
-    timer=setTimeout(()=>{if(active())fail()},14000)
-    port.onmessage=({data})=>{
-      if(!active())return
+    signal.addEventListener('abort',()=>channel.port1.close(),{once:true})
+    channel.port1.onmessage=({data})=>{
+      if(signal.aborted||!pending)return
       if(!data?.ready||data.id!==id||typeof data.title!=='string'||!data.title.trim())return fail()
-      clearTimeout(timer)
-      frame.height=String(Math.min(280,Math.max(80,Number(data.height)||120)))
-      frame.hidden=false
-      load.disabled=false
-      load.textContent=t('Angebot schließen','Close offer','Luk tilbud')
+      ready()
+      channel.port1.close()
       const note=data.closed===true?t(
-        'Der aktuelle Verkauf ist beendet. Fragt uns nach einem Termin für die neue Saison.',
-        'Sales have ended for the current offer. Ask us about dates for the new season.',
-        'Salget af det aktuelle tilbud er afsluttet. Spørg os om tider i den nye sæson.'):t(
-        'Für einen freien Termin ruft bitte an. Die Produktanzeige bestätigt keine Verfügbarkeit.',
-        'Please call for available dates. The offer alone does not confirm availability.',
-        'Ring for at høre om ledige tider. Tilbuddet bekræfter ikke, at der er plads.')
+        'Onlinebuchung für diesen Verkaufszeitraum beendet',
+        'Online booking has closed for this sales period',
+        'Onlinebooking er lukket for denne salgsperiode'):t(
+        'Freie Termine bitte telefonisch erfragen.',
+        'Please call to check availability.',
+        'Ring til os for at høre om ledige tider.')
       const title=document.createElement('span')
       title.lang='de'
       title.className='sr'
@@ -154,19 +155,63 @@
       status.replaceChildren(title,note)
     }
     frame.addEventListener('load',()=>{
-      if(active())frame.contentWindow.postMessage('nordseering:ansicht','*',[channel.port2])
+      if(signal.aborted)return
+      if(!visible())return clear()
+      frame.contentWindow.postMessage('nordseering:ansicht','*',[channel.port2])
     },{once:true})
-    frame.addEventListener('error',()=>{if(active())fail()},{once:true})
-    // Der isolierte Rahmen braucht seine tatsächliche Breite für die Höhenmessung.
+    frame.addEventListener('error',fail,{once:true})
     frame.height='1'
     frame.src=url.href
-    status.textContent=t('Angebot wird geladen …','Loading offer …','Indlæser tilbud …')
     view.hidden=false
-    load.setAttribute('aria-expanded','true')
-    load.disabled=true
     view.replaceChildren(frame)
+  }
+
+  button.addEventListener('click',()=>{
+    if(panel.hidden)return
+    $('termin-titel').focus({preventScroll:true})
+    panel.scrollIntoView({block:'start'})
   })
-  window.addEventListener('pagehide',clear)
+  load.addEventListener('click',event=>{
+    if(!event.isTrusted||load.hidden||!visible())return
+    clear()
+    start()
+  })
+  document.addEventListener('paketwechsel',({detail:next})=>{
+    if(next.id!==selection?.id||(!next.online&&pending))clear()
+    selection=next
+    panel.hidden=!next.online
+    if(panel.hidden)return
+    $('termin-auswahl').textContent=[byId(next.id).name,
+      next.n+' '+t('Fahrer',next.n===1?'driver':'drivers',next.n===1?'kører':'kørere'),
+      next.extra+' '+t(next.extra===1?'neue Haube':'neue Hauben',next.extra===1?'new balaclava':'new balaclavas',next.extra===1?'ny elefanthue':'nye elefanthuer'),
+      t('Richtpreis ','Guide price ','Vejledende pris ')+euro(next.cost)].join(' · ')
+    hours()
+    requestAnimationFrame(start)
+  })
+
+  if(observed){
+    const observer=new IntersectionObserver(entries=>{
+      inView=entries.at(-1).isIntersecting
+      start()
+    },{threshold:[0,0.001]})
+    observer.observe(panel)
+  }else{
+    window.addEventListener('scroll',start,{passive:true})
+    window.addEventListener('resize',start)
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&pending)clear()
+    else start()
+  })
+  document.addEventListener('prerenderingchange',start)
+  window.addEventListener('pagehide',()=>{
+    active=false
+    clear()
+  })
+  window.addEventListener('pageshow',()=>{
+    active=true
+    requestAnimationFrame(start)
+  })
 
   document.addEventListener('click',event=>{
     const link=event.target.closest('a[href]')
@@ -176,7 +221,7 @@
     const rc=new URL('registrierung.html',document.baseURI)
     if(to.origin!==location.origin||(!isLanguage&&to.pathname!==rc.pathname))return
     const {id,n,extra}=selection
-    const state={id,n,extra,day:day.value,time:time.value,open:!panel.hidden,until:Date.now()+(isLanguage?60000:3600000)}
+    const state={id,n,extra,day:day.value,time:time.value,until:Date.now()+(isLanguage?60000:3600000)}
     try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
   })
   document.addEventListener('DOMContentLoaded',()=>{
@@ -191,6 +236,6 @@
       if(saved.extra>0&&saved.extra<saved.n)$('neue').value=saved.extra
       form.dispatchEvent(new Event('input',{bubbles:true}))
     }
-    if(saved.open)show()
+    if(selection.online)hours()
   })
 })()

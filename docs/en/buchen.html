@@ -56,64 +56,80 @@
 <noscript><section class="panel"><h2>Book by phone</h2>
 <p>Pick a session from the price list. Tell us your preferred time and how many people will drive, and we’ll check availability.</p>
 <div class="actions"><a class="btn" href="tel:+4948349628962">Call +49 4834 9628962</a><a class="btn alt" href="preise.html">Sessions and price list ↗</a></div></section></noscript>
-<p class="profil">Fixed start time · Check in 20 minutes early, or 30 minutes for group races · <a href="registrierung.html">Register before you arrive</a></p>
-<a href="#bon" id="kurz">Single session · 9 PS · Guide price<strong>€22 ↓</strong></a>
 <div class="config">
-  <form id="paketwahl">
-    <fieldset><legend>1. Choose a session</legend>
-      <label>Package<select id="produkt"><option value="einzel">Single session · 9 PS · €22</option><option value="junior">Junior kart · €22</option><option value="twin">Twin kart · €29</option><option value="top-25">Top Race 25 · €46</option><option value="top-35">Top Race 35 · €56</option><option value="top-45">Top Race 45 · €66</option><option value="top-55">Top Race 55 · €76</option><option value="bahn-30">Track hire 30 min · €46</option><option value="bahn-45">Track hire 45 min · €62</option><option value="bahn-60">Track hire 60 min · On request</option><option value="karte-9">10-session pass · 9 PS · €210</option><option value="karte-junior">10-session pass · Junior · €210</option></select></label>
-      <div id="varianten" class="options"></div><p id="umfang">About 15 min · Driving time per session. Fixed start time · Aged 16+ and at least 160 cm. One kart per driver.</p><p id="regel" class="note">Check in 20 minutes early. Starting together depends on availability.</p>
-      <a href="preise.html">Compare all packages ↗</a>
+  <div id="kurz">
+    <a href="#bon" id="kurzpreis"></a>
+    <button id="mobil-weiter" type="button" aria-controls="anbieter" hidden>Choose date ↓</button>
+    <a class="btn" id="mobil-anfrage" href="tel:+4948349628962" hidden>Enquire ↗</a>
+  </div>
+  <form class="panel" id="paketwahl">
+    <fieldset>
+      <legend><span class="nr">1</span><span id="kategorie">Single session · 9 PS</span></legend>
+      <label class="wechsel">Change session <span aria-hidden="true">⌄</span>
+        <select id="produkt"><option value="einzel">Single session · 9 PS · €22</option><option value="junior">Junior kart · €22</option><option value="twin">Twin kart · €29</option><option value="top-25">Top Race 25 · €46</option><option value="top-35">Top Race 35 · €56</option><option value="top-45">Top Race 45 · €66</option><option value="top-55">Top Race 55 · €76</option><option value="bahn-30">Track hire 30 min · €46</option><option value="bahn-45">Track hire 45 min · €62</option><option value="bahn-60">Track hire 60 min · On request</option><option value="karte-9">10-session pass · 9 PS · €210</option><option value="karte-junior">10-session pass · Junior · €210</option></select>
+      </label>
+      <div id="varianten" class="options"></div>
+      <p id="umfang"></p><p id="regel" class="note"></p>
+      <a id="pakete-link" href="preise.html">Compare all packages ↗</a>
     </fieldset>
-    <fieldset id="gruppe"><legend>2. Who’s driving?</legend>
-      <label>Number of drivers<input type="number" inputmode="numeric" id="zahl" min="1" max="999" value="1" placeholder="All" required></label>
-      <p class="note" id="bahninfo">With individual tickets you share the track with others. Check the spaces available for your session.</p>
+    <fieldset id="gruppe">
+      <legend><span class="nr">2</span><label for="zahl">Drivers</label></legend>
+      <div class="zaehler">
+        <button id="weniger" type="button" aria-label="Remove one driver">−</button>
+        <input id="zahl" type="number" inputmode="numeric" min="1" max="999" value="1" required aria-describedby="bahninfo">
+        <button id="mehr-fahrer" type="button" aria-label="Add one driver">+</button>
+      </div>
+      <p class="note" id="bahninfo" role="status"></p>
+      <button id="alternative" class="alt" type="button" hidden></button>
     </fieldset>
-    <fieldset id="extras"><legend id="ausstattung">3. Balaclavas</legend>
+    <fieldset id="extras">
+      <legend><span class="nr" id="extra-nr">3</span><span id="ausstattung">Balaclavas</span></legend>
       <p>You need a balaclava with a borrowed helmet. Bring your own or buy one at the track for €4 if you need one.</p>
       <div class="options">
-        <label><input type="radio" name="extra" value="keine" checked><span><b>Bring your own</b><small>Everyone has one</small></span><strong>€0</strong></label>
-        <label><input type="radio" name="extra" value="alle"><span><b>Buy for everyone at the track</b><small>€4 each</small></span><strong id="allepreis"></strong></label>
-        <label id="teilwahl" hidden><input type="radio" name="extra" value="teil"><span><b>Buy for some at the track</b><small>Choose how many</small></span></label>
+        <label><input type="radio" name="extra" value="keine" checked><span>Bring your own</span><strong>€0</strong></label>
+        <label><input type="radio" name="extra" value="alle"><span id="vor-ort">Buy for everyone at the track</span><strong id="allepreis"></strong></label>
+        <label id="teilwahl" hidden><input type="radio" name="extra" value="teil"><span>Buy for some at the track</span><strong id="teilpreis"></strong></label>
       </div>
-      <div id="teilfeld" hidden><label>New balaclavas<input type="number" inputmode="numeric" id="neue" min="1" max="10" value="1" placeholder="All" required></label></div>
+      <div id="teilfeld" hidden><label>New balaclavas<input type="number" inputmode="numeric" id="neue" min="1" max="10" value="1" placeholder="All" required></label><span id="teilhilfe" class="note"></span></div>
     </fieldset>
   </form>
-  <div><aside class="panel bill" aria-labelledby="bon">
-    <span class="flagline">Your selection</span><h2 id="bon">Single session · 9 PS</h2>
-    <div role="status" id="rechnung"><div>1 × €22<strong>€22</strong></div><div>0 new balaclavas<strong>€0</strong></div><div class="sum">Guide price<strong>€22</strong></div></div>
-    <p class="note">This is an estimate. You cannot complete a booking or make a payment here.</p>
-    <p id="zahlung">Online booking opens on 1 April 2027. Contact us if you have questions about the total price or availability.</p><button id="weiter" class="btn" type="button" aria-controls="anbieter" aria-expanded="false" hidden>Continue to date selection ↓</button>
+  <aside class="panel bill" aria-labelledby="bon">
+    <div id="motiv"></div>
+    <template id="bild-28"><img src="../media/28.webp" srcset="../media/28-klein.webp 760w, ../media/28.webp 1280w" sizes="(max-width: 740px) 32vw, 420px" width="1280" height="723" alt="Driver in a red helmet in a RiMO kart on the outdoor track by the North Sea in Büsum" loading="lazy" decoding="async"></template><template id="bild-36"><img src="../media/36.webp" srcset="../media/36-klein.webp 760w, ../media/36.webp 1280w" sizes="(max-width: 740px) 32vw, 420px" width="1280" height="536" alt="Two rows of karts on the start straight by the North Sea in Büsum" loading="lazy" decoding="async"></template><template id="bild-7"><img src="../media/7.webp" srcset="../media/7-klein.webp 760w, ../media/7.webp 1280w" sizes="(max-width: 740px) 32vw, 420px" width="1280" height="854" alt="Karts rounding the bend before the pit lane entrance at Nordseering" loading="lazy" decoding="async"></template><template id="bild-11"><img src="../media/11.webp" srcset="../media/11-klein.webp 760w, ../media/11.webp 1280w" sizes="(max-width: 740px) 32vw, 420px" width="1280" height="505" alt="View across the bends of the outdoor karting track in Büsum towards the dyke and the North Sea" loading="lazy" decoding="async"></template>
+    <span class="flagline">Your selection</span><h2 id="bon" tabindex="-1">Single session · 9 PS</h2>
+    <div role="status" aria-atomic="true" id="rechnung"></div>
+    <button id="weiter" class="btn" type="button" aria-controls="anbieter" hidden>Choose your preferred date ↓</button>
     <a id="ersatz" class="btn" href="tel:+4948349628962">Ask about availability</a>
-    <p><a href="registrierung.html">Register before driving ↗</a></p>
-  </aside></div>
+    <p id="zahlung">Online booking opens on 1 April 2027.</p>
+    <p class="note">This is an estimate. You cannot complete a booking or make a payment here.</p>
+    <p id="vor-anreise" hidden><a href="registrierung.html">Register before you arrive ↗</a></p>
+  </aside>
 </div>
 <section id="anbieter" hidden aria-labelledby="termin-titel">
+  <h2 id="termin-titel" tabindex="-1">Your preferred date</h2>
+  <div class="termin-kopf"><p id="termin-auswahl"></p><a href="#paketwahl">Change selection ↑</a></div>
   <div class="two">
-    <section class="panel">
-      <span class="flagline">Your selection</span>
-      <h2 id="termin-titel" tabindex="-1">Date &amp; booking</h2>
-      <p id="termin-auswahl"></p>
+    <section class="panel modul" aria-labelledby="buchung-titel">
+      <h3 id="buchung-titel">Online booking</h3>
+      <p id="regiondo-status" role="status"></p>
+      <div id="regiondo-view" hidden></div>
+      <button id="regiondo-laden" type="button" class="alt" aria-controls="regiondo-view" aria-describedby="regiondo-daten" hidden>Try again</button>
+      <p id="buchung-info">The new season starts on 1 April 2027. You can view the offer here. Reservations and payments are not yet available.</p>
+      <a class="btn" href="tel:+4948349628962">Ask about a time · +49 4834 9628962</a>
+      <p class="note" id="regiondo-daten">The offer loads automatically when this section comes into view. Regiondo receives the product ID, your IP address and browser details and may set cookies. <a href="datenschutz.html">Privacy</a></p>
+    </section>
+    <section class="panel" id="anruf">
+      <h3>For your call</h3>
+      <p id="termin-merkhilfe">Keep your preferred time handy for your call. These details stay in your browser and do not reserve a place.</p>
       <div class="fields">
-        <label>Preferred date<input type="date" id="wunschtag" min="2027-04-01" aria-describedby="zeit-hinweis"></label>
-        <label>Preferred time<input type="time" id="wunschzeit" aria-describedby="zeit-hinweis"></label>
+        <label>Preferred date<input type="date" id="wunschtag" min="2027-04-01" aria-describedby="termin-merkhilfe zeit-hinweis"></label>
+        <label>Preferred time<input type="time" id="wunschzeit" aria-describedby="termin-merkhilfe zeit-hinweis"></label>
       </div>
       <p id="zeit-hinweis" role="status"></p>
-      <p class="note">Keep your preferred date and time handy for your call. These details are not sent and no slot is reserved.</p>
-      <div class="actions"><a class="btn alt" href="tel:+4948349628962">Ask about a time · +49 4834 9628962</a><a href="#paketwahl">Change selection</a></div>
-    </section>
-    <section class="panel modul" aria-labelledby="buchung-titel">
-      <span class="flagline">Regiondo</span>
-      <h2 id="buchung-titel">Online booking</h2>
-      <p id="buchung-info">This preview shows your selected offer from Regiondo in German. Reservations and payments are disabled here.</p>
-      <div id="regiondo-view" hidden></div>
-      <p id="regiondo-status" role="status"></p>
-      <button id="regiondo-laden" type="button" aria-controls="regiondo-view" aria-expanded="false" aria-describedby="regiondo-daten">Load offer here</button>
-      <p class="note" id="regiondo-daten">When you load the offer, Regiondo receives the product ID, your IP address and browser details. It may set cookies. <a href="datenschutz.html">Privacy</a></p>
-      <p>For deposits, outstanding balances or other dates, call us on · <a href="tel:+4948349628962">+49 4834 9628962</a></p>
+      <p class="note">Questions about deposits, balances or other times? <a href="tel:+4948349628962">+49 4834 9628962</a></p>
     </section>
   </div>
-  <p class="schritte"><a href="registrierung.html">Register before you arrive ↗</a> <span>Check in 20 minutes early · 30 minutes for group races</span></p>
+<p class="schritte"><a href="registrierung.html">Register before you arrive ↗</a> <span>Check in 20 minutes early · 30 minutes for group races</span></p>
 </section>
 <section class="block"><h2>About your booking</h2>
 <details><summary>What if my preferred time is fully booked?</summary><p>Tell us the date, number of drivers and package. We’ll check the next available session or look for several start times for your group.</p><a class="btn alt" href="tel:+4948349628962">Call for the next available time · +49 4834 9628962</a></details>

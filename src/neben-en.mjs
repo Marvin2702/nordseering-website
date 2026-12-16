@@ -69,7 +69,8 @@ export const neben = {
     <p>When you open the driver registration page, the external RC-Timing form loads automatically. At this point, RC-Timing receives your IP address and information about your browser and may set cookies.</p>
     <p>You enter your personal details directly into the RC-Timing form. RC-Timing processes them there. Our website does not read or store the identity details you enter in the form.</p>
     <h2>Viewing a package with Regiondo</h2>
-    <p>Only when you click to load the Regiondo view does Regiondo receive your chosen package, IP address and browser details. Regiondo may set cookies.</p>
+    <p>The Regiondo offer loads automatically as soon as the date and time section of the booking page comes into view in your browser. Regiondo receives your IP address and browser details and may set cookies.</p>
+    <p>We send only the product ID from your selection. We do not pass your preferred date, time, extras or the number of drivers or karts to Regiondo when the offer loads.</p>
     <h2>Choosing a session and a preferred time</h2>
     <p>Your browser handles filters, comparisons and price calculations. The page address may include your selection and group size. When you open that address, your browser may send these details to the hosting provider.</p>
     <p>The preferred date and time you choose for your phone enquiry stay in your browser. The site does not send them automatically to the track, RC-Timing or Regiondo. The event planner drafts a message for you to copy. You decide whether and how to share it.</p>

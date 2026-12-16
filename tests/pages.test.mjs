@@ -49,7 +49,11 @@ test('Integrierte Terminauswahl, Produktansicht und Vor-Ort-Kauf sind vom Bezahl
     const book=read(lang+'buchen.html')
     assert.match(book,/<button id="weiter"[^>]+aria-controls="anbieter"/)
     assert.ok(book.includes('id="wunschtag" min="2027-04-01"'))
-    assert.ok(book.includes('id="regiondo-laden"'))
+    assert.match(book,/<button id="regiondo-laden"[^>]* hidden>/)
+    assert.doesNotMatch(book,/Angebot hier laden|Load offer here|Indlæs tilbud her/)
+    assert.match(book,/<button id="mobil-weiter"[^>]+aria-controls="anbieter"/)
+    assert.ok(book.includes('id="kurzpreis"'))
+    assert.ok(book.includes('id="alternative"'))
     assert.ok(book.includes('id="regiondo-status" role="status"'))
     assert.doesNotMatch(book,/gruppen\.php|data-katalog|js\.stripe|widgets\.regiondo/)
     for(const id of ['index','familie','preise','buchen','events']){

@@ -138,37 +138,54 @@ const ticket=byId('einzel')
 const book=intro(copy.konfigurator,`<noscript><section class="panel"><h2>${copy.telefon}</h2>
 <p>${copy.telefonInfo}</p>
 <div class="actions">${anrufen}<a class="btn alt" href="preise.html">${copy.preisliste} ↗</a></div></section></noscript>
-<p class="profil">${copy.ankunft} · <a href="registrierung.html">${copy.vorAnreise}</a></p>
-<a href="#bon" id="kurz">${ticket.name} · ${copy.richtpreis}<strong>${euro(ticket.preis)} ↓</strong></a>
 <div class="config">
-  <form id="paketwahl">
-    <fieldset><legend>${copy.auswaehlen}</legend>
-      ${field(copy.paket,'produkt',produkte.filter(p=>p.id!=='event').map(p=>[p.id,p.name+' · '+(p.preis===null&&lang==='de'?'auf Anfrage':euro(p.preis))]))}
-      <div id="varianten" class="options"></div><p id="umfang">${ticket.dauer} · ${zeit(ticket)}. ${ticket.info}. ${ticket.inklusive}.</p><p id="regel" class="note">${ticket.hinweis}</p>
-      <a href="preise.html">${copy.pakete} ↗</a>
+  <div id="kurz">
+    <a href="#bon" id="kurzpreis"></a>
+    <button id="mobil-weiter" type="button" aria-controls="anbieter" hidden>${t('Zum Termin','Choose date','Vælg dato')} ↓</button>
+    <a class="btn" id="mobil-anfrage" href="tel:${ort.telefon}" hidden>${t('Anfragen','Enquire','Spørg os')} ↗</a>
+  </div>
+  <form class="panel" id="paketwahl">
+    <fieldset>
+      <legend><span class="nr">1</span><span id="kategorie">${ticket.name}</span></legend>
+      <label class="wechsel">${t('Fahrt ändern','Change session','Skift tur')} <span aria-hidden="true">⌄</span>
+        <select id="produkt">${produkte.filter(p=>p.id!=='event').map(p=>`<option value="${p.id}">${p.name} · ${euro(p.preis)}</option>`).join('')}</select>
+      </label>
+      <div id="varianten" class="options"></div>
+      <p id="umfang"></p><p id="regel" class="note"></p>
+      <a id="pakete-link" href="preise.html">${copy.pakete} ↗</a>
     </fieldset>
-    <fieldset id="gruppe"><legend>${copy.fahrerwahl}</legend>
-      ${quantity(copy.anzahl,'zahl',1,1)}
-      <p class="note" id="bahninfo">${copy.bahninfo}</p>
+    <fieldset id="gruppe">
+      <legend><span class="nr">2</span><label for="zahl">${t('Fahrerzahl','Drivers','Antal kørere')}</label></legend>
+      <div class="zaehler">
+        <button id="weniger" type="button" aria-label="${t('Ein Fahrer weniger','Remove one driver','Fjern én kører')}">−</button>
+        <input id="zahl" type="number" inputmode="numeric" min="1" max="999" value="1" required aria-describedby="bahninfo">
+        <button id="mehr-fahrer" type="button" aria-label="${t('Ein Fahrer mehr','Add one driver','Tilføj én kører')}">+</button>
+      </div>
+      <p class="note" id="bahninfo" role="status"></p>
+      <button id="alternative" class="alt" type="button" hidden></button>
     </fieldset>
-    <fieldset id="extras"><legend id="ausstattung">${copy.extras}</legend>
+    <fieldset id="extras">
+      <legend><span class="nr" id="extra-nr">3</span><span id="ausstattung">${t('Sturmhauben','Balaclavas','Elefanthuer')}</span></legend>
       <p>${gear}</p>
       <div class="options">
-        <label><input type="radio" name="extra" value="keine" checked><span><b>${copy.vorhanden}</b><small>${copy.eigene}</small></span><strong>${euro(0)}</strong></label>
-        <label><input type="radio" name="extra" value="alle"><span><b>${copy.kaufen}</b><small>${euro(haube)} ${t('je Haube','each','pr. hue')}</small></span><strong id="allepreis"></strong></label>
-        <label id="teilwahl" hidden><input type="radio" name="extra" value="teil"><span><b>${copy.einige}</b><small>${copy.menge}</small></span></label>
+        <label><input type="radio" name="extra" value="keine" checked><span>${t('Selbst mitbringen','Bring your own','Medbring selv')}</span><strong>${euro(0)}</strong></label>
+        <label><input type="radio" name="extra" value="alle"><span id="vor-ort">${copy.kaufen}</span><strong id="allepreis"></strong></label>
+        <label id="teilwahl" hidden><input type="radio" name="extra" value="teil"><span>${copy.einige}</span><strong id="teilpreis"></strong></label>
       </div>
-      <div id="teilfeld" hidden>${quantity(copy.neue,'neue',1,1,10)}</div>
+      <div id="teilfeld" hidden>${quantity(copy.neue,'neue',1,1,10)}<span id="teilhilfe" class="note"></span></div>
     </fieldset>
   </form>
-  <div><aside class="panel bill" aria-labelledby="bon">
-    <span class="flagline">${copy.bon}</span><h2 id="bon">${ticket.name}</h2>
-    <div role="status" id="rechnung"><div>1 × ${euro(ticket.preis)}<strong>${euro(ticket.preis)}</strong></div><div>${copy.keine}<strong>${euro(0)}</strong></div><div class="sum">${copy.richtpreis}<strong>${euro(ticket.preis)}</strong></div></div>
-    <p class="note">${copy.hinweis}</p>
-    <p id="zahlung">${copy.online} ${start}. ${copy.fragenPreis}</p><button id="weiter" class="btn" type="button" aria-controls="anbieter" aria-expanded="false" hidden>${t('Weiter zur Terminwahl','Continue to date selection','Fortsæt til datovalg')} ↓</button>
+  <aside class="panel bill" aria-labelledby="bon">
+    <div id="motiv"></div>
+    ${[28,36,7,11].map(id=>`<template id="bild-${id}">${photo(id,'karte')}</template>`).join('')}
+    <span class="flagline">${copy.bon}</span><h2 id="bon" tabindex="-1">${ticket.name}</h2>
+    <div role="status" aria-atomic="true" id="rechnung"></div>
+    <button id="weiter" class="btn" type="button" aria-controls="anbieter" hidden>${t('Zum Wunschtermin','Choose your preferred date','Vælg ønsket dato')} ↓</button>
     <a id="ersatz" class="btn" href="tel:${ort.telefon}">${copy.verfuegbar}</a>
-    <p><a href="registrierung.html">${copy.vorFahrt} ↗</a></p>
-  </aside></div>
+    <p id="zahlung">${copy.online} ${start}.</p>
+    <p class="note">${copy.hinweis}</p>
+    <p id="vor-anreise" hidden><a href="registrierung.html">${copy.vorAnreise} ↗</a></p>
+  </aside>
 </div>
 ${termin(t,ort,tel,copy)}
 <section class="block"><h2>${copy.buchung}</h2>

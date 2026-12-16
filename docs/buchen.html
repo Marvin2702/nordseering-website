@@ -56,64 +56,80 @@
 <noscript><section class="panel"><h2>Telefonisch buchen</h2>
 <p>Wählt eine Fahrt aus der Preisliste und nennt uns die Wunschzeit und die Fahrerzahl. Wir prüfen, wann ihr fahren könnt.</p>
 <div class="actions"><a class="btn" href="tel:+4948349628962">04834 9628962 anrufen</a><a class="btn alt" href="preise.html">Fahrten und Preisliste ↗</a></div></section></noscript>
-<p class="profil">Feste Startzeit · Check-in 20 Min. vorher, bei Gruppenrennen 30 Min. · <a href="registrierung.html">Vor der Anreise registrieren</a></p>
-<a href="#bon" id="kurz">Einzelfahrt · 9 PS · Richtpreis<strong>22 € ↓</strong></a>
 <div class="config">
-  <form id="paketwahl">
-    <fieldset><legend>1. Fahrt auswählen</legend>
-      <label>Paket<select id="produkt"><option value="einzel">Einzelfahrt · 9 PS · 22 €</option><option value="junior">Junior-Kart · 22 €</option><option value="twin">Twin-Kart · 29 €</option><option value="top-25">Top Race 25 · 46 €</option><option value="top-35">Top Race 35 · 56 €</option><option value="top-45">Top Race 45 · 66 €</option><option value="top-55">Top Race 55 · 76 €</option><option value="bahn-30">Bahnmiete 30 · 46 €</option><option value="bahn-45">Bahnmiete 45 · 62 €</option><option value="bahn-60">Bahnmiete 60 · auf Anfrage</option><option value="karte-9">10er-Karte · 9 PS · 210 €</option><option value="karte-junior">10er-Karte · Junior · 210 €</option></select></label>
-      <div id="varianten" class="options"></div><p id="umfang">ca. 15 Min. · Fahrzeit je Lauf. Feste Startzeit ab 16 Jahren und 160 cm. Ein Kart pro Fahrer.</p><p id="regel" class="note">20 Min. vorher einchecken. Gemeinsame Startzeit nach Verfügbarkeit.</p>
-      <a href="preise.html">Alle Pakete vergleichen ↗</a>
+  <div id="kurz">
+    <a href="#bon" id="kurzpreis"></a>
+    <button id="mobil-weiter" type="button" aria-controls="anbieter" hidden>Zum Termin ↓</button>
+    <a class="btn" id="mobil-anfrage" href="tel:+4948349628962" hidden>Anfragen ↗</a>
+  </div>
+  <form class="panel" id="paketwahl">
+    <fieldset>
+      <legend><span class="nr">1</span><span id="kategorie">Einzelfahrt · 9 PS</span></legend>
+      <label class="wechsel">Fahrt ändern <span aria-hidden="true">⌄</span>
+        <select id="produkt"><option value="einzel">Einzelfahrt · 9 PS · 22 €</option><option value="junior">Junior-Kart · 22 €</option><option value="twin">Twin-Kart · 29 €</option><option value="top-25">Top Race 25 · 46 €</option><option value="top-35">Top Race 35 · 56 €</option><option value="top-45">Top Race 45 · 66 €</option><option value="top-55">Top Race 55 · 76 €</option><option value="bahn-30">Bahnmiete 30 · 46 €</option><option value="bahn-45">Bahnmiete 45 · 62 €</option><option value="bahn-60">Bahnmiete 60 · Auf Anfrage</option><option value="karte-9">10er-Karte · 9 PS · 210 €</option><option value="karte-junior">10er-Karte · Junior · 210 €</option></select>
+      </label>
+      <div id="varianten" class="options"></div>
+      <p id="umfang"></p><p id="regel" class="note"></p>
+      <a id="pakete-link" href="preise.html">Alle Pakete vergleichen ↗</a>
     </fieldset>
-    <fieldset id="gruppe"><legend>2. Wer fährt?</legend>
-      <label>Anzahl der Fahrer<input type="number" inputmode="numeric" id="zahl" min="1" max="999" value="1" placeholder="Alle" required></label>
-      <p class="note" id="bahninfo">Bei Einzeltickets ist die Bahn nicht exklusiv. Prüft die freien Plätze für euren Lauf.</p>
+    <fieldset id="gruppe">
+      <legend><span class="nr">2</span><label for="zahl">Fahrerzahl</label></legend>
+      <div class="zaehler">
+        <button id="weniger" type="button" aria-label="Ein Fahrer weniger">−</button>
+        <input id="zahl" type="number" inputmode="numeric" min="1" max="999" value="1" required aria-describedby="bahninfo">
+        <button id="mehr-fahrer" type="button" aria-label="Ein Fahrer mehr">+</button>
+      </div>
+      <p class="note" id="bahninfo" role="status"></p>
+      <button id="alternative" class="alt" type="button" hidden></button>
     </fieldset>
-    <fieldset id="extras"><legend id="ausstattung">3. Sturmhauben</legend>
+    <fieldset id="extras">
+      <legend><span class="nr" id="extra-nr">3</span><span id="ausstattung">Sturmhauben</span></legend>
       <p>Bei einem Leihhelm braucht ihr eine Sturmhaube. Bringt eure eigene mit oder kauft bei Bedarf direkt vor Ort eine für 4 €.</p>
       <div class="options">
-        <label><input type="radio" name="extra" value="keine" checked><span><b>Schon vorhanden</b><small>Alle bringen eine mit</small></span><strong>0 €</strong></label>
-        <label><input type="radio" name="extra" value="alle"><span><b>Vor Ort für alle</b><small>4 € je Haube</small></span><strong id="allepreis"></strong></label>
-        <label id="teilwahl" hidden><input type="radio" name="extra" value="teil"><span><b>Vor Ort für einige</b><small>Anzahl selbst wählen</small></span></label>
+        <label><input type="radio" name="extra" value="keine" checked><span>Selbst mitbringen</span><strong>0 €</strong></label>
+        <label><input type="radio" name="extra" value="alle"><span id="vor-ort">Vor Ort für alle</span><strong id="allepreis"></strong></label>
+        <label id="teilwahl" hidden><input type="radio" name="extra" value="teil"><span>Vor Ort für einige</span><strong id="teilpreis"></strong></label>
       </div>
-      <div id="teilfeld" hidden><label>Neue Sturmhauben<input type="number" inputmode="numeric" id="neue" min="1" max="10" value="1" placeholder="Alle" required></label></div>
+      <div id="teilfeld" hidden><label>Neue Sturmhauben<input type="number" inputmode="numeric" id="neue" min="1" max="10" value="1" placeholder="Alle" required></label><span id="teilhilfe" class="note"></span></div>
     </fieldset>
   </form>
-  <div><aside class="panel bill" aria-labelledby="bon">
-    <span class="flagline">Eure Auswahl</span><h2 id="bon">Einzelfahrt · 9 PS</h2>
-    <div role="status" id="rechnung"><div>1 × 22 €<strong>22 €</strong></div><div>0 neue Hauben<strong>0 €</strong></div><div class="sum">Richtpreis<strong>22 €</strong></div></div>
-    <p class="note">Unverbindliche Rechnung. Kein Buchungsabschluss und keine Zahlung auf dieser Seite.</p>
-    <p id="zahlung">Onlinebuchung ab 01.04.2027. Fragt uns bei Unklarheiten zum Gesamtpreis oder zur Verfügbarkeit.</p><button id="weiter" class="btn" type="button" aria-controls="anbieter" aria-expanded="false" hidden>Weiter zur Terminwahl ↓</button>
+  <aside class="panel bill" aria-labelledby="bon">
+    <div id="motiv"></div>
+    <template id="bild-28"><img src="media/28.webp" srcset="media/28-klein.webp 760w, media/28.webp 1280w" sizes="(max-width: 740px) 32vw, 420px" width="1280" height="723" alt="Fahrer mit rotem Helm im RiMO-Kart auf der Outdoor-Bahn direkt an der Nordsee in Büsum" loading="lazy" decoding="async"></template><template id="bild-36"><img src="media/36.webp" srcset="media/36-klein.webp 760w, media/36.webp 1280w" sizes="(max-width: 740px) 32vw, 420px" width="1280" height="536" alt="Karts in zwei Reihen auf der Startgeraden direkt an der Nordsee in Büsum" loading="lazy" decoding="async"></template><template id="bild-7"><img src="media/7.webp" srcset="media/7-klein.webp 760w, media/7.webp 1280w" sizes="(max-width: 740px) 32vw, 420px" width="1280" height="854" alt="Mehrere Karts in der Kurve vor der Einfahrt zur Boxengasse des Nordseerings" loading="lazy" decoding="async"></template><template id="bild-11"><img src="media/11.webp" srcset="media/11-klein.webp 760w, media/11.webp 1280w" sizes="(max-width: 740px) 32vw, 420px" width="1280" height="505" alt="Blick über die Kurven der Outdoor-Kartbahn in Büsum zum Deich und zur Nordsee" loading="lazy" decoding="async"></template>
+    <span class="flagline">Eure Auswahl</span><h2 id="bon" tabindex="-1">Einzelfahrt · 9 PS</h2>
+    <div role="status" aria-atomic="true" id="rechnung"></div>
+    <button id="weiter" class="btn" type="button" aria-controls="anbieter" hidden>Zum Wunschtermin ↓</button>
     <a id="ersatz" class="btn" href="tel:+4948349628962">Verfügbarkeit anfragen</a>
-    <p><a href="registrierung.html">Vor der Fahrt registrieren ↗</a></p>
-  </aside></div>
+    <p id="zahlung">Onlinebuchung ab 01.04.2027.</p>
+    <p class="note">Unverbindliche Rechnung. Kein Buchungsabschluss und keine Zahlung auf dieser Seite.</p>
+    <p id="vor-anreise" hidden><a href="registrierung.html">Vor der Anreise registrieren ↗</a></p>
+  </aside>
 </div>
 <section id="anbieter" hidden aria-labelledby="termin-titel">
+  <h2 id="termin-titel" tabindex="-1">Euer Wunschtermin</h2>
+  <div class="termin-kopf"><p id="termin-auswahl"></p><a href="#paketwahl">Auswahl ändern ↑</a></div>
   <div class="two">
-    <section class="panel">
-      <span class="flagline">Eure Auswahl</span>
-      <h2 id="termin-titel" tabindex="-1">Termin &amp; Buchung</h2>
-      <p id="termin-auswahl"></p>
+    <section class="panel modul" aria-labelledby="buchung-titel">
+      <h3 id="buchung-titel">Onlinebuchung</h3>
+      <p id="regiondo-status" role="status"></p>
+      <div id="regiondo-view" hidden></div>
+      <button id="regiondo-laden" type="button" class="alt" aria-controls="regiondo-view" aria-describedby="regiondo-daten" hidden>Erneut versuchen</button>
+      <p id="buchung-info">Die neue Saison startet am 1. April 2027. Auf dieser Seite könnt ihr das Angebot ansehen. Reservierung und Zahlung sind noch nicht möglich.</p>
+      <a class="btn" href="tel:+4948349628962">Termin erfragen · 04834 9628962</a>
+      <p class="note" id="regiondo-daten">Sobald dieser Bereich sichtbar ist, lädt das Angebot automatisch. Regiondo erhält die Produktkennung, eure IP-Adresse und Browserdaten und kann Cookies setzen. <a href="datenschutz.html">Datenschutz</a></p>
+    </section>
+    <section class="panel" id="anruf">
+      <h3>Für euren Anruf</h3>
+      <p id="termin-merkhilfe">Merkt euch hier euren Wunschtermin für den Anruf. Die Angaben bleiben in eurem Browser und reservieren keinen Platz.</p>
       <div class="fields">
-        <label>Wunschtag<input type="date" id="wunschtag" min="2027-04-01" aria-describedby="zeit-hinweis"></label>
-        <label>Wunschuhrzeit<input type="time" id="wunschzeit" aria-describedby="zeit-hinweis"></label>
+        <label>Wunschtag<input type="date" id="wunschtag" min="2027-04-01" aria-describedby="termin-merkhilfe zeit-hinweis"></label>
+        <label>Wunschuhrzeit<input type="time" id="wunschzeit" aria-describedby="termin-merkhilfe zeit-hinweis"></label>
       </div>
       <p id="zeit-hinweis" role="status"></p>
-      <p class="note">Datum und Uhrzeit sind eine Merkhilfe für euren Anruf. Sie werden weder übermittelt noch reserviert.</p>
-      <div class="actions"><a class="btn alt" href="tel:+4948349628962">Termin erfragen · 04834 9628962</a><a href="#paketwahl">Auswahl ändern</a></div>
-    </section>
-    <section class="panel modul" aria-labelledby="buchung-titel">
-      <span class="flagline">Regiondo</span>
-      <h2 id="buchung-titel">Onlinebuchung</h2>
-      <p id="buchung-info">Die Testseite zeigt das ausgewählte Angebot von Regiondo. Hier könnt ihr keine Plätze reservieren oder bezahlen.</p>
-      <div id="regiondo-view" hidden></div>
-      <p id="regiondo-status" role="status"></p>
-      <button id="regiondo-laden" type="button" aria-controls="regiondo-view" aria-expanded="false" aria-describedby="regiondo-daten">Angebot hier laden</button>
-      <p class="note" id="regiondo-daten">Beim Laden erhält Regiondo die Produktkennung, eure IP-Adresse und Browserdaten. Der Anbieter kann Cookies setzen. <a href="datenschutz.html">Datenschutz</a></p>
-      <p>Anzahlung und Restbetrag sind noch offen. Bei Fragen oder fehlenden Terminen ruft uns an · <a href="tel:+4948349628962">04834 9628962</a></p>
+      <p class="note">Fragen zu Anzahlung, Restbetrag oder weiteren Zeiten? <a href="tel:+4948349628962">04834 9628962</a></p>
     </section>
   </div>
-  <p class="schritte"><a href="registrierung.html">Vor der Anreise registrieren ↗</a> <span>Check-in 20 Minuten vorher · Gruppenrennen 30 Minuten</span></p>
+<p class="schritte"><a href="registrierung.html">Vor der Anreise registrieren ↗</a> <span>Check-in 20 Minuten vorher · Gruppenrennen 30 Minuten</span></p>
 </section>
 <section class="block"><h2>Rund um eure Buchung</h2>
 <details><summary>Der Wunschtermin ist ausgebucht</summary><p>Nennt uns Datum, Fahrerzahl und Paket. Wir prüfen den nächsten freien Lauf oder mehrere Startzeiten für eure Gruppe.</p><a class="btn alt" href="tel:+4948349628962">Nächste freie Startzeit erfragen · 04834 9628962</a></details>

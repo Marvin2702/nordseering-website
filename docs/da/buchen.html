@@ -56,64 +56,80 @@
 <noscript><section class="panel"><h2>Book på telefon</h2>
 <p>Vælg en tur fra prislisten. Fortæl os, hvornår I vil køre, og hvor mange I er. Så tjekker vi, om der er plads.</p>
 <div class="actions"><a class="btn" href="tel:+4948349628962">Ring til +49 4834 9628962</a><a class="btn alt" href="preise.html">Ture og prisliste ↗</a></div></section></noscript>
-<p class="profil">Fast starttid · Tjek ind 20 minutter før start, 30 minutter ved gruppeløb · <a href="registrierung.html">Registrér dig inden ankomst</a></p>
-<a href="#bon" id="kurz">Enkelttur · 9 hk · Vejledende pris<strong>22 € ↓</strong></a>
 <div class="config">
-  <form id="paketwahl">
-    <fieldset><legend>1. Vælg en tur</legend>
-      <label>Pakke<select id="produkt"><option value="einzel">Enkelttur · 9 hk · 22 €</option><option value="junior">Junior-kart · 22 €</option><option value="twin">Twin-kart · 29 €</option><option value="top-25">Top Race 25 · 46 €</option><option value="top-35">Top Race 35 · 56 €</option><option value="top-45">Top Race 45 · 66 €</option><option value="top-55">Top Race 55 · 76 €</option><option value="bahn-30">Baneleje 30 min. · 46 €</option><option value="bahn-45">Baneleje 45 min. · 62 €</option><option value="bahn-60">Baneleje 60 min. · På forespørgsel</option><option value="karte-9">10-turskort · 9 hk · 210 €</option><option value="karte-junior">10-turskort · Junior · 210 €</option></select></label>
-      <div id="varianten" class="options"></div><p id="umfang">Ca. 15 min. · Køretid pr. tur. Fast starttid · Mindst 16 år og 160 cm. Én kart pr. kører.</p><p id="regel" class="note">Tjek ind 20 minutter før start. I kan starte sammen, hvis der er plads.</p>
-      <a href="preise.html">Sammenlign alle pakker ↗</a>
+  <div id="kurz">
+    <a href="#bon" id="kurzpreis"></a>
+    <button id="mobil-weiter" type="button" aria-controls="anbieter" hidden>Vælg dato ↓</button>
+    <a class="btn" id="mobil-anfrage" href="tel:+4948349628962" hidden>Spørg os ↗</a>
+  </div>
+  <form class="panel" id="paketwahl">
+    <fieldset>
+      <legend><span class="nr">1</span><span id="kategorie">Enkelttur · 9 hk</span></legend>
+      <label class="wechsel">Skift tur <span aria-hidden="true">⌄</span>
+        <select id="produkt"><option value="einzel">Enkelttur · 9 hk · 22 €</option><option value="junior">Junior-kart · 22 €</option><option value="twin">Twin-kart · 29 €</option><option value="top-25">Top Race 25 · 46 €</option><option value="top-35">Top Race 35 · 56 €</option><option value="top-45">Top Race 45 · 66 €</option><option value="top-55">Top Race 55 · 76 €</option><option value="bahn-30">Baneleje 30 min. · 46 €</option><option value="bahn-45">Baneleje 45 min. · 62 €</option><option value="bahn-60">Baneleje 60 min. · På forespørgsel</option><option value="karte-9">10-turskort · 9 hk · 210 €</option><option value="karte-junior">10-turskort · Junior · 210 €</option></select>
+      </label>
+      <div id="varianten" class="options"></div>
+      <p id="umfang"></p><p id="regel" class="note"></p>
+      <a id="pakete-link" href="preise.html">Sammenlign alle pakker ↗</a>
     </fieldset>
-    <fieldset id="gruppe"><legend>2. Hvem kører?</legend>
-      <label>Antal kørere<input type="number" inputmode="numeric" id="zahl" min="1" max="999" value="1" placeholder="Alle" required></label>
-      <p class="note" id="bahninfo">Med enkeltbilletter deler I banen med andre. Tjek, hvor mange pladser der er på jeres tur.</p>
+    <fieldset id="gruppe">
+      <legend><span class="nr">2</span><label for="zahl">Antal kørere</label></legend>
+      <div class="zaehler">
+        <button id="weniger" type="button" aria-label="Fjern én kører">−</button>
+        <input id="zahl" type="number" inputmode="numeric" min="1" max="999" value="1" required aria-describedby="bahninfo">
+        <button id="mehr-fahrer" type="button" aria-label="Tilføj én kører">+</button>
+      </div>
+      <p class="note" id="bahninfo" role="status"></p>
+      <button id="alternative" class="alt" type="button" hidden></button>
     </fieldset>
-    <fieldset id="extras"><legend id="ausstattung">3. Elefanthuer</legend>
+    <fieldset id="extras">
+      <legend><span class="nr" id="extra-nr">3</span><span id="ausstattung">Elefanthuer</span></legend>
       <p>Du skal bruge en elefanthue, hvis du låner en hjelm. Tag din egen med, eller køb en på banen for 4 €, hvis du har brug for en.</p>
       <div class="options">
-        <label><input type="radio" name="extra" value="keine" checked><span><b>Medbring selv</b><small>Alle har en med</small></span><strong>0 €</strong></label>
-        <label><input type="radio" name="extra" value="alle"><span><b>Køb til alle på banen</b><small>4 € pr. hue</small></span><strong id="allepreis"></strong></label>
-        <label id="teilwahl" hidden><input type="radio" name="extra" value="teil"><span><b>Køb til nogle på banen</b><small>Vælg antal</small></span></label>
+        <label><input type="radio" name="extra" value="keine" checked><span>Medbring selv</span><strong>0 €</strong></label>
+        <label><input type="radio" name="extra" value="alle"><span id="vor-ort">Køb til alle på banen</span><strong id="allepreis"></strong></label>
+        <label id="teilwahl" hidden><input type="radio" name="extra" value="teil"><span>Køb til nogle på banen</span><strong id="teilpreis"></strong></label>
       </div>
-      <div id="teilfeld" hidden><label>Nye elefanthuer<input type="number" inputmode="numeric" id="neue" min="1" max="10" value="1" placeholder="Alle" required></label></div>
+      <div id="teilfeld" hidden><label>Nye elefanthuer<input type="number" inputmode="numeric" id="neue" min="1" max="10" value="1" placeholder="Alle" required></label><span id="teilhilfe" class="note"></span></div>
     </fieldset>
   </form>
-  <div><aside class="panel bill" aria-labelledby="bon">
-    <span class="flagline">Dit valg</span><h2 id="bon">Enkelttur · 9 hk</h2>
-    <div role="status" id="rechnung"><div>1 × 22 €<strong>22 €</strong></div><div>0 nye elefanthuer<strong>0 €</strong></div><div class="sum">Vejledende pris<strong>22 €</strong></div></div>
-    <p class="note">Prisen er vejledende. Du kan ikke gennemføre en booking eller betale her.</p>
-    <p id="zahlung">Onlinebooking åbner den 1. april 2027. Kontakt os, hvis du har spørgsmål om samlet pris eller ledige tider.</p><button id="weiter" class="btn" type="button" aria-controls="anbieter" aria-expanded="false" hidden>Fortsæt til datovalg ↓</button>
+  <aside class="panel bill" aria-labelledby="bon">
+    <div id="motiv"></div>
+    <template id="bild-28"><img src="../media/28.webp" srcset="../media/28-klein.webp 760w, ../media/28.webp 1280w" sizes="(max-width: 740px) 32vw, 420px" width="1280" height="723" alt="Kører med rød hjelm i en RiMO-kart på udendørsbanen ved Nordsøen i Büsum" loading="lazy" decoding="async"></template><template id="bild-36"><img src="../media/36.webp" srcset="../media/36-klein.webp 760w, ../media/36.webp 1280w" sizes="(max-width: 740px) 32vw, 420px" width="1280" height="536" alt="Karts i to rækker på startlangsiden ved Nordsøen i Büsum" loading="lazy" decoding="async"></template><template id="bild-7"><img src="../media/7.webp" srcset="../media/7-klein.webp 760w, ../media/7.webp 1280w" sizes="(max-width: 740px) 32vw, 420px" width="1280" height="854" alt="Karts i svinget før indkørslen til pitten på Nordseering" loading="lazy" decoding="async"></template><template id="bild-11"><img src="../media/11.webp" srcset="../media/11-klein.webp 760w, ../media/11.webp 1280w" sizes="(max-width: 740px) 32vw, 420px" width="1280" height="505" alt="Udsigt over gokartbanens sving i Büsum mod diget og Nordsøen" loading="lazy" decoding="async"></template>
+    <span class="flagline">Dit valg</span><h2 id="bon" tabindex="-1">Enkelttur · 9 hk</h2>
+    <div role="status" aria-atomic="true" id="rechnung"></div>
+    <button id="weiter" class="btn" type="button" aria-controls="anbieter" hidden>Vælg ønsket dato ↓</button>
     <a id="ersatz" class="btn" href="tel:+4948349628962">Spørg om ledige tider</a>
-    <p><a href="registrierung.html">Registrér dig inden kørslen ↗</a></p>
-  </aside></div>
+    <p id="zahlung">Onlinebooking åbner den 1. april 2027.</p>
+    <p class="note">Prisen er vejledende. Du kan ikke gennemføre en booking eller betale her.</p>
+    <p id="vor-anreise" hidden><a href="registrierung.html">Registrér dig inden ankomst ↗</a></p>
+  </aside>
 </div>
 <section id="anbieter" hidden aria-labelledby="termin-titel">
+  <h2 id="termin-titel" tabindex="-1">Jeres ønskede dato</h2>
+  <div class="termin-kopf"><p id="termin-auswahl"></p><a href="#paketwahl">Ret valget ↑</a></div>
   <div class="two">
-    <section class="panel">
-      <span class="flagline">Jeres valg</span>
-      <h2 id="termin-titel" tabindex="-1">Dato og booking</h2>
-      <p id="termin-auswahl"></p>
+    <section class="panel modul" aria-labelledby="buchung-titel">
+      <h3 id="buchung-titel">Onlinebooking</h3>
+      <p id="regiondo-status" role="status"></p>
+      <div id="regiondo-view" hidden></div>
+      <button id="regiondo-laden" type="button" class="alt" aria-controls="regiondo-view" aria-describedby="regiondo-daten" hidden>Prøv igen</button>
+      <p id="buchung-info">Den nye sæson starter 1. april 2027. Her kan I se tilbuddet. Reservation og betaling er endnu ikke mulig.</p>
+      <a class="btn" href="tel:+4948349628962">Spørg om en tid · +49 4834 9628962</a>
+      <p class="note" id="regiondo-daten">Tilbuddet indlæses automatisk, når dette afsnit er synligt. Regiondo modtager produktnummer, IP-adresse og browseroplysninger og kan gemme cookies. <a href="datenschutz.html">Privatliv</a></p>
+    </section>
+    <section class="panel" id="anruf">
+      <h3>Til jeres opkald</h3>
+      <p id="termin-merkhilfe">Notér jeres ønskede tidspunkt til opkaldet. Oplysningerne bliver i browseren og reserverer ingen pladser.</p>
       <div class="fields">
-        <label>Ønsket dato<input type="date" id="wunschtag" min="2027-04-01" aria-describedby="zeit-hinweis"></label>
-        <label>Ønsket tid<input type="time" id="wunschzeit" aria-describedby="zeit-hinweis"></label>
+        <label>Ønsket dato<input type="date" id="wunschtag" min="2027-04-01" aria-describedby="termin-merkhilfe zeit-hinweis"></label>
+        <label>Ønsket tid<input type="time" id="wunschzeit" aria-describedby="termin-merkhilfe zeit-hinweis"></label>
       </div>
       <p id="zeit-hinweis" role="status"></p>
-      <p class="note">Brug dato og tid som huskeliste til opkaldet. Oplysningerne sendes ikke, og der reserveres ingen tid.</p>
-      <div class="actions"><a class="btn alt" href="tel:+4948349628962">Spørg om en tid · +49 4834 9628962</a><a href="#paketwahl">Ret valget</a></div>
-    </section>
-    <section class="panel modul" aria-labelledby="buchung-titel">
-      <span class="flagline">Regiondo</span>
-      <h2 id="buchung-titel">Onlinebooking</h2>
-      <p id="buchung-info">Her vises det valgte tilbud fra Regiondo på tysk. Du kan ikke reservere eller betale i denne visning.</p>
-      <div id="regiondo-view" hidden></div>
-      <p id="regiondo-status" role="status"></p>
-      <button id="regiondo-laden" type="button" aria-controls="regiondo-view" aria-expanded="false" aria-describedby="regiondo-daten">Indlæs tilbud her</button>
-      <p class="note" id="regiondo-daten">Når du indlæser tilbuddet, modtager Regiondo produktnummer, IP-adresse og browseroplysninger. Tjenesten kan gemme cookies. <a href="datenschutz.html">Privatliv</a></p>
-      <p>Ring til os om depositum, restbeløb eller andre tider · <a href="tel:+4948349628962">+49 4834 9628962</a></p>
+      <p class="note">Spørgsmål om depositum, restbeløb eller andre tider? <a href="tel:+4948349628962">+49 4834 9628962</a></p>
     </section>
   </div>
-  <p class="schritte"><a href="registrierung.html">Registrér dig inden ankomst ↗</a> <span>Tjek ind 20 minutter før start · 30 minutter ved gruppeløb</span></p>
+<p class="schritte"><a href="registrierung.html">Registrér dig inden ankomst ↗</a> <span>Tjek ind 20 minutter før start · 30 minutter ved gruppeløb</span></p>
 </section>
 <section class="block"><h2>Om din booking</h2>
 <details><summary>Hvad gør jeg, hvis tiden er udsolgt?</summary><p>Fortæl os dato, antal kørere og pakke. Vi tjekker næste ledige tur eller finder flere starttider til jeres gruppe.</p><a class="btn alt" href="tel:+4948349628962">Ring om næste ledige tid · +49 4834 9628962</a></details>
