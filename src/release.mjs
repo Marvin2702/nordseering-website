@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import {pfad,robots,sitemap} from './seo.mjs'
+import {pfad,robots,sitemap,sprachen} from './seo.mjs'
 import {ort} from './standort.mjs'
 
 // Nur eine lokale Ausgabe. Keine Verbindung zu einem Webserver, GitHub Pages oder Buchungsdienst.
@@ -10,22 +10,35 @@ function write(path,content){
   fs.mkdirSync(new URL('.',file),{recursive:true})
   fs.writeFileSync(file,content)
 }
-function paths(content,ids){
-  return content.replace(/(["'])([a-z]+)\.html(?=["'?#])/g,(match,quote,id)=>ids.includes(id)?quote+pfad(id):match)
+// Relative Seitenziele in HTML und im jeweiligen Auswahlskript einschließlich
+// vorhandener Parameter und Fragmente übernehmen. Sprachlinks sind bereits absolut.
+function paths(content,ids,lang){
+  return content.replace(/(["'`])([a-z]+)\.html(?=["'`?#])/g,
+    (match,quote,id)=>ids.includes(id)?quote+pfad(id,lang):match)
 }
+const localized=['seite.js','berater.js']
+const shared=['daten.js','sprache.js','stil.css','event.css']
 export function release(files){
-  const ids=Object.keys(files)
-  for(const [id,body] of Object.entries(files)){
-    const html=paths(body,ids)
-      .replace(/((?:href|src)=")(?=media\/|[a-z-]+\.(?:js|css)")/g,'$1/')
-      .replaceAll('srcset="media/','srcset="/media/').replaceAll(', media/',', /media/')
-    write(pfad(id).slice(1)+'index.html',html)
+  const ids=Object.keys(files.de)
+  for(const lang of sprachen){
+    const pages=files[lang]
+    if(!pages||Object.keys(pages).length!==ids.length||ids.some(id=>!pages[id])){
+      throw Error('Seiten fehlen für '+lang)
+    }
+    const root=pfad('index',lang)
+    for(const [id,body] of Object.entries(pages)){
+      const html=paths(body,ids,lang)
+        .replace(/((?:href|src)=")([a-z-]+\.(?:js|css))"/g,
+          (_,start,file)=>start+(localized.includes(file)?root:'/')+file+'"')
+        .replace(/((?:href|src|srcset)="|, )media\//g,'$1/media/')
+      write(pfad(id,lang).slice(1)+'index.html',html)
+    }
+    for(const name of localized){
+      const content=fs.readFileSync(new URL(name,docs),'utf8')
+      write(root.slice(1)+name,paths(content,ids,lang))
+    }
   }
-  for(const name of ['daten.js','seite.js','berater.js','stil.css','event.css']){
-    let content=fs.readFileSync(new URL(name,docs),'utf8')
-    if(name.endsWith('.js'))content=paths(content,ids)
-    write(name,content)
-  }
+  for(const name of shared)write(name,fs.readFileSync(new URL(name,docs)))
   for(const name of fs.readdirSync(new URL('media/',docs))){
     if(!/^((3|7|11|28|36|39)(-klein)?\.webp|archivo\.woff2|LIZENZ-archivo\.txt)$/.test(name))continue
     write('media/'+name,fs.readFileSync(new URL('media/'+name,docs)))

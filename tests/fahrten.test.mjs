@@ -5,6 +5,22 @@ import {createRequire} from 'node:module'
 const {produkte,byId,number,gesamt,filter}=createRequire(import.meta.url)('../docs/daten.js')
 const matches=criteria=>filter(criteria).filter(r=>!r.reason).map(r=>r.p.id)
 
+test('Preise, Filter, Voraussetzungen und Übergabe an den Anbieter bleiben in allen Sprachen gleich',()=>{
+  const {forLanguage}=createRequire(import.meta.url)('../docs/daten.js')
+  const ids=p=>[p.id,p.typ,p.preis,p.regiondo,p.alter,p.groesse,p.min,p.max,p.minuten,p.teile,p.maxMin]
+  for(const lang of ['en','da']){
+    const data=forLanguage(lang)
+    assert.deepEqual(data.produkte.map(ids),produkte.map(ids))
+    for(const criteria of [{anzahl:10,typ:'rennen'},{anzahl:8,exklusiv:true},{anzahl:2,budget:24},{typ:'kinder'},{dauer:'runden'},{dauer:'30'}]){
+      const rows=data.filter(criteria)
+      assert.deepEqual(rows.filter(r=>!r.reason).map(r=>r.p.id),matches(criteria))
+      assert.ok(rows.every(r=>!r.reason||!filter(criteria).some(de=>de.reason===r.reason)))
+    }
+    assert.equal(data.euro(data.gesamt(data.byId('top-25'),10,4)),lang==='en'?'€476':'476 €')
+    assert.equal(data.euro(null),lang==='en'?'On request':'På forespørgsel')
+  }
+})
+
 test('Jedes Paket hat genau eine Karte. Runden und Regiondo-Zuordnung sind eindeutig.',()=>{
   const html=fs.readFileSync('docs/preise.html','utf8')
   assert.equal(new Set(produkte.map(p=>p.id)).size,13)

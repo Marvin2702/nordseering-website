@@ -28,8 +28,8 @@ export const bilder={
   36:[1280,536,'Karts in zwei Reihen auf der Startgeraden direkt an der Nordsee in Büsum'],
   39:[1600,963,'Drei Fahrer in einer von Reifen gesäumten Kurve des Nordseerings in Büsum']
 }
-export function photo(id,typ='photo'){
-  const [w,h,alt]=bilder[id]
+export function photo(id,typ='photo',motive=bilder){
+  const [w,h,alt]=motive[id]
   const priority=typ==='hero'?'fetchpriority="high"':'loading="lazy" decoding="async"'
   const sizes={hero:'(max-width: 740px) 100vw, 56vw',karte:'(max-width: 740px) 32vw, 420px',halb:'(max-width: 740px) 100vw, 630px',photo:'(max-width: 1280px) 100vw, 1260px'}
   return `<img${typ==='photo'?' class="photo"':''} src="media/${id}.webp" srcset="media/${id}-klein.webp 760w, media/${id}.webp ${w}w" sizes="${sizes[typ]}" width="${w}" height="${h}" alt="${alt}" ${priority}>`

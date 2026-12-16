@@ -33,13 +33,19 @@ node tests/browser.mjs
 
 Der [Workflow](.github/workflows/checks.yml) prüft den erzeugten Stand, die Dateiauswahl, Paketregeln und den Preisfilter. Die Testseite bleibt auf `noindex`. RC-Timing öffnet erst auf Wunsch eine gesperrte Ansicht. Die externe Buchungsseite erhält beim Öffnen die Produktkennung. Verfügbarkeit und fällige Zahlungen sind dort zu prüfen. Niemals echte Anmeldungen, Anfragen oder Buchungen bei einem Test abschicken.
 
+## Sprachen
+
+Jede der 19 Seiten ist auf [Deutsch](https://marvin2702.github.io/nordseering-website/), [Englisch](https://marvin2702.github.io/nordseering-website/en/) und [Dänisch](https://marvin2702.github.io/nordseering-website/da/) verfügbar. Der Sprachwechsel führt zur entsprechenden Seite. Ohne JavaScript funktionieren die Sprachlinks ebenfalls. Mit JavaScript übernimmt der Browser zusätzlich die aktuelle Auswahl. Der [Sprachwechsel](docs/sprache.js) übergibt dafür Filter und gewählte Pakete in der Adresse und weitere Angaben einmalig im selben Browser-Tab.
+
+Pflegt kurze Texte gemeinsam in [texte.mjs](src/texte.mjs) in der Reihenfolge Deutsch, Englisch, Dänisch. Für [Besuchshinweise und Bildtexte](src/lokal.mjs), [FAQ](src/faq.mjs), Firmenevents ([EN](src/event-en.html), [DA](src/event-da.html)) und Unterseiten ([EN](src/neben-en.mjs), [DA](src/neben-da.mjs)) gibt es eigene Sprachfassungen. Preise und Produktkennungen kommen immer aus [daten.js](docs/daten.js). Auch die dynamischen Texte in [seite.js](docs/seite.js) und [berater.js](docs/berater.js) in allen drei Sprachen prüfen. Reihenfolge der Optionen im Eventplaner beibehalten, damit die Übergabe zwischen den Sprachen stimmt.
+
 ## Standort und Suchmaschinen
 
 [Standort, Zeiten, Fotos und FAQ](src/standort.mjs) liefern die Inhalte für Gäste und [strukturierte Daten](src/seo.mjs). Gebt Änderungen an Saison, Telefon oder Preisen erst nach Abgleich mit dem Betrieb frei. Die Schrift [Archivo](https://fonts.google.com/specimen/Archivo) wird lokal als variable WOFF2-Datei mit [OFL-Lizenz](docs/media/LIZENZ-archivo.txt) geladen.
 
 Die Testseiten tragen `noindex,nofollow`. Ihre Social Cards verweisen auf GitHub Pages. Weder Canonicals der späteren Domain noch eine öffentliche Sitemap werden im Testzweig ausgeliefert.
 
-`node src/site.mjs --release` erzeugt einen [separaten lokalen Entwurf](src/release.mjs) in `dist/nordseering/`. Er enthält Canonicals, URL-Verzeichnisse, `robots.txt` und eine Sitemap mit 16 indexierbaren Seiten. Die drei Rechtsseiten bleiben außerhalb der Sitemap. Der Befehl lädt nichts hoch. Er dient der Prüfung der Zielpfade und Metadaten.
+`node src/site.mjs --release` erzeugt einen [separaten lokalen Entwurf](src/release.mjs) in `dist/nordseering/`. Er enthält Canonicals je Sprachversion, übersetzte Verzeichnisse, gegenseitige `hreflang`-Verweise, `robots.txt` und eine Sitemap mit 48 Einträgen für 16 Seiten in drei Sprachen. Die drei Rechtsseiten jeder Sprache bleiben außerhalb der Sitemap. Der Befehl lädt nichts hoch. Er dient der Prüfung der Zielpfade und Metadaten.
 
 Vor dem Livegang sind insbesondere der Buchungsabschluss, die endgültigen Rechtstexte, der Ersatz noch benötigter PHP-Verweise und die Weiterleitungen zu prüfen. Die Freigabe der Livesite erfolgt separat.
 
