@@ -53,9 +53,13 @@ const gear=t(
 )
 const from=id=>t('Ab ','From ','Fra ')+euro(byId(id).preis)
 const intro=(title,body)=>`<main id="inhalt" class="wrap block"><h1>${title}</h1>\n${body}\n</main>`
+const saisonDatum=new Date(ort.start+'T12:00:00Z').toLocaleDateString({de:'de-DE',en:'en-GB',da:'da-DK'}[lang],{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Berlin'})
+const onlineStart=`${copy.online} <time datetime="${ort.start}">${saisonDatum}</time>.`
+const reservieren=t(`Telefonisch reservieren unter ${tel}.`,`Call ${tel} to reserve.`,`Ring på ${tel} for at reservere.`)
 const home=`<main id="inhalt">
 <div class="home"><div class="wrap"><div><h1>${copy.start}</h1>
 <p>${profil}</p>
+<small>${onlineStart} ${reservieren}</small>
 <div class="actions"><a class="btn" href="preise.html">${copy.preise} ↗</a><a href="beratung.html">${copy.beratung}</a></div></div></div>${photo(39,'hero')}</div>
 <div class="wrap block">
 <div class="vertrauen"><a href="kartbahn.html">${copy.seit}</a><a href="kartbahn.html">${copy.zertifikat}</a><a href="bistro.html">${copy.bistro}</a></div>
@@ -94,7 +98,7 @@ function product(p){
   <div class="choice"><a class="btn choose" href="${to}">${copy.auswahl} ↗</a><label><input type="checkbox" value="${p.id}"> ${copy.vergleich}<span class="sr"> · ${p.name}</span></label></div>
 </article>`
 }
-const prices=intro(copy.preise,`<p class="profil">${profil}</p>
+const prices=intro(copy.preise,`<p class="profil">${profil} ${onlineStart} ${reservieren}</p>
 <form id="filter" class="panel">
   ${field(copy.fahrt,'art',[['alle',copy.angebote],['einzel',copy.fahrten],['kinder',copy.kinder],['rennen','Top Race'],['zeit',copy.miete],['event',copy.firma]])}
   ${quantity(copy.fahrer,'fahrer',1,'')}
@@ -113,7 +117,6 @@ const prices=intro(copy.preise,`<p class="profil">${profil}</p>
   'Prices per driver, per session for Twin karts and per pass for ten sessions. '+gear,
   'Priser pr. kører, pr. tur i Twin-kart og pr. 10-turskort. '+gear
 )}</p>
-<noscript><p>${t(`Alle Fahrten im Überblick. Für einen Termin ruft uns unter ${tel} an.`,`All sessions are listed below. Call ${tel} to book.`,`Se alle ture nedenfor. Ring på ${tel} for at booke.`)}</p></noscript>
 <section class="cards" id="pakete" aria-label="${copy.liste}">${produkte.map(product).join('\n')}</section>
 <div class="compare"><button id="vergleichen" hidden type="button">${copy.vergleich}</button><button type="button" id="auswahl" hidden class="alt">${copy.leeren}</button></div>
 <dialog id="vergleich" aria-labelledby="vgl"><div class="pair"><h2 id="vgl">${copy.paketvergleich}</h2><button id="schliessen" class="alt" type="button">${copy.zu}</button></div>
@@ -135,9 +138,8 @@ ${field(copy.format,'format',[copy.topRace,copy.wechsel,copy.mieten,copy.vorschl
 const race=byId('top-25')
 const event=source(lang==='de'?'event.html':'event-'+lang+'.html').replace('{eventfoto}',photo(36,'hero')).replace('<div id="eventplaner"></div>',planner)
   .replaceAll('{tarif}',race.preis).replaceAll('{grund}',10*race.preis).replaceAll('{haube}',haube).replaceAll('{extra}',10*haube).replaceAll('{summe}',10*(race.preis+haube))
-const saisonDatum=new Date(ort.start+'T12:00:00Z').toLocaleDateString({de:'de-DE',en:'en-GB',da:'da-DK'}[lang],{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Berlin'})
 const book=intro(copy.konfigurator,`<section class="panel" id="ohne-rechner"><h2>${copy.telefon}</h2>
-<p>${copy.telefonInfo}</p>
+<p>${onlineStart} ${copy.telefonInfo}</p>
 <div class="actions">${anrufen}<a class="btn alt" href="preise.html">${copy.preisliste} ↗</a></div></section>
 <div id="kurz" hidden>
     <a href="#bon" id="kurzpreis"></a>

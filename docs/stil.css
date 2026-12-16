@@ -70,7 +70,9 @@ footer{padding-block:32px;background:var(--ink);color:white}
 .block details>.btn{margin-bottom:14px}
 .home h1{font-size:clamp(35px,4vw,62px);margin-bottom:14px}
 .home p{font-size:clamp(17px,1.5vw,22px);max-width:40ch}
-.home a:not(.btn){color:white;margin-left:10px}
+.home a:not(.btn){color:white}
+.home small{display:block;font-size:1rem}
+.home small a,.profil a{white-space:nowrap}
 .bar{margin:24px auto;justify-content:space-around;gap:10px 24px}
 .cards,.two,.split,.fields,.config,.options{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .two,.split,.fields,.options{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -400,7 +402,7 @@ main:has(.config)>h1{font-size:clamp(30px,3vw,44px);margin-bottom:16px}
 #termin-auswahl{margin:0}
 #termin-titel{margin-bottom:8px}
 #regiondo-status:not(:empty){font-weight:700;padding:12px 16px;background:var(--pale);border-radius:10px}
-#regiondo-view:not(.testkalender){height:1px;width:1px;position:absolute;overflow:hidden}
+#regiondo-view:not(.testkalender,.termine){height:1px;width:1px;position:absolute;overflow:hidden}
 #regiondo-laden{margin-bottom:14px}
 @media(min-width:741px) and (max-width:1130px){
   #paketwahl legend{font-size:18px;gap:6px}

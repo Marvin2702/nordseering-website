@@ -133,3 +133,17 @@ test('Seiten und Mediendateien funktionieren im Projekt-Unterverzeichnis', () =>
   assert.equal(files.filter(f=>f.endsWith('.webp')).length,12)
   assert.ok(files.every(f=>!/\.(?:csv|xlsx|log|har|jpg|jpeg|png|pdf|zip|json)$/i.test(f)))
 })
+
+test('Saison und Reservierung stehen auch ohne Skripte im Hauptinhalt',()=>{
+  for(const [dir,opening] of [['','Onlinebuchung ab'],['en/','Online booking opens on'],['da/','Onlinebooking åbner den']]){
+    for(const id of ['index','preise','buchen']){
+      const html=read(dir+id+'.html')
+      const area=html.match(id==='buchen'?/id="ohne-rechner">([\s\S]*?)<\/section>/:/<main [^>]+>([\s\S]*?)<\/main>/)[1]
+      assert.ok(area.includes(opening+' <time datetime="2027-04-01">'),dir+id)
+      assert.ok(area.includes('href="tel:+4948349628962"'),dir+id)
+    }
+    const family=read(dir+'familie.html')
+    assert.match(family,/je Fahrer, Twin je Fahrt|per driver\. The Twin price is per session|pr\. kører\. Twin-prisen gælder pr\. tur/)
+    assert.doesNotMatch(read(dir+'preise.html'),/Preisbasis und Ausrüstung|Check the price and equipment|Spørg om pris og udstyr/)
+  }
+})

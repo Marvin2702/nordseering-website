@@ -35,6 +35,7 @@
   const status=$('regiondo-status'),view=$('regiondo-view'),load=$('regiondo-laden')
 
   const frameURL=new URL('regiondo/index.html',document.currentScript.src)
+  const catalog=document.currentScript.dataset.termine==='katalog'
   let selection
   const season=day.min
   const berlin=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'})
@@ -45,16 +46,28 @@
   const preseason=()=>today()<season&&!calendar()
   function updateAction(){
     const test=calendar()
-    const active=test&&today()>=season
+    const online=catalog&&today()>=season
+    if(online!==view.classList.contains('termine')){
+      clear()
+      view.classList.toggle('termine',online)
+    }
+    const choose=online&&!view.dataset.unavailable
+    const active=(test||choose)&&today()>=season
     day.min=[season,today()].sort().at(-1)
     // Ein Datum allein schaltet auf der Testseite keinen Zahlungsweg frei.
-    $('termin-titel').textContent=test?t('Termin wählen','Choose a date','Vælg en dato'):t('Termin anfragen','Enquire about a date','Spørg om en tid')
-    title.textContent=test?t('Regiondo-Testkalender','Regiondo test calendar','Regiondo-testkalender'):
+    $('termin-titel').textContent=test||choose?t('Termin wählen','Choose a date','Vælg en dato'):t('Termin anfragen','Enquire about a date','Spørg om en tid')
+    title.textContent=choose?t('Startzeit und Tickets','Start time and tickets','Starttid og billetter'):
+      test?t('Regiondo-Testkalender','Regiondo test calendar','Regiondo-testkalender'):
       preseason()?opening:t('Termine per Telefon','Dates by phone','Tider via telefon')
-    info.textContent=test?t('Nur freigegebene Testdaten verwenden. Fahrerzahl und Preis im Modul prüfen.','Use authorised test data only. Check the driver count and price in the widget.','Brug kun godkendte testdata. Tjek antal kørere og pris i modulet.'):
+    info.textContent=choose?t(
+      'Prüft im Buchungsmodul Fahrerzahl, Termin und Preis. Wenn euer Wunschtermin fehlt, ruft uns an.',
+      'The booking form is in German. Check the number of drivers, date and price. Call us if your preferred time is unavailable.',
+      'Bookingformularen er på tysk. Tjek antal kørere, tidspunkt og pris. Ring, hvis den ønskede tid mangler.'):
+      test?t('Nur freigegebene Testdaten verwenden. Fahrerzahl und Preis im Modul prüfen.','Use authorised test data only. Check the driver count and price in the widget.','Brug kun godkendte testdata. Tjek antal kørere og pris i modulet.'):
       preseason()?announcement:t('Ruft uns an, damit wir eine passende Startzeit für euch finden.','Call us to find a start time that works for you.','Ring til os, så vi kan finde en starttid, der passer jer.')
-    call.hidden=test&&load.hidden
-    $('anruf').hidden=test
+    if(view.dataset.unavailable)info.textContent=''
+    call.hidden=(test||choose)&&load.hidden&&!call.classList.contains('alt')
+    $('anruf').hidden=test||online
     button.textContent=(active?t('Online buchen','Book online','Book online'):test?t('Zum Testkalender','Test calendar','Testkalender'):t('Telefonisch reservieren','Reserve by phone','Reservér pr. telefon'))+' ↓'
     $('mobil-weiter').textContent=(active?t('Online buchen','Book online','Book online'):test?t('Kalender','Calendar','Kalender'):t('Zum Anruf','Call us','Ring til os'))+' ↓'
     $('zahlung').textContent=preseason()?t('Onlinebuchung öffnet am ','Online booking opens on ','Onlinebooking åbner den ')+$('zahlung').dataset.start:''
@@ -106,6 +119,8 @@
     view.replaceChildren()
     view.hidden=true
     status.replaceChildren()
+    delete view.dataset.unavailable
+    call.classList.remove('alt')
     source.hidden=true
     source.replaceChildren()
     load.hidden=true
@@ -126,7 +141,7 @@
     pending=true
     if(!preseason())status.textContent=t('Angebot wird geladen …','Loading offer …','Indlæser tilbud …')
     function fail(){
-      if(signal.aborted||!pending)return
+      if(signal.aborted)return
       pending=false
       request.abort()
       view.replaceChildren()
@@ -136,6 +151,11 @@
       load.textContent=t('Erneut versuchen','Try again','Prøv igen')
       status.textContent=t('Angebot nicht erreichbar. Ruft uns an oder versucht es erneut.','Offer unavailable. Call us or try again.','Tilbuddet kunne ikke indlæses. Ring til os, eller prøv igen.')
       load.hidden=false
+      if(catalog){
+        view.dataset.unavailable='error'
+        call.classList.remove('alt')
+        updateAction()
+      }
     }
     const timer=setTimeout(fail,15000)
     signal.addEventListener('abort',()=>clearTimeout(timer),{once:true})
@@ -146,23 +166,55 @@
       status.replaceChildren()
     }
     if(!/^https?:$/.test(location.protocol))return fail()
-    // Nur ein separat konfigurierter Testkalender kann die Kataloganzeige ersetzen.
+    // Ein freigegebenes Einzelwidget hat einen eigenen, getrennten Teststand.
     const event=new CustomEvent('terminmodul',{cancelable:true,detail:{id:selection.id,signal,ready,fail}})
     if(!panel.dispatchEvent(event))return
 
     const frame=document.createElement('iframe')
-    frame.title=t('Angebot bei Regiondo','Regiondo offer in German','Regiondo-tilbud på tysk')
+    const online=view.classList.contains('termine')
+    frame.title=online?t('Startzeit bei Regiondo wählen','Choose a start time at Regiondo (German)','Vælg starttid hos Regiondo (tysk)'):
+      t('Angebot bei Regiondo','Regiondo offer in German','Regiondo-tilbud på tysk')
     frame.setAttribute('sandbox','allow-scripts')
     frame.inert=true
     frame.tabIndex=-1
     frame.setAttribute('aria-hidden','true')
     frame.referrerPolicy='no-referrer'
-    const url=new URL(frameURL)
+    const url=online?new URL('termin.html',frameURL):new URL(frameURL)
     url.searchParams.set('re-product-id',id)
     const channel=new MessageChannel()
     signal.addEventListener('abort',()=>channel.port1.close(),{once:true})
     channel.port1.onmessage=({data})=>{
-      if(signal.aborted||!pending)return
+      if(signal.aborted)return
+      if(online){
+        if(data?.id!==id)return fail()
+        if(data.state==='closed'||data.state==='soldout'){
+          ready()
+          request.abort()
+          view.replaceChildren()
+          view.hidden=true
+          view.dataset.unavailable=data.state
+          call.classList.remove('alt')
+          updateAction()
+          status.textContent=data.state==='closed'?t(
+            'Der Onlineverkauf ist derzeit geschlossen. Ruft uns für einen Termin an.',
+            'Online sales are currently closed. Call us to arrange a time.',
+            'Onlinesalget er lukket i øjeblikket. Ring for at aftale en tid.'):t(
+            'Für diesen Termin gibt es keine Tickets mehr. Ruft uns für eine andere Startzeit an.',
+            'This time is sold out. Call us for another start time.',
+            'Denne tid er udsolgt. Ring for at finde en anden starttid.')
+          return
+        }
+        if(data.state!=='module'||!Number.isFinite(data.height))return fail()
+        ready()
+        frame.height=String(Math.max(480,Math.min(data.height,2200)))
+        frame.inert=false
+        frame.removeAttribute('tabindex')
+        frame.removeAttribute('aria-hidden')
+        call.hidden=false
+        call.classList.add('alt')
+        return
+      }
+      if(!pending)return
       if(!data?.ready||data.id!==id||typeof data.title!=='string'||!data.title.trim())return fail()
       ready()
       channel.port1.close()
@@ -183,10 +235,10 @@
     frame.addEventListener('load',()=>{
       if(signal.aborted)return
       if(!visible())return clear()
-      frame.contentWindow.postMessage('nordseering:ansicht','*',[channel.port2])
+      frame.contentWindow.postMessage(online?'nordseering:termin':'nordseering:ansicht','*',[channel.port2])
     },{once:true})
     frame.addEventListener('error',fail,{once:true})
-    frame.height='1'
+    frame.height=online?'560':'1'
     frame.src=url.href
     view.hidden=false
     view.replaceChildren(frame)
@@ -194,6 +246,8 @@
 
   button.addEventListener('click',()=>{
     if(panel.hidden)return
+    updateAction()
+    start()
     $('termin-titel').focus({preventScroll:true})
     panel.scrollIntoView({block:'start'})
   })
@@ -205,7 +259,7 @@
   })
   document.addEventListener('paketwechsel',({detail:next})=>{
     const updateHours=next.id!==selection?.id||!selection?.online
-    if(next.id!==selection?.id||(!next.online&&pending))clear()
+    if(next.id!==selection?.id||!next.online)clear()
     selection=next
     panel.hidden=!next.online
     if(panel.hidden)return

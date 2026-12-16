@@ -2,22 +2,10 @@
 ;(() => {
   // Diese Ansicht benötigt einen isolierten Rahmen ohne allow-same-origin.
   if(parent===window||window.origin!=='null'||!/^https?:$/.test(location.protocol))return
-  const titles=new Map([
-    ['110862','45 Min Bahnmietung ab 7 Personen'],
-    ['113202','Top Race 25 für 10 Personen'],
-    ['113207','Top Race 35 für 10 Personen'],
-    ['113212','Top Race 45, ab 8 Personen'],
-    ['113222','Top Race 55, ab 8 Personen'],
-    ['113227','30 Min Bahnmietung ab 7 Personen'],
-    ['138542','Buchnung 60 Min ab10 Personen'],
-    ['264831','Feste Buchung 9PS Tickets 15 min 22,-']
-  ])
   const id=/^\?re-product-id=(\d+)$/.exec(location.search)?.[1]
-  const config='0ff74860-711a-440d-9e8b-d291c9fe35e3'
-  const widgetUrl='https://widgets.regiondo.net/catalog/v1/catalog-widget.min.js'
   const products='https://shopping-experience-api.prod.regiondo.net/api/v1/products'
   const allowed=new Set([
-    'https://partner-widgets-editor-backend.prod.regiondo.net/api/v1/widgets/'+config+'/configuration',
+    'https://partner-widgets-editor-backend.prod.regiondo.net/api/v1/widgets/'+fahrtenKatalog+'/configuration',
     products,products+'/filter-attributes',products+'/'+id,
     products+'/'+id+'/reviews',products+'/'+id+'/cross-selling'
   ])
@@ -57,7 +45,7 @@
   function show(port){
     const view=document.querySelector('main')
     const catalog=document.createElement('product-catalog-widget')
-    catalog.setAttribute('widget-id',config)
+    catalog.setAttribute('widget-id',fahrtenKatalog)
     catalog.setAttribute('styles-template-id','leseansicht')
     const script=document.createElement('script')
     let timer,limit,done=false,firstTitle=0
@@ -87,7 +75,7 @@
       if(!heading?.getClientRects().length)return
       const title=clean(heading.textContent)
       if(!title)return
-      if(title!==titles.get(id))return finish()
+      if(title!==katalogTitel.get(id))return finish()
       // Keine Aussagen aus Beschreibungen, verwandten Angeboten oder der Buchungsansicht.
       const area=heading.closest('.regiondo-product-details')||heading.parentElement
       const closed=!!area&&[...area.querySelectorAll('span,div,p,strong,small')].some(node=>
@@ -98,7 +86,7 @@
     }
     try{
       restrict()
-      script.src=widgetUrl
+      script.src=katalogSkript
       script.referrerPolicy='no-referrer'
       script.onerror=()=>finish()
       view.replaceChildren()
@@ -115,7 +103,7 @@
       event.data!=='nordseering:ansicht'||event.ports.length!==1)return
     window.removeEventListener('message',start)
     const port=event.ports[0]
-    if(!titles.has(id)||location.hash){
+    if(!katalogTitel.has(id)||location.hash){
       port.postMessage('failed')
       port.close()
       return

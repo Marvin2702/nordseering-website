@@ -25,7 +25,7 @@ function fahrtenFuer(lang){
   const produkte = [
     {...single('einzel','Einzelfahrt · 9 PS',22,'Feste Startzeit ab 16 Jahren und 160 cm','Ein Kart pro Fahrer','20 Min. vorher einchecken. Gemeinsame Startzeit nach Verfügbarkeit.'),max:10,alter:16,groesse:160},
     {...single('junior','Junior-Kart',22,'Selbst fahren ab 10 Jahren und 150 cm','Ein Kind am Steuer','Beide Voraussetzungen müssen erfüllt sein. Bitte Begleitung und Verfügbarkeit erfragen.'),alter:10,groesse:150},
-    {...single('twin','Twin-Kart',29,'Ein Kind von 3 bis 10 Jahren fährt mit','Ein Erwachsener am Steuer','Für Kinder, die zu klein für das Junior-Kart sind. Preisbasis und Ausrüstung vorab klären.'),alter:3,bisAlter:10},
+    {...single('twin','Twin-Kart',29,'Ein Kind von 3 bis 10 Jahren fährt mit','Ein Erwachsener am Steuer','Für Kinder, die zu klein für das Junior-Kart sind. Der Preis gilt für beide zusammen. Bitte klärt die Ausrüstung vorab.'),alter:3,bisAlter:10},
     race(25,46,[5,6,14],35),
     race(35,56,[6,7,22],45),
     race(45,66,[8,12,25],null),
@@ -85,7 +85,7 @@ function fahrtenFuer(lang){
         p.name=l('Twin kart','Twin-kart')
         p.info=l('One child aged 3 to 10 rides as a passenger','Et barn på 3 til 10 år kører med som passager')
         p.inklusive=l('An adult drives','En voksen kører')
-        p.hinweis=l('For children too small for a Junior kart. Check the price and equipment before you visit.','For børn, der er for små til en Junior-kart. Spørg om pris og udstyr på forhånd.')
+        p.hinweis=l('For children too small for a Junior kart. The price covers both riders. Ask about equipment before you visit.','For børn, der er for små til en Junior-kart. Prisen gælder for begge. Spørg om udstyr på forhånd.')
       }
     }
   }
