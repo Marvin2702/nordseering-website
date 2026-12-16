@@ -74,7 +74,7 @@
   }
   const query=new URLSearchParams(location.search)
   const form=$('paketwahl'), menu=$('produkt'), count=$('zahl'), amount=$('neue')
-  const target=$('weiter'), total=$('rechnung')
+  const target=$('weiter'), fallback=$('ersatz'), total=$('rechnung')
   const requested=byId(query.get('angebot'))||produkte.find(p=>p.regiondo&&p.regiondo===query.get('re-product-id'))
   menu.value=requested&&requested.id!=='event'?requested.id:'einzel'
   let raceCount=10, ticketCount=1
@@ -119,7 +119,7 @@
         'Er I færre end ti kørere, kan andre grupper også køre med.')
     const ok=n>=p.min&&n<=p.max
     const valid=ok&&extra>=0
-    const online=valid&&p.regiondo&&p.preis!==null&&target.dataset.katalog
+    const online=!!(valid&&p.regiondo&&p.preis!==null)
     const mini=document.createElement('strong')
     mini.textContent=cost===null?'':euro(cost)+' ↓'
     $('kurz').hidden=cost===null
@@ -141,23 +141,23 @@
       line(estimate,euro(cost),true)
     }
     $('zahlung').textContent=online?t(
-      'Onlinebuchung ab 01.04.2027. Prüft Anzahlung und Restbetrag vor dem Abschluss bei Regiondo. Nur das Paket wird übernommen.',
-      'Online booking opens on 1 April 2027. The booking page is in German. Only your selected package carries over. Check the deposit and remaining balance before confirming with Regiondo.',
-      'Onlinebooking åbner 1. april 2027. Bookingsiden er på tysk. Kun den valgte pakke overføres. Tjek depositum og restbeløb, før I bekræfter hos Regiondo.'):t(
+      'Onlinebuchung ab 01.04.2027. Wählt euren Wunschtermin hier auf der Seite.',
+      'Online booking opens on 1 April 2027. Choose your preferred date here.',
+      'Onlinebooking åbner 1. april 2027. Vælg jeres ønskede dato her.'):t(
       'Verfügbarkeit, Ausrüstung und Zahlungsbedingungen bitte mit der Bahn klären.',
       'Contact the track about availability, equipment and payment terms.',
       'Kontakt banen om ledige tider, udstyr og betalingsbetingelser.')
-    target.textContent=(online?t('Zur Buchungsseite','Go to booking','Gå til booking'):
-      n>10?t('Mehrere Läufe anfragen','Enquire about multiple heats','Spørg om flere heat'):
-      t('Mit der Bahn klären','Call the track','Ring til banen'))+' ↗'
-    target.href=online?target.dataset.katalog+p.regiondo:n>10?'events.html?anzahl='+n+'#eventplaner':'tel:+4948349628962'
-    target.hidden=!n||extra<0
+    target.hidden=!online
+    fallback.hidden=online||!n||extra<0
+    fallback.textContent=n>10?t('Mehrere Läufe anfragen','Enquire about multiple heats','Spørg om flere heat'):
+      t('Mit der Bahn klären','Call the track','Ring til banen')
+    fallback.href=n>10?'events.html?anzahl='+n+'#eventplaner':'tel:+4948349628962'
     const url=new URL(location.href)
     url.searchParams.delete('re-product-id')
     url.searchParams.set('angebot',p.id)
     if(n)url.searchParams.set('anzahl',n)
     if(location.protocol!=='file:')history.replaceState(null,'',url)
-    document.dispatchEvent(new CustomEvent('paketwechsel',{detail:{id:p.id,valid}}))
+    document.dispatchEvent(new CustomEvent('paketwechsel',{detail:{id:p.id,valid,online,n,extra,cost}}))
     document.dispatchEvent(new Event('auswahlwechsel'))
   }
   function changePackage(rebuild=true){

@@ -137,11 +137,6 @@ th,td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;min-wi
 th[scope=row]{position:sticky;left:0;background:#f3f5f4;min-width:116px}
 tr:first-child th{position:sticky;top:0;background:var(--ink);color:white;z-index:1}
 tr:first-child th:first-child{z-index:2}
-#rc-view{width:100%;max-width:390px;margin:0 auto;overflow:hidden}
-#rc-start+.note{margin-top:12px}
-#kurz{display:none}
-#rc-view:has(iframe){height:380px}
-#rc-view iframe{display:block;width:100%;height:600px;pointer-events:none;border:0;transform:translateY(-42px)}
 .config{grid-template-columns:1.38fr 1fr;align-items:stretch}
 fieldset{margin:0 0 18px;padding-top:12px}
 legend{font-size:30px;float:left;width:100%;padding:10px 0 4px}
@@ -246,7 +241,6 @@ details.sprache{border:0;position:relative;flex-shrink:0;margin:0}
   #kurz strong{font-size:18px;white-space:nowrap}
   #bon{scroll-margin:88px}
   .config .bill{position:static}
-  #rc-view:has(iframe){width:calc(100% + 28px);margin-inline:max(-14px, (100% - 390px)/2)}
 }
 @media(max-width:515px){
   .top{gap:6px}
@@ -297,7 +291,7 @@ details.sprache{border:0;position:relative;flex-shrink:0;margin:0}
   .logo{font-size:15px}
 }
 @media(scripting:none){
-  #menu,#filter,.status,.choice label,.config,#kurz,#hilfe,#hilfe+.bill,#eventplaner form,#eventplaner .panel,#rc-start,#rc-start+.note,#regiondo{display:none}
+  #menu,#filter,.status,.choice label,.config,#kurz,#hilfe,#hilfe+.bill,#eventplaner form,#eventplaner .panel,#anbieter{display:none}
   #eventplaner{display:block}
   noscript .panel{display:block;margin-bottom:22px}
 }
@@ -305,4 +299,30 @@ details.sprache{border:0;position:relative;flex-shrink:0;margin:0}
   .top{height:auto;flex-wrap:wrap;gap:6px;padding-block:10px}
   #links{order:3;position:static;display:flex;flex-wrap:wrap;gap:8px 14px;padding:6px 0 0;width:100%;box-shadow:none}
   #links a{height:auto;font-size:14px;min-height:32px}
+}
+
+.anmeldung{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:22px}
+.config .bill p:last-child a{display:inline-flex;align-items:center;min-height:44px;scroll-margin-top:84px}
+main:has(#weiter[aria-expanded="true"]) #kurz{position:static}
+#rc-view{background:white;border:1px solid var(--line);border-radius:12px}
+#rc-view iframe{width:100%;height:clamp(565px,68vh,720px);display:block;border:0;border-radius:12px}
+#anbieter{margin-top:24px;scroll-margin-top:78px}
+#anbieter .panel{border-top:4px solid var(--sea);min-width:0}
+#anbieter .modul{border-color:var(--red)}
+#anbieter .fields{margin-top:18px}
+#anbieter .fields label{min-width:0}
+#anbieter .fields input{max-width:100%;min-width:0}
+#termin-auswahl{font-weight:700;color:var(--sea)}
+#zeit-hinweis,#regiondo-daten{margin-top:14px}
+#regiondo-view{border-radius:10px;overflow:hidden;background:var(--pale)}
+#regiondo-view iframe{display:block;width:100%;border:0}
+#paketwahl{scroll-margin-top:80px}
+@media(max-width:920px){
+  .anmeldung{grid-template-columns:minmax(0,1fr)}
+  #anbieter .fields{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:515px){
+  #rc-view{margin-inline:calc(-1 * var(--pad) + 6px)}
+  #rc-view iframe{height:570px}
+  #anbieter .btn{width:100%}
 }

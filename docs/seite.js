@@ -188,28 +188,6 @@
     dialog.addEventListener('close',changed)
     apply(false)
   }
-  if($('rc-start')){
-    const starter=$('rc-start'), host=$('rc-view')
-    starter.addEventListener('click',()=>{
-      if(host.childNodes.length){
-        host.replaceChildren()
-        starter.setAttribute('aria-expanded','false')
-        starter.textContent=t('RC-Timing hier laden','Load RC-Timing here','Indlæs RC-Timing her')
-        return
-      }
-      const frame=document.createElement('iframe')
-      frame.title='RC-Timing · '+t('Ansicht der Fahrerregistrierung','Driver registration preview','Visning af førerregistrering')
-      frame.setAttribute('sandbox','allow-scripts allow-same-origin')
-      frame.referrerPolicy='no-referrer'
-      frame.src=$('rc-link').href
-      frame.inert=true
-      frame.setAttribute('aria-hidden','true')
-      frame.tabIndex=-1
-      host.replaceChildren(frame)
-      starter.textContent=t('Ansicht schließen','Close preview','Luk visning')
-      starter.setAttribute('aria-expanded','true')
-    })
-  }
   if($('wunsch')){
     const form=$('wunsch')
     const result=$('textvorschlag')

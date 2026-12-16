@@ -44,10 +44,10 @@ export const indexierbar=id=>!['impressum','datenschutz','agb'].includes(id)
 const text=s=>s.replace(/<[^>]*>/g,'').replaceAll('&amp;','&').replaceAll('&nbsp;',' ').replace(/\s+/g,' ').trim()
 const attr=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const social={index:11,preise:28,familie:7,bistro:3,eisbar:3,kartbahn:11,besuch:11,events:36,kindergeburtstag:7,buchen:28,registrierung:28}
-function standort(image){
+function standort(image,base){
   return {
-    '@type':'SportsActivityLocation','@id':ort.web+'#kartbahn',
-    name:ort.name,url:ort.web,image,telephone:ort.telefon,hasMap:ort.karte,
+    '@type':'SportsActivityLocation','@id':base+'#kartbahn',
+    name:ort.name,url:base,image,telephone:ort.telefon,hasMap:ort.karte,
     address:{'@type':'PostalAddress',streetAddress:ort.haus,postalCode:ort.plz,addressLocality:ort.stadt,addressRegion:'Schleswig-Holstein',addressCountry:'DE'},
     geo:{'@type':'GeoCoordinates',latitude:ort.latitude,longitude:ort.longitude},
     openingHoursSpecification:ort.woche.map(row=>({
@@ -112,7 +112,7 @@ export function metadata(id,title,description,main,release,lang='de'){
   const labels=copy[lang]
   const image=base+'media/'+photo+'.webp'
   const [width,height,alt]=bilder[photo]
-  const location=standort(base+'media/11.webp'),provider={'@id':location['@id']}
+  const location=standort(base+'media/11.webp',base),provider={'@id':location['@id']}
   const graph=[location]
   const page={'@type':'WebPage','@id':url+'#seite',url,name:text(title),inLanguage:locale[lang],about:provider,description:text(description)}
   if(id==='preise'||id==='familie'){

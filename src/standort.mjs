@@ -38,7 +38,7 @@ export function fragen(haube){
   const faq=[
     ['Wann muss ich an der Kartbahn sein?', 'Bei einer Einzelfahrt mit fester Startzeit müsst ihr 20 Minuten vorher eingecheckt sein. Für ein Gruppenrennen kommt bitte 30 Minuten vor dem Start. Bringt festes Schuhwerk und eure Buchungsbestätigung mit.'],
     ['Muss ich mich vor der Fahrt registrieren?', '<a href="registrierung.html">Registriert euch vor der Anreise bei RC-Timing</a> und bringt eine vorhandene Kundenkarte mit. Jeder Fahrer braucht eine Registrierung. Einen Startplatz bucht ihr separat.'],
-    ['Brauche ich einen eigenen Helm?', `Ihr könnt einen Integralhelm mitbringen oder einen Helm ausleihen. Beim Leihhelm braucht ihr eine Sturmhaube. Bringt eure eigene mit oder kauft eine für ${haube} €.`],
+    ['Brauche ich einen eigenen Helm?', `Ihr könnt einen Integralhelm mitbringen oder einen Helm ausleihen. Beim Leihhelm braucht ihr eine Sturmhaube. Bringt eure eigene mit oder kauft bei Bedarf direkt vor Ort eine für ${haube} €.`],
     ['Darf ich nach einem Bier noch fahren?', 'Nein. Am Steuer gilt 0,0 Promille. Plant alkoholische Getränke erst nach der letzten Fahrt ein.'],
     ['Kann ich spontan vorbeikommen?', `Ein Gruppenrennen kann die Strecke belegen. Ruft vor der Anfahrt unter ${tel} an oder <a href="buchen.html">wählt eine feste Startzeit</a>.`],
     ['Wie viele Fahrer brauchen wir für ein eigenes Rennen?', 'Bahnmiete ist ab sieben Fahrern möglich, Top Race je nach Paket ab acht oder zehn. Für die eigene Bahn plant mit zehn Fahrern. Für größere Gruppen könnt ihr <a href="events.html#eventplaner">mehrere Läufe oder Fahrerwechsel anfragen</a>.'],

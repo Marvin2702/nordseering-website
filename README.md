@@ -31,7 +31,17 @@ node --test tests/*.test.mjs
 node tests/browser.mjs
 ```
 
-Der [Workflow](.github/workflows/checks.yml) prüft den erzeugten Stand, die Dateiauswahl, Paketregeln und den Preisfilter. Die Testseite bleibt auf `noindex`. RC-Timing öffnet erst auf Wunsch eine gesperrte Ansicht. Die externe Buchungsseite erhält beim Öffnen die Produktkennung. Verfügbarkeit und fällige Zahlungen sind dort zu prüfen. Niemals echte Anmeldungen, Anfragen oder Buchungen bei einem Test abschicken.
+Der [Workflow](.github/workflows/checks.yml) prüft den erzeugten Stand, die Dateiauswahl, Paketregeln und den Preisfilter. Die Testseite bleibt auf `noindex`. Das echte RC-Timing-Formular lädt auf der Registrierungsseite automatisch. Niemals Testdaten in das echte Formular eingeben oder Anmeldungen, Anfragen und Buchungen bei einem Test abschicken.
+
+## Termin und Registrierung
+
+Auf der [Buchungsseite](https://marvin2702.github.io/nordseering-website/buchen.html) bleibt die Fahrtauswahl beim Wechsel zur Registrierung und zurück im selben Tab erhalten. Wunschtermin und Richtpreis haben keine Reservierungswirkung. Die Auswahl wird beim Rückweg aus dem Speicher entfernt und nur innerhalb einer Stunde übernommen. Persönliche Angaben gehen direkt an RC-Timing. Eine Verbindung zu einem Regiondo-Kundenkonto ist nicht nachgewiesen.
+
+Die [Terminauswahl](docs/buchung.js) lädt das gewählte Angebot erst nach Klick in einem [isolierten Rahmen](docs/regiondo/anzeige.js). Er zeigt bestätigte Produkttitel und einen gegebenenfalls gemeldeten Verkaufsstopp. Freie Plätze, Zahlungen und Buchungsbestätigungen lassen sich aus dieser Katalogansicht nicht ableiten. Für Preisänderungen auch die hinterlegten Produkttitel abgleichen. Eine abweichende Zuordnung führt zur telefonischen Alternative.
+
+Der vollständige Kalender benötigt eigene Kennungen aus dem [Regiondo-Widget-Editor](https://support.regiondo.com/hc/de/articles/20179528874140-Wie-man-den-Widget-Editor-benutzt). Verwendet ausschließlich für Tests freigegebene Buchungswidgets. Der optionale lokale Befehl `node src/site.mjs --release --regiondo-test=PFAD_ZUR_DATEI` erzeugt den getrennten, nicht indexierbaren Stand `dist/regiondo-test/`. Die lokale JSON-Datei enthält `testSystem` mit dem Wert `true` und unter `widgets` je Sprache eine Zuordnung von Paketkennung zu Widget-ID. Beispiel für den Aufbau eines Schlüssels ist `widgets.de.top-25`. Keine Kennwörter, API-Schlüssel oder Buchungsdaten hinterlegen. Die Kennungen werden im Browser sichtbar. Der Teststand bleibt außerhalb von GitHub Pages. Weder der gewöhnliche Build noch die normale Domainausgabe aktivieren Testkalender.
+
+Vor dem Einsatz die vom Anbieter freigegebene Herkunft, Kalendersprache, Teilnehmerzahl, gültige Termine, Preis einschließlich Pflichtkosten, Zahlungsaufteilung und technischen Freigaben überprüfen. Zahlungsanbieter sind im Teststand gesperrt. Der End-to-End-Test eines Kaufs setzt eine separate Testfreigabe und geeignete Anbieterumgebung voraus.
 
 ## Sprachen
 
@@ -47,7 +57,7 @@ Die Testseiten tragen `noindex,nofollow`. Ihre Social Cards verweisen auf GitHub
 
 `node src/site.mjs --release` erzeugt einen [separaten lokalen Entwurf](src/release.mjs) in `dist/nordseering/`. Er enthält Canonicals je Sprachversion, übersetzte Verzeichnisse, gegenseitige `hreflang`-Verweise, `robots.txt` und eine Sitemap mit 48 Einträgen für 16 Seiten in drei Sprachen. Die drei Rechtsseiten jeder Sprache bleiben außerhalb der Sitemap. Der Befehl lädt nichts hoch. Er dient der Prüfung der Zielpfade und Metadaten.
 
-Vor dem Livegang sind insbesondere der Buchungsabschluss, die endgültigen Rechtstexte, der Ersatz noch benötigter PHP-Verweise und die Weiterleitungen zu prüfen. Die Freigabe der Livesite erfolgt separat.
+Vor dem Livegang sind insbesondere der Buchungsabschluss, die vollständige Fahrerregistrierung, die endgültigen Rechtstexte und die Weiterleitungen für frühere Einstiegsadressen zu prüfen. Die Freigabe der Livesite erfolgt separat.
 
 ## Öffentliche Inhalte
 

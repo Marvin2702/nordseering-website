@@ -1,17 +1,26 @@
 import {ort,route,anrufen as phone,photo,zeiten,profil,vorab,tel,adresse} from './standort.mjs'
 const station=`${ort.name}<br>${ort.haus}<br>${ort.plz} ${ort.stadt}`
 const domain=process.argv.includes('--release')
-const live = (name, label) => `<a href="https://www.nordseering.de/${name ? name + '.php' : ''}" rel="noreferrer">${label} ↗</a>`
 const card = (title, text, action) => `<article class="panel"><h2>${title}</h2><p>${text}</p>${action}</article>`
 const actions = (first, href, text) => `<div class="actions">${first}<a class="btn alt" href="${href}">${text} ↗</a></div>`
 
 export const neben = {
   agb: [
     'Buchungsbedingungen',
-    'Die Geschäftsbedingungen für eure Buchung beim Nordseering Büsum und Hilfe bei Fragen zu eurem Termin.',
-    `<p class="lead">Prüft vor dem Abschluss die Bedingungen für euer Angebot, insbesondere für Zahlung, Umbuchung und Stornierung.</p>
-    <p>${live('agb','Allgemeine Geschäftsbedingungen des Nordseerings')}</p>
-    <p>Fragen zu einem bestehenden Termin? Haltet eure Buchungsbestätigung für den Anruf bereit.</p>
+    'So bereitet ihr eure Kartfahrt in Büsum vor. Hinweise zu Startzeiten, Preis, Ausrüstung und Änderungen eurer Buchung.',
+    `<p class="lead">Hier findet ihr die wichtigsten Hinweise zur Vorbereitung. Die vollständigen AGB für die kommende Saison stehen hier noch nicht zur Verfügung.</p>
+    <div class="two">
+      <section class="panel"><h2>Vor der Buchung</h2>
+      <p>Die Preisberechnung dient zur Orientierung. Prüft vor dem Abschluss den Gesamtpreis mit Extras, die Höhe einer möglichen Anzahlung und wann der Restbetrag fällig ist.</p>
+      <p>Ein Wunschtermin, eine Eventanfrage oder die Fahrerregistrierung reservieren keinen Platz. Prüft in eurer Buchungsbestätigung den Termin, das Paket und die Zahl der Fahrer.</p>
+      <a href="preise.html">Fahrten und Preise vergleichen ↗</a></section>
+      <section class="panel"><h2>Am Fahrtag</h2>
+      <p>Bei einer Einzelfahrt mit fester Startzeit müsst ihr 20 Minuten vorher eingecheckt sein. Für ein Gruppenrennen kommt bitte 30 Minuten vor dem Start.</p>
+      <p>Bringt eure Bestätigung und eine vorhandene Kundenkarte mit. Tragt festes Schuhwerk und eng anliegende Kleidung. Für einen Leihhelm braucht ihr eine Sturmhaube. Ihr könnt eure eigene mitbringen oder bei Bedarf direkt vor Ort eine für {haube} kaufen.</p>
+      <a href="besuch.html">Anfahrt und Öffnungszeiten ↗</a></section>
+    </div>
+    <h2>Termin ändern oder absagen</h2>
+    <p>Gebt uns möglichst früh Bescheid, wenn sich Termin oder Fahrerzahl ändern. Haltet die Buchungsbestätigung bereit. Welche Fristen und Kosten für euren Termin gelten, klärt ihr mit uns unter ${tel}.</p>
     ${actions(phone,'kontakt.html','Zum Kontakt')}`
   ],
   aktuelles: [
@@ -19,7 +28,8 @@ export const neben = {
     'Saisonstart, Onlinebuchung und Hinweise für euren nächsten Besuch auf der Kartbahn in Büsum.',
     `<p class="lead">Am <strong>1. April 2027</strong> starten der Fahrbetrieb und die Onlinebuchung.</p>
     <p>Schaut vor der Anreise nach den Öffnungszeiten. Auch während des regulären Betriebs kann die Bahn für eine Gruppe reserviert sein.</p>
-    ${actions(domain?phone:live('aktuell','Hinweise zum Fahrbetrieb'),'besuch.html','Öffnungszeiten und Anfahrt')}
+    <p>Ihr plant ein Rennen als Gruppe? Rechnet mit 30 Minuten Vorlauf für den Check-in und die Einweisung. Vergleicht vorab die <a href="preise.html?typ=rennen">Rennpakete</a>.</p>
+    ${actions(phone,'besuch.html','Öffnungszeiten und Anfahrt')}
     ${photo(39)}`
   ],
   besuch: [
@@ -38,7 +48,7 @@ export const neben = {
       <a href="kartbahn.html">Die 700-Meter-Strecke ansehen ↗</a></section>
     </div>
     ${vorab}
-    <details><summary>Was gehört ins Gepäck?</summary><p>Festes Schuhwerk, eure Bestätigung und eine vorhandene Kundenkarte. Beim Leihhelm braucht ihr eine Sturmhaube. Ihr könnt auch einen eigenen Integralhelm mitbringen.</p></details>
+    <details><summary>Was gehört ins Gepäck?</summary><p>Festes Schuhwerk, eure Bestätigung und eine vorhandene Kundenkarte. Beim Leihhelm braucht ihr eine Sturmhaube. Ihr könnt eure eigene mitbringen oder bei Bedarf direkt vor Ort eine für {haube} kaufen. Ihr könnt auch einen eigenen Integralhelm mitbringen.</p></details>
     <details><summary>Was tun bei schlechtem Wetter?</summary><p>Gruppenrennen finden auch bei Regen statt. Fragt bei möglicher Streckensperrung vor der Abfahrt unter ${tel} nach.</p></details>
     ${actions('<a class="btn" href="preise.html">Fahrten vergleichen</a>','buchen.html','Fahrt auswählen')}`
   ],
@@ -52,15 +62,21 @@ export const neben = {
   ],
   datenschutz: [
     'Datenschutz',
-    'Informationen zu Hosting, Angebotsauswahl, Eventplanung und der Verbindung zu RC-Timing auf dieser Seite.',
-    `<h2>Beim Aufruf</h2>
-    ${domain?'<p>Beim Seitenaufruf erhält der Webserver eure IP-Adresse und Browserdaten.</p>':'<p>Die öffentliche Seite liegt auf GitHub Pages. GitHub protokolliert IP-Adressen zu Sicherheitszwecken. Weitere Informationen findet ihr in den <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer">Hinweisen zu GitHub Pages</a> und der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">Datenschutzerklärung von GitHub</a>.</p>'}
-    <h2>Auswahl und Eventplanung</h2>
-    <p>Der Browser verarbeitet eure Angaben für Filter, Vergleich und Preisberechnung. Auswahl und Gruppengröße können in der Seitenadresse stehen und beim Aufruf an den Hostinganbieter übermittelt werden. Der Eventplaner erstellt einen Text, den ihr selbst kopieren könnt. Er verschickt keine Nachricht.</p>
+    'Welche Daten verarbeitet der Browser bei der Fahrtauswahl? Wann werden Verbindungen zu RC-Timing und Regiondo hergestellt?',
+    `<p class="lead">Bei Fragen zu euren Daten erreicht ihr den Nordseering Büsum unter ${tel} oder per Post an ${adresse}.</p>
+    <h2>Fahrerregistrierung bei RC-Timing</h2>
+    <p>Beim Öffnen der Registrierungsseite lädt das externe Formular von RC-Timing automatisch. Schon beim Laden erhält RC-Timing eure IP-Adresse und Browserdaten und kann Cookies setzen.</p>
+    <p>Ihr gebt eure persönlichen Angaben direkt in das Formular von RC-Timing ein. RC-Timing verarbeitet sie dort. Unsere Website liest die Identitätsdaten aus dem Formular nicht aus und speichert sie auch nicht.</p>
+    <h2>Angebotsansicht bei Regiondo</h2>
+    <p>Erst wenn ihr die Regiondo-Ansicht anklickt, erhält der Anbieter das ausgewählte Angebot, eure IP-Adresse und Browserdaten. Regiondo kann Cookies setzen.</p>
+    <h2>Fahrtauswahl und Wunschtermin</h2>
+    <p>Filter, Vergleich und Preisberechnung laufen im Browser. Eure Auswahl und die Gruppengröße können in der Seitenadresse stehen und beim Aufruf an den Hostinganbieter übermittelt werden.</p>
+    <p>Wunschdatum und Uhrzeit für euren Anruf bleiben im Browser. Die Seite übermittelt sie nicht automatisch an die Bahn, RC-Timing oder Regiondo. Der Eventplaner erstellt einen Text zum Kopieren. Ihr entscheidet selbst, ob und wie ihr ihn weitergebt.</p>
+    <p>Beim Wechsel zur Registrierung kann dieser Tab Paket, Fahrerzahl, Extras und Wunschtermin zwischenspeichern. Bei der Rückkehr zur Buchung werden die Angaben aus dem Tab-Speicher entfernt und nur innerhalb einer Stunde übernommen. Namen oder Geburtsdaten gehören nicht dazu.</p>
     <p>Beim Sprachwechsel merkt sich der aktuelle Browser-Tab eure Auswahl, etwa verglichene Fahrten, Extras oder Angaben im Eventplaner. Die nächste Seite liest diese Angaben aus, entfernt sie aus dem Tab-Speicher und übernimmt sie nur innerhalb von 60 Sekunden.</p>
-    <h2>Registrierung und externe Seiten</h2>
-    <p>Erst wenn ihr RC-Timing ladet oder den Direktlink öffnet, verbindet sich euer Browser mit dem Anbieter. Dieser erhält unter anderem eure IP-Adresse und Browserdaten und kann Cookies setzen. Die eingebettete Ansicht erlaubt keine Eingaben.</p>
-    <p>Externe Links führen zum jeweiligen Anbieter. Für die bestehende Website findet ihr hier die ${live('datenschutz','Datenschutzhinweise des Nordseerings')}.</p>`
+    <h2>Aufruf der Website</h2>
+    ${domain?'<p>Beim Seitenaufruf erhält der Webserver eure IP-Adresse und Browserdaten.</p>':'<p>Die öffentliche Seite liegt auf GitHub Pages. GitHub protokolliert IP-Adressen zu Sicherheitszwecken. Weitere Informationen findet ihr in den <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer">Hinweisen zu GitHub Pages</a> und der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">Datenschutzerklärung von GitHub</a>.</p>'}
+    <p>Wenn ihr den Kartenlink öffnet, verbindet sich euer Browser mit Google Maps. Angaben zur Kartbahn findet ihr im <a href="impressum.html">Impressum</a>.</p>`
   ],
   eisbar: [
     'Eisbar',
@@ -78,11 +94,17 @@ export const neben = {
   ],
   impressum: [
     'Impressum',
-    'Anschrift, Telefon und Anbieterangaben des Nordseerings in Büsum.',
-    `<p class="lead">${station}</p>
-    <p>Telefon ${tel}</p>
-    <p>${live('impressum','Vollständige Anbieterangaben auf nordseering.de')}</p>
-    ${domain?'':'<p><a href="https://github.com/Marvin2702/nordseering-website" rel="noreferrer">Website-Projekt auf GitHub ↗</a></p>'}`
+    'Geschäftsführung, Geschäftsanschrift und Telefonnummer des Nordseerings Büsum.',
+    `<div class="two">
+      <section class="panel"><h2>Kartbahn</h2>
+      <p>${station}<br>Deutschland</p>
+      <p>Geschäftsführung<br><strong>Jörg Martin</strong></p></section>
+      <section class="panel"><h2>Kontakt</h2>
+      <p>Telefon ${tel}</p>
+      <p>Schriftliche Anfragen richtet ihr bitte an die angegebene Geschäftsanschrift.</p>
+      <a href="kontakt.html">Kontakt zur Kartbahn ↗</a></section>
+    </div>
+    <p><a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">Buchungsbedingungen</a></p>`
   ],
   jobs: [
     'Jobs am Nordseering',
@@ -115,6 +137,8 @@ export const neben = {
       ${card('Anschrift',station,route)}
       ${card('Firmenevent','Plant Fahrer und Gäste getrennt und nennt eure Wünsche für Rennen und Bistro.','<a href="events.html#eventplaner">Anfrage vorbereiten ↗</a>')}
     </div>
-    ${domain?'':'<p>Schriftlich erreicht ihr die Bahn über den Webkontakt unten rechts auf der '+live('','Website des Nordseerings')+'.</p>'}`
+    <h2>Ihr habt schon gebucht?</h2>
+    <p>Haltet eure Bestätigung bereit und nennt uns am Telefon den gebuchten Tag, die Startzeit und das Paket. Für schriftliche Anfragen nutzt bitte die Postanschrift der Kartbahn.</p>
+    <p><a href="besuch.html">Öffnungszeiten und Anfahrt ↗</a> · <a href="agb.html">Hinweise zur Buchung ↗</a></p>`
   ]
 }

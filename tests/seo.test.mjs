@@ -77,7 +77,7 @@ for(const lang of sprachen){
       const html=page(id), entity=location(html)
       assert.equal(entity.telephone,'+4948349628962')
       assert.deepEqual([entity.name,entity.address.streetAddress,entity.address.postalCode,entity.address.addressLocality],['Nordseering Büsum','Segeltörn 1','25761','Büsum'])
-      assert.equal(entity.url,ort.web)
+      assert.equal(entity.url,testRoot)
       assert.equal(entity.geo.latitude,54.1271133)
       assert.equal(entity.geo.longitude,8.8714104)
       assert.match(html,/<footer>[\s\S]*Nordseering Büsum[\s\S]*Segeltörn 1 · 25761 Büsum[\s\S]*tel:\+4948349628962/)

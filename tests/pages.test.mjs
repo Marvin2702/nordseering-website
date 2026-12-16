@@ -5,7 +5,7 @@ import path from 'node:path'
 
 const folder = 'docs'
 const files = fs.readdirSync(folder, {recursive:true}).map(name => name.replaceAll('\\','/'))
-const pages = files.filter(name => name.endsWith('.html'))
+const pages = files.filter(name => name.endsWith('.html')&&name!=='regiondo/index.html')
 const read = file => fs.readFileSync(path.join(folder,file), 'utf8')
 const base = new URL('https://example.org/nordseering-website/')
 
@@ -23,15 +23,48 @@ test('Kompakter Saisonstart, keine Indexierung oder Bestellfunktion', () => {
     assert.match(html, /<meta [^>]*noindex[^>]*name="robots"/, page)
     assert.match(html, /form-action 'none'/, page)
     assert.match(html, /connect-src 'none'/, page)
-    assert.doesNotMatch(html, /<iframe|<form[^>]*action=|<script[^>]*src="https?:|<input[^>]*type="(?:password|email)"/i, page)
+    assert.doesNotMatch(html, /<form[^>]*action=|<script[^>]*src="https?:|<input[^>]*type="(?:password|email)"/i, page)
+    assert.doesNotMatch(html,/nordseering\.de|\.php\b|data-katalog|jsessionid/i,page)
     assert.equal(html.match(/<h1\b/g)?.length,1,page)
-    if(page.endsWith('registrierung.html'))assert.ok(html.includes('frame-src https://registration.rc-timing.ch'))
-    else assert.ok(html.includes("frame-src 'none'"))
+    if(page.endsWith('registrierung.html')){
+      assert.ok(html.includes('frame-src https://registration.rc-timing.ch'))
+      const frames=html.match(/<iframe [^>]+>/g)||[]
+      assert.equal(frames.length,1)
+      assert.match(frames[0],/src="https:\/\/registration\.rc-timing\.ch\/887c158e-f7d8-11e9-8f0b-362b9e155667\/de"/)
+      assert.match(frames[0],/sandbox="allow-forms allow-scripts allow-same-origin"/)
+      assert.match(frames[0],/loading="eager"/)
+      assert.doesNotMatch(frames[0],/hidden|inert|tabindex="-1"|allow-top-navigation|allow-popups/)
+      assert.doesNotMatch(html,/rc-start|rcVorschau|Nur Ansicht|Preview only/)
+    }else{
+      assert.doesNotMatch(html,/<iframe/)
+      assert.ok(html.includes(page.endsWith('buchen.html')?"frame-src 'self'":"frame-src 'none'"))
+    }
   }
   assert.ok(read('buchen.html').includes('Kein Buchungsabschluss und keine Zahlung'))
-  assert.ok(read('seite.js').includes("setAttribute('sandbox','allow-scripts allow-same-origin')"))
-  assert.ok(read('seite.js').includes('frame.inert=true'))
-  assert.ok(read('registrierung.html').includes('Eingaben und Absenden sind hier gesperrt'))
+  assert.doesNotMatch(read('stil.css'),/#rc-view[^{]*\{[^}]*(pointer-events:none|transform:|overflow:hidden)/)
+})
+
+test('Integrierte Terminauswahl, Produktansicht und Vor-Ort-Kauf sind vom Bezahlvorgang getrennt',()=>{
+  for(const lang of ['','en/','da/']){
+    const book=read(lang+'buchen.html')
+    assert.match(book,/<button id="weiter"[^>]+aria-controls="anbieter"/)
+    assert.ok(book.includes('id="wunschtag" min="2027-04-01"'))
+    assert.ok(book.includes('id="regiondo-laden"'))
+    assert.ok(book.includes('id="regiondo-status" role="status"'))
+    assert.doesNotMatch(book,/gruppen\.php|data-katalog|js\.stripe|widgets\.regiondo/)
+    for(const id of ['index','familie','preise','buchen','events']){
+      const html=read(lang+id+'.html')
+      assert.match(html,lang==='en/'?/at the track for €4/:lang==='da/'?/på banen for 4 €/:/vor Ort eine für 4 €/,lang+id)
+    }
+  }
+  for(const script of files.filter(f=>f.endsWith('.js')))assert.doesNotMatch(read(script),/nordseering\.de|gruppen\.php|target\.dataset\.katalog/,script)
+  const shell=read('regiondo/index.html')
+  assert.match(shell,/noindex,nofollow/)
+  assert.match(shell,/form-action 'none'/)
+  assert.match(shell,/frame-src 'none'/)
+  assert.doesNotMatch(shell,/<form|<input|<script[^>]*src="https:/)
+  assert.ok(read('buchung.js').includes("setAttribute('sandbox','allow-scripts')"))
+  assert.ok(read('regiondo/anzeige.js').includes("toUpperCase()!=='GET'"))
 })
 
 test('Jede Sprachwahl führt ohne JavaScript zur gleichen Seite. Normale interne Links bleiben in der gewählten Sprache.',()=>{

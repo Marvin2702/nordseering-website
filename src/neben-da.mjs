@@ -2,17 +2,26 @@ import {lokal} from './lokal.mjs'
 const {ort,route,anrufen:phone,photo,zeiten,profil,vorab,tel,adresse}=lokal('da')
 const station=`${ort.name}<br>${ort.haus}<br>${ort.plz} ${ort.stadt}`
 const domain=process.argv.includes('--release')
-const live = (name, label) => `<a href="https://www.nordseering.de/${name ? name + '.php' : ''}" rel="noreferrer">${label} ↗</a>`
 const card = (title, text, action) => `<article class="panel"><h2>${title}</h2><p>${text}</p>${action}</article>`
 const actions = (first, href, text) => `<div class="actions">${first}<a class="btn alt" href="${href}">${text} ↗</a></div>`
 
 export const neben = {
   agb: [
     'Bookingbetingelser',
-    'Læs betingelserne for din booking hos Nordseering Büsum, og se, hvem du kan kontakte, hvis du allerede har booket.',
-    `<p class="lead">Læs betingelserne for det valgte løb, inden du booker. Vær især opmærksom på reglerne for betaling, ombooking og afbestilling.</p>
-    <p>${live('agb','Nordseerings almindelige forretningsbetingelser (på tysk)')}</p>
-    <p>Har du spørgsmål til en booking? Hav din bekræftelse ved hånden, når du ringer.</p>
+    'Planlæg din gokarttur i Büsum. Se, hvornår du skal møde op, hvad du skal have med, og hvordan du ændrer din booking.',
+    `<p class="lead">Her er de vigtigste oplysninger til dit besøg. De fulde betingelser for den kommende sæson er endnu ikke tilgængelige her.</p>
+    <div class="two">
+      <section class="panel"><h2>Før du booker</h2>
+      <p>Prisberegningen er vejledende. Tjek den samlede pris med tilkøb, størrelsen på en eventuel forudbetaling, og hvornår du skal betale resten.</p>
+      <p>Du reserverer ingen pladser ved at vælge et ønsket tidspunkt, sende en forespørgsel om et arrangement eller registrere dig som kører. Tjek dato, starttid, pakke og antal kørere i din bookingbekræftelse.</p>
+      <a href="preise.html">Sammenlign ture og priser ↗</a></section>
+      <section class="panel"><h2>På dagen</h2>
+      <p>Ved en enkelt tur med fast starttid skal du være tjekket ind 20 minutter før start. Til et gruppeløb skal I møde op 30 minutter før start.</p>
+      <p>Medbring din bekræftelse og dit kundekort, hvis du har et. Tag solide sko og tætsiddende tøj på. Hvis du låner en hjelm, skal du bruge en elefanthue. Tag din egen hue med, eller køb en på banen for {haube}.</p>
+      <a href="besuch.html">Vejvisning og åbningstider ↗</a></section>
+    </div>
+    <h2>Ændring eller afbestilling</h2>
+    <p>Giv os besked så tidligt som muligt, hvis tidspunktet eller antallet af kørere ændrer sig. Hav din bekræftelse klar, og ring på ${tel} for at høre, hvilke frister og omkostninger der gælder for din booking.</p>
     ${actions(phone,'kontakt.html','Kontakt os')}`
   ],
   aktuelles: [
@@ -20,7 +29,8 @@ export const neben = {
     'Se, hvornår sæsonen og onlinebookingen åbner i Büsum, og hvad du bør tjekke før dit besøg.',
     `<p class="lead">Vi åbner banen og onlinebookingen den <strong>1. april 2027</strong>.</p>
     <p>Tjek åbningstiderne, inden I kører hjemmefra. En gruppe kan have reserveret hele banen i den normale åbningstid.</p>
-    ${actions(domain?phone:live('aktuell','Seneste nyt fra banen (på tysk)'),'besuch.html','Åbningstider og vejvisning')}
+    <p>Planlægger I et gruppeløb? Sæt 30 minutter af inden start til indtjekning og instruktion. I kan <a href="preise.html?typ=rennen">sammenligne løbspakkerne</a> på forhånd.</p>
+    ${actions(phone,'besuch.html','Åbningstider og vejvisning')}
     ${photo(39)}`
   ],
   besuch: [
@@ -39,7 +49,7 @@ export const neben = {
       <a href="kartbahn.html">Se den 700 meter lange bane ↗</a></section>
     </div>
     ${vorab}
-    <details><summary>Hvad skal vi have med?</summary><p>Tag solide sko på, og medbring jeres bookingbekræftelse og eventuelle kundekort. I skal bruge en elefanthue, hvis I låner en hjelm. I må også gerne medbringe jeres egen integralhjelm.</p></details>
+    <details><summary>Hvad skal vi have med?</summary><p>Tag solide sko på, og medbring jeres bookingbekræftelse og eventuelle kundekort. I skal bruge en elefanthue, hvis I låner en hjelm. Tag din egen hue med, eller køb en på banen for {haube}. I må også gerne medbringe jeres egen integralhjelm.</p></details>
     <details><summary>Hvad sker der i dårligt vejr?</summary><p>Vi kører også gruppeløb i regnvejr. Hvis I er i tvivl om, hvorvidt banen er åben, så ring på ${tel}, før I kører hjemmefra.</p></details>
     ${actions('<a class="btn" href="preise.html">Sammenlign ture</a>','buchen.html','Vælg en tur')}`
   ],
@@ -53,15 +63,21 @@ export const neben = {
   ],
   datenschutz: [
     'Privatlivspolitik',
-    'Sådan håndterer vi oplysninger ved hosting, valg af kørsel, planlægning af arrangementer og forbindelse til RC-Timing.',
-    `<h2>Når du besøger siden</h2>
-    ${domain?'<p>Når du åbner en side, modtager webserveren din IP-adresse og oplysninger om din browser.</p>':'<p>GitHub Pages hoster dette website. GitHub registrerer IP-adresser af sikkerhedshensyn. Læs mere i <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer">dokumentationen for GitHub Pages</a> og i <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHubs privatlivspolitik</a> (begge på engelsk).</p>'}
-    <h2>Valg af kørsel og planlægning af arrangementer</h2>
-    <p>Din browser behandler de oplysninger, du indtaster, når du filtrerer, sammenligner tilbud og beregner priser. Dit valg og gruppens størrelse kan indgå i sidens webadresse og blive sendt til hostingudbyderen, når du åbner siden. Når du planlægger et arrangement, laver siden et udkast til en besked, som du selv kan kopiere. Siden sender ingen besked.</p>
+    'Sådan behandler din browser dine valg, og sådan opretter hjemmesiden forbindelse til RC-Timing og Regiondo.',
+    `<p class="lead">Har du spørgsmål om dine oplysninger, kan du ringe til Nordseering Büsum på ${tel} eller skrive til os på adressen ${adresse}, Tyskland.</p>
+    <h2>Førerregistrering hos RC-Timing</h2>
+    <p>Når du åbner registreringssiden, indlæses den eksterne formular fra RC-Timing automatisk. Allerede ved indlæsningen modtager RC-Timing din IP-adresse og oplysninger om din browser og kan gemme cookies.</p>
+    <p>Du indtaster dine personlige oplysninger direkte i formularen hos RC-Timing, som behandler dem. Vores hjemmeside hverken læser eller gemmer de identitetsoplysninger, du indtaster i formularen.</p>
+    <h2>Visning af tilbud hos Regiondo</h2>
+    <p>Først når du klikker for at se tilbuddet hos Regiondo, modtager Regiondo oplysninger om dit valgte tilbud, din IP-adresse og din browser. Regiondo kan gemme cookies.</p>
+    <h2>Valg af tur og ønsket tidspunkt</h2>
+    <p>Din browser håndterer filtre, sammenligninger og prisberegninger. Dit valg og gruppens størrelse kan indgå i sidens webadresse og blive sendt til hostingudbyderen, når du åbner siden.</p>
+    <p>Den ønskede dato og tid, du vælger som forberedelse til dit opkald, bliver i din browser. Siden sender dem ikke automatisk til banen, RC-Timing eller Regiondo. Når du planlægger et arrangement, laver siden et udkast til en besked, som du kan kopiere. Du vælger selv, om og hvordan du vil dele den.</p>
+    <p>Når du åbner førerregistreringen, kan denne fane midlertidigt gemme pakke, antal kørere, tilvalg og ønsket tidspunkt. Når du vender tilbage til booking, slettes oplysningerne fra fanens lager og bruges kun inden for en time. Navne og fødselsdatoer gemmes ikke her.</p>
     <p>Når du skifter sprog, gemmer den aktuelle browserfane dine valg midlertidigt. Det kan være ture, du sammenligner, tilvalg eller oplysninger om et arrangement. Den næste side læser og sletter oplysningerne fra fanens lager og bruger dem kun, hvis der er gået højst 60 sekunder.</p>
-    <h2>Registrering og eksterne sider</h2>
-    <p>Din browser opretter først forbindelse til RC-Timing, når du indlæser tjenesten eller åbner det direkte link. RC-Timing modtager blandt andet din IP-adresse og oplysninger om din browser og kan gemme cookies. Du kan ikke indtaste oplysninger i den indlejrede visning.</p>
-    <p>Eksterne links fører til de enkelte udbyderes hjemmesider. For den eksisterende hjemmeside henviser vi til ${live('datenschutz','Nordseerings privatlivspolitik (på tysk)')}.</p>`
+    <h2>Når du besøger hjemmesiden</h2>
+    ${domain?'<p>Når du åbner en side, modtager webserveren din IP-adresse og oplysninger om din browser.</p>':'<p>GitHub Pages hoster dette website. GitHub registrerer IP-adresser af sikkerhedshensyn. Læs mere i <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer">dokumentationen for GitHub Pages</a> og i <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHubs privatlivspolitik</a> (begge på engelsk).</p>'}
+    <p>Åbner du linket til kortet, opretter din browser forbindelse til Google Maps. Læs mere om banen under <a href="impressum.html">virksomhedsoplysninger</a>.</p>`
   ],
   eisbar: [
     'Isbar',
@@ -79,11 +95,17 @@ export const neben = {
   ],
   impressum: [
     'Virksomhedsoplysninger',
-    'Find adresse, telefonnummer og oplysninger om virksomheden bag Nordseering Büsum.',
-    `<p class="lead">${station}</p>
-    <p>Telefon ${tel}</p>
-    <p>${live('impressum','Alle virksomhedsoplysninger på nordseering.de (på tysk)')}</p>
-    ${domain?'':'<p><a href="https://github.com/Marvin2702/nordseering-website" rel="noreferrer">Hjemmesideprojektet på GitHub ↗</a></p>'}`
+    'Ledelse, forretningsadresse og telefonnummer for Nordseering Büsum.',
+    `<div class="two">
+      <section class="panel"><h2>Gokartbane</h2>
+      <p>${station}<br>Tyskland</p>
+      <p>Direktør<br><strong>Jörg Martin</strong></p></section>
+      <section class="panel"><h2>Kontakt</h2>
+      <p>Telefon ${tel}</p>
+      <p>Send venligst skriftlige henvendelser til den angivne forretningsadresse.</p>
+      <a href="kontakt.html">Kontakt banen ↗</a></section>
+    </div>
+    <p><a href="datenschutz.html">Privatlivspolitik</a> · <a href="agb.html">Bookingbetingelser</a></p>`
   ],
   jobs: [
     'Job hos Nordseering',
@@ -116,6 +138,8 @@ export const neben = {
       ${card('Adresse',station,route)}
       ${card('Firmaarrangementer','Angiv antallet af kørere og tilskuere hver for sig, og fortæl om jeres ønsker til løbet og bistroen.','<a href="events.html#eventplaner">Forbered jeres forespørgsel ↗</a>')}
     </div>
-    ${domain?'':'<p>I kan skrive til os via kontaktformularen nederst til højre på '+live('','Nordseerings hjemmeside (på tysk)')+'.</p>'}`
+    <h2>Har du allerede booket?</h2>
+    <p>Hav bekræftelsen klar, når du ringer, og fortæl os, hvilken dato, starttid og pakke du har booket. Du kan også skrive til os på banens postadresse.</p>
+    <p><a href="besuch.html">Åbningstider og vejvisning ↗</a> · <a href="agb.html">Om din booking ↗</a></p>`
   ]
 }

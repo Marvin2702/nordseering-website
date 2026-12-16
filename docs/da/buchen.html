@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'" http-equiv="Content-Security-Policy">
+<meta content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'self'" http-equiv="Content-Security-Policy">
 <meta content="width=device-width, initial-scale=1" name="viewport">
 <meta content="noindex,nofollow" name="robots">
 <meta property="og:site_name" content="Nordseering Büsum">
@@ -27,7 +27,7 @@
 <link rel="alternate" hreflang="x-default" href="https://marvin2702.github.io/nordseering-website/buchen.html">
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="en_GB">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportsActivityLocation","@id":"https://www.nordseering.de/#kartbahn","name":"Nordseering Büsum","url":"https://www.nordseering.de/","image":"https://marvin2702.github.io/nordseering-website/media/11.webp","telephone":"+4948349628962","hasMap":"https://www.google.com/maps/search/?api=1&query=Nordseering%20B%C3%BCsum%2C%20Segelt%C3%B6rn%201&query_place_id=ChIJMydspN90tEcRAAG3_7D2YEM","address":{"@type":"PostalAddress","streetAddress":"Segeltörn 1","postalCode":"25761","addressLocality":"Büsum","addressRegion":"Schleswig-Holstein","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":54.1271133,"longitude":8.8714104},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Monday"],"opens":"00:00","closes":"00:00"},{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday"],"opens":"14:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"11:00","closes":"18:00"}]},{"@type":"WebPage","@id":"https://marvin2702.github.io/nordseering-website/da/buchen.html#seite","url":"https://marvin2702.github.io/nordseering-website/da/buchen.html","name":"Book en gokarttur i Büsum | Nordseering Büsum","inLanguage":"da-DK","about":{"@id":"https://www.nordseering.de/#kartbahn"},"description":"Vælg pakke, antal kørere og udstyr. Se den vejledende pris, før du vælger en starttid."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportsActivityLocation","@id":"https://marvin2702.github.io/nordseering-website/#kartbahn","name":"Nordseering Büsum","url":"https://marvin2702.github.io/nordseering-website/","image":"https://marvin2702.github.io/nordseering-website/media/11.webp","telephone":"+4948349628962","hasMap":"https://www.google.com/maps/search/?api=1&query=Nordseering%20B%C3%BCsum%2C%20Segelt%C3%B6rn%201&query_place_id=ChIJMydspN90tEcRAAG3_7D2YEM","address":{"@type":"PostalAddress","streetAddress":"Segeltörn 1","postalCode":"25761","addressLocality":"Büsum","addressRegion":"Schleswig-Holstein","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":54.1271133,"longitude":8.8714104},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Monday"],"opens":"00:00","closes":"00:00"},{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday"],"opens":"14:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"11:00","closes":"18:00"}]},{"@type":"WebPage","@id":"https://marvin2702.github.io/nordseering-website/da/buchen.html#seite","url":"https://marvin2702.github.io/nordseering-website/da/buchen.html","name":"Book en gokarttur i Büsum | Nordseering Büsum","inLanguage":"da-DK","about":{"@id":"https://marvin2702.github.io/nordseering-website/#kartbahn"},"description":"Vælg pakke, antal kørere og udstyr. Se den vejledende pris, før du vælger en starttid."}]}</script>
 <meta name="referrer" content="no-referrer">
 <title>Book en gokarttur i Büsum | Nordseering Büsum</title>
 <meta name="description" content="Vælg pakke, antal kørere og udstyr. Se den vejledende pris, før du vælger en starttid.">
@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="../stil.css">
 <script defer src="../daten.js"></script>
 <script defer src="../seite.js"></script>
+<script defer src="../buchung.js"></script>
 <script defer src="../berater.js"></script>
 <script defer src="../sprache.js"></script>
 </head>
@@ -69,11 +70,11 @@
       <p class="note" id="bahninfo">Med enkeltbilletter deler I banen med andre. Tjek, hvor mange pladser der er på jeres tur.</p>
     </fieldset>
     <fieldset id="extras"><legend id="ausstattung">3. Elefanthuer</legend>
-      <p>Du skal bruge en elefanthue, hvis du låner en hjelm. Medbring din egen, eller køb en for 4 €.</p>
+      <p>Du skal bruge en elefanthue, hvis du låner en hjelm. Tag din egen med, eller køb en på banen for 4 €, hvis du har brug for en.</p>
       <div class="options">
         <label><input type="radio" name="extra" value="keine" checked><span><b>Medbring selv</b><small>Alle har en med</small></span><strong>0 €</strong></label>
-        <label><input type="radio" name="extra" value="alle"><span><b>Køb til alle</b><small>4 € pr. hue</small></span><strong id="allepreis"></strong></label>
-        <label id="teilwahl" hidden><input type="radio" name="extra" value="teil"><span><b>Køb til nogle af jer</b><small>Vælg antal</small></span></label>
+        <label><input type="radio" name="extra" value="alle"><span><b>Køb til alle på banen</b><small>4 € pr. hue</small></span><strong id="allepreis"></strong></label>
+        <label id="teilwahl" hidden><input type="radio" name="extra" value="teil"><span><b>Køb til nogle på banen</b><small>Vælg antal</small></span></label>
       </div>
       <div id="teilfeld" hidden><label>Nye elefanthuer<input type="number" inputmode="numeric" id="neue" min="1" max="10" value="1" placeholder="Alle" required></label></div>
     </fieldset>
@@ -82,11 +83,38 @@
     <span class="flagline">Dit valg</span><h2 id="bon">Enkelttur · 9 hk</h2>
     <div role="status" id="rechnung"><div>1 × 22 €<strong>22 €</strong></div><div>0 nye elefanthuer<strong>0 €</strong></div><div class="sum">Vejledende pris<strong>22 €</strong></div></div>
     <p class="note">Prisen er vejledende. Du kan ikke gennemføre en booking eller betale her.</p>
-    <p id="zahlung">Onlinebooking åbner den 1. april 2027. Kontakt os, hvis du har spørgsmål om samlet pris eller ledige tider.</p><a id="weiter" class="btn" href="tel:+4948349628962" data-katalog="https://www.nordseering.de/gruppen.php?re-product-id=">Spørg om ledige tider</a>
+    <p id="zahlung">Onlinebooking åbner den 1. april 2027. Kontakt os, hvis du har spørgsmål om samlet pris eller ledige tider.</p><button id="weiter" class="btn" type="button" aria-controls="anbieter" aria-expanded="false" hidden>Fortsæt til datovalg ↓</button>
+    <a id="ersatz" class="btn" href="tel:+4948349628962">Spørg om ledige tider</a>
     <p><a href="registrierung.html">Registrér dig inden kørslen ↗</a></p>
   </aside></div>
 </div>
-<div id="anbieter"></div>
+<section id="anbieter" hidden aria-labelledby="termin-titel">
+  <div class="two">
+    <section class="panel">
+      <span class="flagline">Jeres valg</span>
+      <h2 id="termin-titel" tabindex="-1">Dato og booking</h2>
+      <p id="termin-auswahl"></p>
+      <div class="fields">
+        <label>Ønsket dato<input type="date" id="wunschtag" min="2027-04-01" aria-describedby="zeit-hinweis"></label>
+        <label>Ønsket tid<input type="time" id="wunschzeit" aria-describedby="zeit-hinweis"></label>
+      </div>
+      <p id="zeit-hinweis" role="status"></p>
+      <p class="note">Brug dato og tid som huskeliste til opkaldet. Oplysningerne sendes ikke, og der reserveres ingen tid.</p>
+      <div class="actions"><a class="btn alt" href="tel:+4948349628962">Spørg om en tid · +49 4834 9628962</a><a href="#paketwahl">Ret valget</a></div>
+    </section>
+    <section class="panel modul" aria-labelledby="buchung-titel">
+      <span class="flagline">Regiondo</span>
+      <h2 id="buchung-titel">Onlinebooking</h2>
+      <p id="buchung-info">Her vises det valgte tilbud fra Regiondo på tysk. Du kan ikke reservere eller betale i denne visning.</p>
+      <div id="regiondo-view" hidden></div>
+      <p id="regiondo-status" role="status"></p>
+      <button id="regiondo-laden" type="button" aria-controls="regiondo-view" aria-expanded="false" aria-describedby="regiondo-daten">Indlæs tilbud her</button>
+      <p class="note" id="regiondo-daten">Når du indlæser tilbuddet, modtager Regiondo produktnummer, IP-adresse og browseroplysninger. Tjenesten kan gemme cookies. <a href="datenschutz.html">Privatliv</a></p>
+      <p>Ring til os om depositum, restbeløb eller andre tider · <a href="tel:+4948349628962">+49 4834 9628962</a></p>
+    </section>
+  </div>
+  <p class="schritte"><a href="registrierung.html">Registrér dig inden ankomst ↗</a> <span>Tjek ind 20 minutter før start · 30 minutter ved gruppeløb</span></p>
+</section>
 <section class="block"><h2>Om din booking</h2>
 <details><summary>Hvad gør jeg, hvis tiden er udsolgt?</summary><p>Fortæl os dato, antal kørere og pakke. Vi tjekker næste ledige tur eller finder flere starttider til jeres gruppe.</p><a class="btn alt" href="tel:+4948349628962">Ring om næste ledige tid · +49 4834 9628962</a></details>
 <details><summary>Min booking blev afbrudt</summary><p>Se først, om du har fået en bekræftelse. Hvis du er i tvivl om betalingen, så ring på <a href="tel:+4948349628962">+49 4834 9628962</a>, før du booker igen.</p></details>

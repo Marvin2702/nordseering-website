@@ -1,3 +1,4 @@
+import {registrierung,termin} from './buchung.mjs'
 import fs from 'node:fs'
 import {createRequire} from 'node:module'
 import {lokal} from './lokal.mjs'
@@ -46,9 +47,9 @@ const footer=`<footer><div class="wrap foot">
 <div><a href="impressum.html">${copy.impressum}</a><a href="datenschutz.html">${copy.datenschutz}</a><a href="agb.html">${copy.agb}</a></div>
 </div></footer>`
 const gear=t(
-  `Bei einem Leihhelm braucht ihr eine Sturmhaube. Ihr könnt eure eigene mitbringen oder für ${euro(haube)} eine kaufen.`,
-  `You need a balaclava with a borrowed helmet. Bring your own or buy one for ${euro(haube)}.`,
-  `Du skal bruge en elefanthue, hvis du låner en hjelm. Medbring din egen, eller køb en for ${euro(haube)}.`
+  `Bei einem Leihhelm braucht ihr eine Sturmhaube. Bringt eure eigene mit oder kauft bei Bedarf direkt vor Ort eine für ${euro(haube)}.`,
+  `You need a balaclava with a borrowed helmet. Bring your own or buy one at the track for ${euro(haube)} if you need one.`,
+  `Du skal bruge en elefanthue, hvis du låner en hjelm. Tag din egen med, eller køb en på banen for ${euro(haube)}, hvis du har brug for en.`
 )
 const from=id=>t('Ab ','From ','Fra ')+euro(byId(id).preis)
 const intro=(title,body)=>`<main id="inhalt" class="wrap block"><h1>${title}</h1>\n${body}\n</main>`
@@ -107,7 +108,7 @@ const prices=intro(copy.preise,`<p class="profil">${profil}</p>
 </form>
 <div class="status"><strong id="treffer" role="status">${produkte.length} ${copy.treffer}</strong><span id="hinweis"></span><a id="ausweg" href="events.html#eventplaner" hidden>${copy.anfrage}</a><a href="beratung.html">${copy.hilfe} ↗</a></div>
 <p class="note">¹ ${t(
-  `Richtpreise je Fahrer, Twin je Fahrt, 10er-Karte je Karte. Beim Leihhelm ist eine Sturmhaube Pflicht. Eigene mitbringen oder für ${euro(haube)} kaufen.`,
+  `Richtpreise je Fahrer, Twin je Fahrt, 10er-Karte je Karte. ${gear}`,
   'Guide prices per driver, per session for Twin karts and per pass for ten sessions. '+gear,
   'Vejledende priser pr. kører, pr. tur i Twin-kart og pr. 10-turskort. '+gear
 )}</p>
@@ -116,18 +117,12 @@ const prices=intro(copy.preise,`<p class="profil">${profil}</p>
 <div class="compare"><button id="vergleichen" hidden type="button">${copy.vergleich}</button><button type="button" id="auswahl" hidden class="alt">${copy.leeren}</button></div>
 <dialog id="vergleich" aria-labelledby="vgl"><div class="pair"><h2 id="vgl">${copy.paketvergleich}</h2><button id="schliessen" class="alt" type="button">${copy.zu}</button></div>
 <p>${t(
-  `Training und Qualifikation zählen zu den Runden. Richtpreise ohne Extras. Sturmhaube bei Leihhelm mitbringen oder für ${euro(haube)} kaufen.`,
+  `Training und Qualifikation zählen zu den Runden. Richtpreise ohne Extras. ${gear}`,
   'Lap counts include practice and qualifying. Guide prices exclude extras. '+gear,
   'Træning og kvalifikation er med i det samlede antal omgange. Priserne er vejledende og uden tilvalg. '+gear
 )}</p>
 <div class="scroll" tabindex="0" role="region" aria-label="${copy.tabelle}"><table id="matrix"></table></div></dialog>${vorab}`)
-const rc=intro(copy.anmelden,`<p class="lead">${copy.vorab}</p>
-<div class="two"><section class="panel"><h2>RC-Timing</h2><p id="rc-hinweis">${copy.rcHinweis}</p>
-<button type="button" id="rc-start" aria-expanded="false" aria-controls="rc-view" aria-describedby="rc-hinweis">${copy.rcLaden}</button>
-<p class="note">${copy.rcVorschau}</p>
-<div id="rc-view"></div>
-<p>${copy.rcAnmeldung} <a id="rc-link" href="https://registration.rc-timing.ch/887c158e-f7d8-11e9-8f0b-362b9e155667/de" rel="noreferrer">${copy.rcLink}</a>.</p></section>
-<section class="panel"><h2>${copy.mitbringen}</h2><p>${copy.kundenkarte}</p><p>${copy.rcFragen} ${tel}.</p><a href="buchen.html">${copy.zurAuswahl} ↗</a></section></div>`)
+const rc=intro(copy.anmelden,registrierung(t,copy,tel))
 const planner=`<div id="eventplaner" class="two">
 <form id="wunsch" class="panel fields">
 ${quantity(copy.fahrer,'team',1,10)} ${quantity(copy.gast,'gast',0,4)}
@@ -170,11 +165,12 @@ const book=intro(copy.konfigurator,`<noscript><section class="panel"><h2>${copy.
     <span class="flagline">${copy.bon}</span><h2 id="bon">${ticket.name}</h2>
     <div role="status" id="rechnung"><div>1 × ${euro(ticket.preis)}<strong>${euro(ticket.preis)}</strong></div><div>${copy.keine}<strong>${euro(0)}</strong></div><div class="sum">${copy.richtpreis}<strong>${euro(ticket.preis)}</strong></div></div>
     <p class="note">${copy.hinweis}</p>
-    <p id="zahlung">${copy.online} ${start}. ${copy.fragenPreis}</p><a id="weiter" class="btn" href="tel:${ort.telefon}"${domain?'':' data-katalog="https://www.nordseering.de/gruppen.php?re-product-id="'}>${copy.verfuegbar}</a>
+    <p id="zahlung">${copy.online} ${start}. ${copy.fragenPreis}</p><button id="weiter" class="btn" type="button" aria-controls="anbieter" aria-expanded="false" hidden>${t('Weiter zur Terminwahl','Continue to date selection','Fortsæt til datovalg')} ↓</button>
+    <a id="ersatz" class="btn" href="tel:${ort.telefon}">${copy.verfuegbar}</a>
     <p><a href="registrierung.html">${copy.vorFahrt} ↗</a></p>
   </aside></div>
 </div>
-<div id="anbieter"></div>
+${termin(t,ort,tel,copy)}
 <section class="block"><h2>${copy.buchung}</h2>
 <details><summary>${copy.ausgebucht}</summary><p>${copy.alternativen}</p><a class="btn alt" href="tel:${ort.telefon}">${copy.naechste} · ${ort.anzeige}</a></details>
 <details><summary>${copy.abbruch}</summary><p>${t(
@@ -206,7 +202,7 @@ const pages={
   events:[copy.titelEvents,copy.descEvents,event],
   beratung:[copy.beratung,copy.descBeratung,advice],
   buchen:[copy.titelBuchen,copy.descBuchen,book],
-  ...Object.fromEntries(Object.entries(neben).map(([id,[title,description,body]])=>[id,[title,description,intro(title,body)]]))
+  ...Object.fromEntries(Object.entries(neben).map(([id,[title,description,body]])=>[id,[title,description,intro(title,body.replaceAll('{haube}',euro(haube)))]]))
 }
 output[lang]={}
 for(const [id,[title,description,main]] of Object.entries(pages)){
@@ -214,7 +210,7 @@ for(const [id,[title,description,main]] of Object.entries(pages)){
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
-<meta content="default-src 'self'; img-src 'self' data:; connect-src '${domain?'self':'none'}'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src ${id==='registrierung'?'https://registration.rc-timing.ch':"'none'"}" http-equiv="Content-Security-Policy">
+<meta content="default-src 'self'; img-src 'self' data:; connect-src '${domain?'self':'none'}'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src ${id==='registrierung'?'https://registration.rc-timing.ch':id==='buchen'?"'self'":"'none'"}" http-equiv="Content-Security-Policy">
 <meta content="width=device-width, initial-scale=1" name="viewport">
 ${metadata(id,title+' | '+ort.name,description,main,domain,lang)}
 <meta name="referrer" content="no-referrer">
@@ -224,7 +220,7 @@ ${metadata(id,title+' | '+ort.name,description,main,domain,lang)}
 <link rel="preload" as="font" type="font/woff2" href="media/archivo.woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
 ${id==='events'?'<link rel="stylesheet" href="event.css">\n':''}<script defer src="daten.js"></script>
-<script defer src="seite.js"></script>${['buchen','beratung'].includes(id)?'\n<script defer src="berater.js"></script>':''}
+<script defer src="seite.js"></script>${['buchen','registrierung'].includes(id)?'\n<script defer src="buchung.js"></script>':''}${['buchen','beratung'].includes(id)?'\n<script defer src="berater.js"></script>':''}
 <script defer src="sprache.js"></script>
 </head>
 <body>
@@ -235,7 +231,7 @@ ${footer}
 </html>`.trim().split('\n').map(l=>l.trimEnd()).join('\n')+'\n'
   output[lang][id]=raw
   if(domain)continue
-  const html=lang==='de'?raw:raw.replace(/((?:src|href|srcset)="|, )(?=media\/|(?:stil|event)\.css"|(?:berater|daten|seite|sprache)\.js")/g,'$1../')
+  const html=lang==='de'?raw:raw.replace(/((?:src|href|srcset)="|, )(?=media\/|(?:stil|event)\.css"|(?:berater|buchung|daten|seite|sprache)\.js")/g,'$1../')
   const folder=new URL('../docs/'+prefix(lang),import.meta.url)
   const out=new URL(id+'.html',folder)
   if(process.argv.includes('--check')){

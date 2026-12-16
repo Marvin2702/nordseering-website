@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'" http-equiv="Content-Security-Policy">
+<meta content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'self'" http-equiv="Content-Security-Policy">
 <meta content="width=device-width, initial-scale=1" name="viewport">
 <meta content="noindex,nofollow" name="robots">
 <meta property="og:site_name" content="Nordseering Büsum">
@@ -27,7 +27,7 @@
 <link rel="alternate" hreflang="x-default" href="https://marvin2702.github.io/nordseering-website/buchen.html">
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="da_DK">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportsActivityLocation","@id":"https://www.nordseering.de/#kartbahn","name":"Nordseering Büsum","url":"https://www.nordseering.de/","image":"https://marvin2702.github.io/nordseering-website/media/11.webp","telephone":"+4948349628962","hasMap":"https://www.google.com/maps/search/?api=1&query=Nordseering%20B%C3%BCsum%2C%20Segelt%C3%B6rn%201&query_place_id=ChIJMydspN90tEcRAAG3_7D2YEM","address":{"@type":"PostalAddress","streetAddress":"Segeltörn 1","postalCode":"25761","addressLocality":"Büsum","addressRegion":"Schleswig-Holstein","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":54.1271133,"longitude":8.8714104},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Monday"],"opens":"00:00","closes":"00:00"},{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday"],"opens":"14:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"11:00","closes":"18:00"}]},{"@type":"WebPage","@id":"https://marvin2702.github.io/nordseering-website/en/buchen.html#seite","url":"https://marvin2702.github.io/nordseering-website/en/buchen.html","name":"Book a karting session in Büsum | Nordseering Büsum","inLanguage":"en-GB","about":{"@id":"https://www.nordseering.de/#kartbahn"},"description":"Choose your package, number of drivers and equipment. See the estimated cost before selecting a start time."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportsActivityLocation","@id":"https://marvin2702.github.io/nordseering-website/#kartbahn","name":"Nordseering Büsum","url":"https://marvin2702.github.io/nordseering-website/","image":"https://marvin2702.github.io/nordseering-website/media/11.webp","telephone":"+4948349628962","hasMap":"https://www.google.com/maps/search/?api=1&query=Nordseering%20B%C3%BCsum%2C%20Segelt%C3%B6rn%201&query_place_id=ChIJMydspN90tEcRAAG3_7D2YEM","address":{"@type":"PostalAddress","streetAddress":"Segeltörn 1","postalCode":"25761","addressLocality":"Büsum","addressRegion":"Schleswig-Holstein","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":54.1271133,"longitude":8.8714104},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Monday"],"opens":"00:00","closes":"00:00"},{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday"],"opens":"14:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","validFrom":"2027-04-01","dayOfWeek":["https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"11:00","closes":"18:00"}]},{"@type":"WebPage","@id":"https://marvin2702.github.io/nordseering-website/en/buchen.html#seite","url":"https://marvin2702.github.io/nordseering-website/en/buchen.html","name":"Book a karting session in Büsum | Nordseering Büsum","inLanguage":"en-GB","about":{"@id":"https://marvin2702.github.io/nordseering-website/#kartbahn"},"description":"Choose your package, number of drivers and equipment. See the estimated cost before selecting a start time."}]}</script>
 <meta name="referrer" content="no-referrer">
 <title>Book a karting session in Büsum | Nordseering Büsum</title>
 <meta name="description" content="Choose your package, number of drivers and equipment. See the estimated cost before selecting a start time.">
@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="../stil.css">
 <script defer src="../daten.js"></script>
 <script defer src="../seite.js"></script>
+<script defer src="../buchung.js"></script>
 <script defer src="../berater.js"></script>
 <script defer src="../sprache.js"></script>
 </head>
@@ -69,11 +70,11 @@
       <p class="note" id="bahninfo">With individual tickets you share the track with others. Check the spaces available for your session.</p>
     </fieldset>
     <fieldset id="extras"><legend id="ausstattung">3. Balaclavas</legend>
-      <p>You need a balaclava with a borrowed helmet. Bring your own or buy one for €4.</p>
+      <p>You need a balaclava with a borrowed helmet. Bring your own or buy one at the track for €4 if you need one.</p>
       <div class="options">
         <label><input type="radio" name="extra" value="keine" checked><span><b>Bring your own</b><small>Everyone has one</small></span><strong>€0</strong></label>
-        <label><input type="radio" name="extra" value="alle"><span><b>Buy for everyone</b><small>€4 each</small></span><strong id="allepreis"></strong></label>
-        <label id="teilwahl" hidden><input type="radio" name="extra" value="teil"><span><b>Buy for some drivers</b><small>Choose how many</small></span></label>
+        <label><input type="radio" name="extra" value="alle"><span><b>Buy for everyone at the track</b><small>€4 each</small></span><strong id="allepreis"></strong></label>
+        <label id="teilwahl" hidden><input type="radio" name="extra" value="teil"><span><b>Buy for some at the track</b><small>Choose how many</small></span></label>
       </div>
       <div id="teilfeld" hidden><label>New balaclavas<input type="number" inputmode="numeric" id="neue" min="1" max="10" value="1" placeholder="All" required></label></div>
     </fieldset>
@@ -82,11 +83,38 @@
     <span class="flagline">Your selection</span><h2 id="bon">Single session · 9 PS</h2>
     <div role="status" id="rechnung"><div>1 × €22<strong>€22</strong></div><div>0 new balaclavas<strong>€0</strong></div><div class="sum">Guide price<strong>€22</strong></div></div>
     <p class="note">This is an estimate. You cannot complete a booking or make a payment here.</p>
-    <p id="zahlung">Online booking opens on 1 April 2027. Contact us if you have questions about the total price or availability.</p><a id="weiter" class="btn" href="tel:+4948349628962" data-katalog="https://www.nordseering.de/gruppen.php?re-product-id=">Ask about availability</a>
+    <p id="zahlung">Online booking opens on 1 April 2027. Contact us if you have questions about the total price or availability.</p><button id="weiter" class="btn" type="button" aria-controls="anbieter" aria-expanded="false" hidden>Continue to date selection ↓</button>
+    <a id="ersatz" class="btn" href="tel:+4948349628962">Ask about availability</a>
     <p><a href="registrierung.html">Register before driving ↗</a></p>
   </aside></div>
 </div>
-<div id="anbieter"></div>
+<section id="anbieter" hidden aria-labelledby="termin-titel">
+  <div class="two">
+    <section class="panel">
+      <span class="flagline">Your selection</span>
+      <h2 id="termin-titel" tabindex="-1">Date &amp; booking</h2>
+      <p id="termin-auswahl"></p>
+      <div class="fields">
+        <label>Preferred date<input type="date" id="wunschtag" min="2027-04-01" aria-describedby="zeit-hinweis"></label>
+        <label>Preferred time<input type="time" id="wunschzeit" aria-describedby="zeit-hinweis"></label>
+      </div>
+      <p id="zeit-hinweis" role="status"></p>
+      <p class="note">Keep your preferred date and time handy for your call. These details are not sent and no slot is reserved.</p>
+      <div class="actions"><a class="btn alt" href="tel:+4948349628962">Ask about a time · +49 4834 9628962</a><a href="#paketwahl">Change selection</a></div>
+    </section>
+    <section class="panel modul" aria-labelledby="buchung-titel">
+      <span class="flagline">Regiondo</span>
+      <h2 id="buchung-titel">Online booking</h2>
+      <p id="buchung-info">This preview shows your selected offer from Regiondo in German. Reservations and payments are disabled here.</p>
+      <div id="regiondo-view" hidden></div>
+      <p id="regiondo-status" role="status"></p>
+      <button id="regiondo-laden" type="button" aria-controls="regiondo-view" aria-expanded="false" aria-describedby="regiondo-daten">Load offer here</button>
+      <p class="note" id="regiondo-daten">When you load the offer, Regiondo receives the product ID, your IP address and browser details. It may set cookies. <a href="datenschutz.html">Privacy</a></p>
+      <p>For deposits, outstanding balances or other dates, call us on · <a href="tel:+4948349628962">+49 4834 9628962</a></p>
+    </section>
+  </div>
+  <p class="schritte"><a href="registrierung.html">Register before you arrive ↗</a> <span>Check in 20 minutes early · 30 minutes for group races</span></p>
+</section>
 <section class="block"><h2>About your booking</h2>
 <details><summary>What if my preferred time is fully booked?</summary><p>Tell us the date, number of drivers and package. We’ll check the next available session or look for several start times for your group.</p><a class="btn alt" href="tel:+4948349628962">Call for the next available time · +49 4834 9628962</a></details>
 <details><summary>My booking was interrupted</summary><p>Check whether you received a confirmation. If you’re unsure whether payment went through, call <a href="tel:+4948349628962">+49 4834 9628962</a> before booking again.</p></details>
